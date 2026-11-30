@@ -1174,6 +1174,122 @@ body.app-night .gclock.run { background: #8fb4ff; color: #0a0f1f; }
 .ac-list { white-space: pre-line; margin-top: 4px; font-size: .78rem; }
 .ac-subj input { margin-top: 6px; width: 20px; height: 20px; }
 
+.gs-acc { font-size: .8rem; color: var(--ok, #1a8f4a); font-weight: 600; }
+
+/* ---- Piece School (colourful lessons on how the pieces move) */
+.sch-home { background: linear-gradient(120deg, #ffe8f0, #fff6d6 50%, #e4f6ff); border: 2px solid #ffd166; }
+.sch-home h3 { color: #6a2c91; }
+.sch-home-toons { display: flex; margin-inline-end: 4px; }
+.sch-home-toons svg { margin-inline-start: -10px; animation: schBob 2.4s ease-in-out infinite; }
+.sch-home-toons svg:nth-child(2) { animation-delay: .4s; } .sch-home-toons svg:nth-child(3) { animation-delay: .8s; }
+.sch { background: linear-gradient(180deg, #fff7e6, #ffeef6 60%, #eef6ff); min-height: 100%; }
+.sch-hero { text-align: center; padding: 6px 4px 2px; }
+.sch-hero h2 { font-size: 1.7rem; margin: 4px 0; background: linear-gradient(90deg, #ff595e, #ff924c, #ffca3a, #8ac926, #1982c4, #6a4c93); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sch-hero p { color: #5a4a6a; margin: 0; }
+.sch-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0; }
+.sch-card { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 4px 8px; border-radius: 20px; border: 3px solid var(--pc); background: #fff; box-shadow: 0 5px 0 var(--pc); cursor: pointer; font: inherit; color: #333; }
+.sch-card:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--pc); }
+.sch-card svg { animation: schBob 2.6s ease-in-out infinite; }
+.sch-card b { font-size: 1.05rem; color: var(--pc); filter: brightness(.8); }
+.sch-stars { color: #ffb703; letter-spacing: 1px; }
+.sch-race-card { display: flex; align-items: center; gap: 12px; width: 100%; padding: 14px; border-radius: 20px; border: 3px dashed #6a4c93; background: repeating-linear-gradient(45deg, #fff, #fff 12px, #f3ecff 12px, #f3ecff 24px); font: inherit; color: #333; cursor: pointer; text-align: start; }
+.sch-race-card b { display: block; font-size: 1.15rem; color: #6a4c93; }
+.sch-flag { font-size: 2.2rem; }
+.sch-say { display: flex; align-items: center; gap: 10px; background: #fff; border-radius: 18px; padding: 8px 12px; margin: 8px 0; border: 3px solid var(--pc, #ffca3a); box-shadow: 0 4px 0 rgba(0,0,0,.06); }
+.sch-say p { margin: 0; font-size: 1.12rem; line-height: 1.5; font-weight: 600; color: #3a2d4f; }
+.sch-say svg { flex: none; animation: schBob 2s ease-in-out infinite; }
+.sch-board { border-radius: 16px; overflow: hidden; box-shadow: 0 0 0 4px var(--pc, #ffca3a), 0 8px 18px rgba(80, 40, 120, .2); background: #fff; }
+.sch-stage { display: block; width: 100%; height: auto; }
+.sch-dots { display: flex; justify-content: center; gap: 8px; margin: 4px 0; }
+.sch-dots i { width: 12px; height: 12px; border-radius: 50%; background: #e3d9ee; }
+.sch-dots i.on { background: var(--pc); transform: scale(1.3); } .sch-dots i.done { background: #8ac926; }
+.sch-nav { justify-content: center; margin-top: 10px; }
+.sch-tasks { margin-top: 16px; display: flex; flex-direction: column; gap: 10px; }
+.sch-tasks h3 { text-align: center; margin: 0; color: #6a2c91; }
+.sch-task-btn { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 18px; border: none; font: inherit; color: #fff; cursor: pointer; text-align: start; box-shadow: 0 5px 0 rgba(0,0,0,.18); }
+.sch-task-btn b { display: block; font-size: 1.1rem; } .sch-task-btn span { opacity: .95; }
+.sch-task-btn .big { font-size: 1.3rem; }
+.sch-task-btn.t2 { background: linear-gradient(90deg, #ff924c, #ffca3a); } .sch-task-btn.t3 { background: linear-gradient(90deg, #ff595e, #c77dff); } .sch-task-btn.tr { background: linear-gradient(90deg, #1982c4, #52a675); }
+.sch-count { display: flex; justify-content: center; gap: 10px; margin: 6px 0 10px; }
+.sch-count i { width: 26px; height: 26px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff59d, #ffca3a); box-shadow: 0 3px 0 #e0a800; }
+.sch-count i.used { background: #e3d9ee; box-shadow: none; }
+.sch-task .bd { box-shadow: 0 0 0 4px var(--pc), 0 8px 18px rgba(80, 40, 120, .2); border-radius: 14px; }
+.sch-task .bd-sq .l { background: #fff3c4; } .sch-task .bd-sq .d { background: #ffc9de; }
+.sch-star { position: absolute; width: 12.5%; height: 12.5%; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; pointer-events: none; animation: schTwinkle 1.2s ease-in-out infinite; z-index: 3; }
+.sch-win { text-align: center; background: #fff; border-radius: 20px; padding: 14px; margin-top: 12px; border: 3px solid #8ac926; }
+.sch-win b { display: block; font-size: 1.2rem; color: #2b7a0b; margin: 6px 0 10px; }
+.sch-confetti { font-size: 1.8rem; animation: schBob 1s ease-in-out infinite; }
+.sch-turn { text-align: center; font-size: 1.4rem; font-weight: 800; color: #6a4c93; margin: 6px 0; }
+.sch-lanes { display: flex; flex-direction: column; gap: 6px; margin: 12px 0; }
+.sch-lane { display: grid; grid-template-columns: 40px 70px 1fr auto; align-items: center; gap: 8px; background: #fff; border-radius: 14px; padding: 4px 8px; border: 2px solid var(--pc); animation: schIn .5s ease-out; }
+.sch-lane b { color: var(--pc); filter: brightness(.8); }
+.sch-bar { height: 12px; border-radius: 6px; background: #f1eaf7; overflow: hidden; } .sch-bar i { display: block; height: 100%; background: var(--pc); border-radius: 6px; }
+.sch-n { font-weight: 700; white-space: nowrap; }
+.sch-pop { transform-box: fill-box; transform-origin: center; animation: schPop .45s cubic-bezier(.3, 1.6, .5, 1) both; }
+.sch-draw { animation: schFade .4s ease-out both; }
+.sch-shake { animation: schShake .5s; transform-box: fill-box; }
+.sch-gone { opacity: 0; transition: opacity .3s; }
+.sch-grow { transform-box: fill-box; transform-origin: center bottom; animation: schPop .7s cubic-bezier(.3, 1.6, .5, 1) both; }
+@keyframes schBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes schPop { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes schFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes schTwinkle { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.18) rotate(12deg); } }
+@keyframes schShake { 0%, 100% { translate: 0 0; } 25% { translate: -1px 0; } 75% { translate: 1px 0; } }
+@keyframes schIn { from { transform: translateX(-20px); opacity: 0; } to { transform: none; opacity: 1; } }
+.no-motion .sch-card svg, .no-motion .sch-say svg, .no-motion .sch-home-toons svg, .no-motion .sch-star { animation: none; }
+.sch-task .pc.w.hero svg { fill: var(--pc); stroke: #fff; filter: drop-shadow(0 2px 0 rgba(0,0,0,.25)); }
+.sch-task .pc.w:not(.hero) svg { fill: #f2f2f7; stroke: #9aa0b8; }
+
+/* ---- Piece School: cartoon motion */
+.toon .eyes { transform-box: fill-box; transform-origin: center; animation: schBlink 4.2s infinite; }
+.toon .pupils { transition: transform .25s ease-out; }
+.toon .mouth { transform-box: fill-box; transform-origin: center top; }
+.toon.talking .mouth { animation: schTalk .22s ease-in-out infinite alternate; }
+@keyframes schBlink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.08); } }
+@keyframes schTalk { from { transform: scaleY(.35); } to { transform: scaleY(1.25); } }
+.sch-bubble { position: relative; }
+.sch-bubble::after { content: ""; position: absolute; bottom: -12px; inset-inline-start: 38px; border: 10px solid transparent; border-top-color: var(--pc, #ffca3a); border-bottom: 0; }
+.sch-bubble p { min-height: 3em; }
+.sch-enter { animation: schEnter .55s cubic-bezier(.3, 1.5, .5, 1) both; }
+@keyframes schEnter { from { transform: scale(.85) rotate(-2deg); opacity: 0; } to { transform: none; opacity: 1; } }
+.sch-cloud { animation: schDrift 16s linear infinite alternate; }
+@keyframes schDrift { from { transform: translateX(-4px); } to { transform: translateX(10px); } }
+.sch-rays { animation: schSpin 10s linear infinite; transform-origin: 0 0; }
+@keyframes schSpin { to { transform: rotate(360deg); } }
+.sch-puff { transform-box: fill-box; transform-origin: center; animation: schPuff .65s ease-out both; }
+@keyframes schPuff { from { transform: translate(0, 0) scale(.4); opacity: .95; } to { transform: translate(var(--dx), -2px) scale(1.6); opacity: 0; } }
+.sch-spark { animation: schSparkle .8s ease-out both; }
+@keyframes schSparkle { from { opacity: 1; transform: translateY(0) scale(1); } to { opacity: 0; transform: translateY(-4px) scale(.4); } }
+.sch-speed { animation: schFadeOut .4s linear both; }
+@keyframes schFadeOut { from { opacity: .9; } to { opacity: 0; } }
+.sch-conf { transform-box: fill-box; transform-origin: center; animation: schConf 1.2s cubic-bezier(.2, .7, .4, 1) both; }
+@keyframes schConf { from { transform: translate(0, 0) rotate(0); opacity: 1; } 80% { opacity: 1; } to { transform: translate(var(--tx), calc(var(--ty) + 14px)) rotate(var(--r)); opacity: 0; } }
+.sch-big { transform-box: fill-box; transform-origin: center; animation: schBig .9s cubic-bezier(.3, 1.6, .5, 1) both; }
+@keyframes schBig { 0% { transform: scale(0) rotate(-20deg); opacity: 0; } 30% { transform: scale(1.15) rotate(6deg); opacity: 1; } 75% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.3); opacity: 0; } }
+.sch-twk { transform-box: fill-box; transform-origin: center; animation: schPop .45s cubic-bezier(.3, 1.6, .5, 1) both, schTwinkle 1.4s 0.6s ease-in-out infinite; }
+.sch-hero-toon { position: absolute; width: 12.5%; height: 12.5%; z-index: 4; pointer-events: none; transition: left .45s cubic-bezier(.45, 0, .3, 1), top .45s cubic-bezier(.45, 0, .3, 1); }
+.sch-hero-toon:not(.moving) { transition: none; }
+.sch-hin { width: 100%; height: 100%; transform-origin: 50% 100%; }
+.sch-hin svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 3px 2px rgba(80, 20, 80, .3)); }
+.sch-hin.hop { animation: schHop .46s ease-in-out; }
+.sch-hin.jump { animation: schJump .46s ease-in-out; }
+.sch-hin.cheer { animation: schCheer .8s ease-in-out 2; }
+.sch-hin.sad { animation: schSad .7s ease-in-out; }
+@keyframes schHop { 0% { transform: scale(1.1, .85); } 20% { transform: translateY(-18%) scale(.9, 1.12); } 80% { transform: translateY(-10%) scale(.95, 1.06); } 92% { transform: scale(1.15, .82); } 100% { transform: none; } }
+@keyframes schJump { 0% { transform: scale(1.15, .8); } 15% { transform: translateY(-30%) scale(.88, 1.15) rotate(-10deg); } 50% { transform: translateY(-75%) rotate(8deg); } 85% { transform: translateY(-15%) scale(.95, 1.08); } 93% { transform: scale(1.18, .8); } 100% { transform: none; } }
+@keyframes schCheer { 0%, 100% { transform: none; } 30% { transform: translateY(-40%) rotate(-12deg) scale(1.1); } 60% { transform: translateY(-40%) rotate(12deg) scale(1.1); } }
+@keyframes schSad { 0%, 100% { transform: none; } 25% { transform: rotate(-12deg); } 50% { transform: rotate(10deg); } 75% { transform: rotate(-6deg); } }
+.sch-task .pc.w.hero { opacity: 0; }
+.sch-dust { position: absolute; width: 8px; height: 8px; margin: -4px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px #e6d5c3; z-index: 3; pointer-events: none; animation: schDust .6s ease-out both; }
+@keyframes schDust { from { transform: translate(0, 0) scale(.5); opacity: 1; } to { transform: translate(var(--dx), -10px) scale(1.6); opacity: 0; } }
+.sch-cf { position: absolute; width: 9px; height: 5px; border-radius: 2px; z-index: 6; pointer-events: none; animation: schCf 1.4s cubic-bezier(.2, .7, .4, 1) both; }
+@keyframes schCf { from { transform: translate(0, 0) rotate(0); opacity: 1; } 75% { opacity: 1; } to { transform: translate(var(--tx), calc(var(--ty) + 80px)) rotate(var(--r)); opacity: 0; } }
+.sch-count i { transition: transform .3s cubic-bezier(.3, 1.6, .5, 1), background .3s; }
+.sch-count i.used { transform: scale(.75); }
+.sch-say svg { animation: schBob 2s ease-in-out infinite; }
+.no-motion .toon .eyes, .no-motion .sch-cloud, .no-motion .sch-rays, .no-motion .sch-hin, .no-motion .sch-enter { animation: none !important; }
+.sch-rock { position: absolute; width: 12.5%; height: 12.5%; display: flex; align-items: center; justify-content: center; font-size: 1.7rem; z-index: 3; pointer-events: none; filter: drop-shadow(0 2px 1px rgba(0,0,0,.25)); }
+
 </style>
 </head>
 <body>
@@ -2145,7 +2261,7 @@ window.HCC_LOGO = { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAboAAAFo
   HCC.APP = {
     name: 'Hashem Chess Puzzle',
     academy: 'Hashem Chess Castle',      // the academy behind the app, shown on the About sheet
-    version: '3.3.0',
+    version: '3.3.1',
     // Academy contact details shown on the About sheet. Leave a field empty to hide it.
     facebook: 'https://www.facebook.com/profile.php?id=61569383516230',
     phone: '',
@@ -2516,6 +2632,11 @@ window.HCC_LOGO = { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAboAAAFo
   (function (X) { ['ar', 'en', 'fr'].forEach(function (l) { for (var k in X[l]) STR[l][k] = X[l][k]; }); })({"ar": {"opAllOf": "كل ألغاز الافتتاح ده"}, "en": {"opAllOf": "All puzzles of this opening"}, "fr": {"opAllOf": "Tous les puzzles de cette ouverture"}});
   (function (X) { ['ar', 'en', 'fr'].forEach(function (l) { for (var k in X[l]) STR[l][k] = X[l][k]; }); })({"ar": {"lvl7": "سهل مع Stockfish", "lvl8": "متوسط", "lvl9": "لاعب نادي", "lvl10": "قوي", "lvl11": "قوي جدًا", "lvl12": "خبير", "lvl13": "ماستر مرشّح", "lvl14": "ماستر فيدي", "lvl15": "ماستر دولي", "lvl16": "جراند ماستر", "lvl17": "جراند ماستر قوي", "lvl18": "بطل عالم", "lvl19": "أقوى من البشر", "lvl20": "Stockfish بكامل قوته"}, "en": {"lvl7": "Stockfish easy", "lvl8": "Club player", "lvl9": "Strong club player", "lvl10": "Strong", "lvl11": "Very strong", "lvl12": "Expert", "lvl13": "Candidate master", "lvl14": "FIDE master", "lvl15": "International master", "lvl16": "Grandmaster", "lvl17": "Strong grandmaster", "lvl18": "World champion", "lvl19": "Beyond human", "lvl20": "Stockfish full strength"}, "fr": {"lvl7": "Stockfish facile", "lvl8": "Joueur de club", "lvl9": "Bon joueur de club", "lvl10": "Fort+", "lvl11": "Très fort", "lvl12": "Expert", "lvl13": "Candidat maître", "lvl14": "Maître FIDE", "lvl15": "Maître international", "lvl16": "Grand maître", "lvl17": "Grand maître fort", "lvl18": "Champion du monde", "lvl19": "Au-delà de l’humain", "lvl20": "Stockfish pleine puissance"}});
   (function (X) { ['ar', 'en', 'fr'].forEach(function (l) { for (var k in X[l]) STR[l][k] = X[l][k]; }); })({"ar": {"acBtn": "مناهج الأكاديمية الجاهزة", "acTitle": "مناهج الأكاديمية الجاهزة", "acSub": "دروس وتمارين جاهزة في الافتتاحات والنهايات والتكتيك والاستراتيجية، متراجعة بالكمبيوتر. اختار المواد وهتتضاف للمكتبة كل مادة في فولدر، وبعدها تقدر تعدّلها وتغيّر ترتيبها وتبعتها واجب زي أي ملف.", "acOpenings": "الافتتاحات", "acEndgames": "النهايات", "acTactics": "التكتيك", "acStrategy": "الاستراتيجية", "acFiles": "{k} ملفات · {n} تمرين", "acAdded": "{k} موجودين في المكتبة", "acAdd": "ضيف للمكتبة", "acAdding": "بيضيف {i} من {n}…", "acDone": "اتضاف {k} ملف للمكتبة", "acNothing": "كل الملفات دي موجودة في المكتبة بالفعل"}, "en": {"acBtn": "Ready-made academy courses", "acTitle": "Ready-made academy courses", "acSub": "Lessons and exercises in openings, endgames, tactics and strategy, checked by the engine. Pick the subjects and they are added to the library, one folder per subject; then you can edit them, reorder them and send them as homework like any file.", "acOpenings": "Openings", "acEndgames": "Endgames", "acTactics": "Tactics", "acStrategy": "Strategy", "acFiles": "{k} files · {n} exercises", "acAdded": "{k} already in the library", "acAdd": "Add to the library", "acAdding": "Adding {i} of {n}…", "acDone": "{k} files added to the library", "acNothing": "All of these files are already in the library"}, "fr": {"acBtn": "Cours prêts de l’académie", "acTitle": "Cours prêts de l’académie", "acSub": "Leçons et exercices d’ouvertures, finales, tactique et stratégie, vérifiés par le moteur. Choisissez les matières : elles sont ajoutées à la bibliothèque, un dossier par matière, puis modifiables et envoyables en devoir comme tout fichier.", "acOpenings": "Ouvertures", "acEndgames": "Finales", "acTactics": "Tactique", "acStrategy": "Stratégie", "acFiles": "{k} fichiers · {n} exercices", "acAdded": "{k} déjà dans la bibliothèque", "acAdd": "Ajouter à la bibliothèque", "acAdding": "Ajout {i} sur {n}…", "acDone": "{k} fichiers ajoutés à la bibliothèque", "acNothing": "Tous ces fichiers sont déjà dans la bibliothèque"}});
+  (function (X) { ['ar', 'en', 'fr'].forEach(function (l) { for (var k in X[l]) STR[l][k] = X[l][k]; }); })({"ar": {"gsAcc": "الدقة: الأبيض {w}% · الأسود {b}%", "gamesDbSub": "مباريات بطولات حقيقية، وفي كل مباراة لاعب واحد على الأقل لعب بدقة 95% أو أكتر. من غير إنترنت.", "exLocalNote": "من {n} مباراة عالية الدقة (لاعب على الأقل 95%+).", "licGames": "قاعدة المباريات مأخوذة من قاعدة بثّ Lichess (database.lichess.org)، واتصفّت على المباريات اللي فيها لاعب دقته 95% أو أكتر (بمعادلة Lichess ومن تقييمات المحرك اللي في الملفات)، واتعاد ترميزها."}, "en": {"gsAcc": "Accuracy: White {w}% · Black {b}%", "gamesDbSub": "Real tournament games in which at least one player reached 95% accuracy or more. Offline.", "exLocalNote": "From {n} high-accuracy games (at least one player 95%+).", "licGames": "The games database is adapted from the Lichess broadcast database (database.lichess.org), filtered to games in which a player reached 95%+ accuracy (Lichess formula, from the engine evaluations in the files) and re-encoded."}, "fr": {"gsAcc": "Précision : Blancs {w}% · Noirs {b}%", "gamesDbSub": "Parties de tournois où au moins un joueur a atteint 95 % de précision ou plus. Hors ligne.", "exLocalNote": "Sur {n} parties de haute précision (au moins un joueur à 95 %+).", "licGames": "La base de parties provient de la base des diffusions Lichess (database.lichess.org), filtrée sur les parties où un joueur a atteint 95 %+ de précision (formule Lichess, évaluations du moteur des fichiers), puis réencodée."}});
+  (function (X) { ['ar', 'en', 'fr'].forEach(function (l) { for (var k in X[l]) STR[l][k] = X[l][k]; }); })({"ar": {"gamesDbSub": "مباريات حقيقية من Lichess، في كل واحدة لاعب على الأقل دقته 95% أو أكتر (بمعادلة Lichess)، من غير إنترنت.", "exLocal": "عالية الدقة", "exLocalNote": "من {n} مباراة عالية الدقة (لاعب واحد على الأقل 95%+).", "licGames": "قاعدة المباريات مأخوذة من قاعدة مباريات Lichess المتحللة (database.lichess.org) بترخيص CC0، بعد تصفيتها للمباريات اللي فيها لاعب دقته 95% أو أكتر وإعادة ترميزها."}, "en": {"gamesDbSub": "Real Lichess games in which at least one player reached 95% accuracy or more (Lichess formula), offline.", "exLocal": "High accuracy", "exLocalNote": "From {n} high-accuracy games (at least one player 95%+).", "licGames": "The games database is adapted from the analysed Lichess games database (database.lichess.org), CC0: filtered to games where a player reached 95% accuracy or more, and re-encoded."}, "fr": {"gamesDbSub": "Vraies parties Lichess où au moins un joueur a atteint 95 % de précision ou plus (formule Lichess), hors ligne.", "exLocal": "Haute précision", "exLocalNote": "Sur {n} parties de haute précision (au moins un joueur à 95 %+).", "licGames": "La base de parties provient de la base des parties analysées de Lichess (database.lichess.org), CC0 : filtrée aux parties où un joueur a atteint 95 % de précision ou plus, puis réencodée."}});
+  (function (X) { ['ar', 'en', 'fr'].forEach(function (l) { for (var k in X[l]) STR[l][k] = X[l][k]; }); })({"ar": {"gsPlayerHint": "اسم المستخدم على Lichess"}, "en": {"gsPlayerHint": "Lichess username"}, "fr": {"gsPlayerHint": "Pseudo Lichess"}});
+  (function (X) { ['ar', 'en', 'fr'].forEach(function (l) { for (var k in X[l]) STR[l][k] = X[l][k]; }); })({"ar": {"acPieces": "حركة القطع (للمبتدئين خطوة بخطوة)"}, "en": {"acPieces": "Moving the pieces (step by step for beginners)"}, "fr": {"acPieces": "Déplacer les pièces (pas à pas pour débutants)"}});
+  (function (X) { ['ar', 'en', 'fr'].forEach(function (l) { for (var k in X[l]) STR[l][k] = X[l][k]; }); })({"ar": {"schTitle": "مدرسة القطع 🎨", "schHomeSub": "اتعلّم حركة كل قطعة بالرسوم والألعاب", "schIntro": "اختار قطعة، اتفرّج على حكايتها، وبعدين العب معاها وكسّب نجوم!", "schRace": "سباق لآخر صف 🏁", "schRaceSub": "مين أسرع قطعة توصل لآخر الرقعة؟", "schAgain": "تاني", "schNext": "التالي", "schPractice": "يلا نلعب! 🎮", "schIn2": "وصّل للنجمة في نقلتين", "schIn3": "وصّل للنجمة في 3 نقلات", "schRounds": "{k} من {n} جولات", "schToEnd": "لآخر صف", "schToEndSub": "من مكانها في أول الماتش لآخر صف في {n}", "schNotThere": "{p} مبيقدرش يروح هنا. شوف المربعات الزرقا!", "schAlmost": "قربت! 💪", "schTryAgain": "يلا نجرب تاني! لازم توصل للنجمة في {n}.", "schLeft": "فاضل {n}", "schYay1": "برافو عليك! 🌟", "schYay2": "انت بطل! 🏆", "schYay3": "ممتاز جدًا! 🎉", "schYay4": "شاطر شاطر! 👏", "schWin": "وصلت للنجمة في {n}!", "schAnother": "جولة تانية", "schShow": "وريني الطريق", "schBack": "رجوع للحكاية", "schWatch": "اتفرّج على الطريق...", "schYourTurn": "دورك! جرّب انت.", "schGo": "وصّل القطعة للنجمة ⭐ في {n} بالظبط. المس القطعة وبعدين المربع.", "schOwnNote": "الصخور 🪨 بتقفل الطريق.", "schOwnNoteN": "الحصان بينطّ فوق الصخور 🪨 بس مايقفش عليها.", "schEatNote": "العساكر السودا تقدر تاكلها مايل.", "schRaceGo": "{p} في مكانه في أول الماتش. وصّله لأي مربع في آخر صف ⭐ في {n}.", "schReady": "استعد... 🚦", "schMoveN": "نقلة {n}", "schRaceDone": "خلص السباق! 🏆", "schNMoves": "{n} نقلات", "schRaceIntro": "كل قطعة بتبدأ من مكانها في أول الماتش وبتجري لآخر صف. مين يوصل الأول؟", "schRaceNote": "الحساب ده على رقعة فاضية: كل قطعة لوحدها من غير ما حد يقف في طريقها."}, "en": {"schTitle": "Piece School 🎨", "schHomeSub": "Learn how every piece moves with cartoons and games", "schIntro": "Pick a piece, watch its story, then play with it and win stars!", "schRace": "Race to the last row 🏁", "schRaceSub": "Which piece reaches the end of the board first?", "schAgain": "Again", "schNext": "Next", "schPractice": "Let's play! 🎮", "schIn2": "Reach the star in 2 moves", "schIn3": "Reach the star in 3 moves", "schRounds": "{k} of {n} rounds", "schToEnd": "To the last row", "schToEndSub": "From its starting square to the last row in {n}", "schNotThere": "{p} cannot go there. Look at the blue squares!", "schAlmost": "So close! 💪", "schTryAgain": "Let's try again! Reach the star in {n}.", "schLeft": "{n} left", "schYay1": "Well done! 🌟", "schYay2": "You are a hero! 🏆", "schYay3": "Excellent! 🎉", "schYay4": "Great job! 👏", "schWin": "You reached the star in {n}!", "schAnother": "Another round", "schShow": "Show me the way", "schBack": "Back to the story", "schWatch": "Watch the way...", "schYourTurn": "Your turn! Try it.", "schGo": "Take the piece to the star ⭐ in exactly {n}. Touch the piece, then the square.", "schOwnNote": "Rocks 🪨 block the way.", "schOwnNoteN": "The knight jumps over rocks 🪨 but cannot land on them.", "schEatNote": "You may take the black pawns diagonally.", "schRaceGo": "{p} is on its starting square. Take it to any square on the last row ⭐ in {n}.", "schReady": "Ready... 🚦", "schMoveN": "Move {n}", "schRaceDone": "The race is over! 🏆", "schNMoves": "{n} moves", "schRaceIntro": "Each piece starts from its place at the start of the game and runs to the last row. Who gets there first?", "schRaceNote": "Counted on an empty board: each piece on its own, with nobody in the way."}, "fr": {"schTitle": "Piece School 🎨", "schHomeSub": "Learn how every piece moves with cartoons and games", "schIntro": "Pick a piece, watch its story, then play with it and win stars!", "schRace": "Race to the last row 🏁", "schRaceSub": "Which piece reaches the end of the board first?", "schAgain": "Again", "schNext": "Next", "schPractice": "Let's play! 🎮", "schIn2": "Reach the star in 2 moves", "schIn3": "Reach the star in 3 moves", "schRounds": "{k} of {n} rounds", "schToEnd": "To the last row", "schToEndSub": "From its starting square to the last row in {n}", "schNotThere": "{p} cannot go there. Look at the blue squares!", "schAlmost": "So close! 💪", "schTryAgain": "Let's try again! Reach the star in {n}.", "schLeft": "{n} left", "schYay1": "Well done! 🌟", "schYay2": "You are a hero! 🏆", "schYay3": "Excellent! 🎉", "schYay4": "Great job! 👏", "schWin": "You reached the star in {n}!", "schAnother": "Another round", "schShow": "Show me the way", "schBack": "Back to the story", "schWatch": "Watch the way...", "schYourTurn": "Your turn! Try it.", "schGo": "Take the piece to the star ⭐ in exactly {n}. Touch the piece, then the square.", "schOwnNote": "Rocks 🪨 block the way.", "schOwnNoteN": "The knight jumps over rocks 🪨 but cannot land on them.", "schEatNote": "You may take the black pawns diagonally.", "schRaceGo": "{p} is on its starting square. Take it to any square on the last row ⭐ in {n}.", "schReady": "Ready... 🚦", "schMoveN": "Move {n}", "schRaceDone": "The race is over! 🏆", "schNMoves": "{n} moves", "schRaceIntro": "Each piece starts from its place at the start of the game and runs to the last row. Who gets there first?", "schRaceNote": "Counted on an empty board: each piece on its own, with nobody in the way."}});
   HCC.t = function (key, vars) {
     var s = (STR[HCC.store.data.lang] || STR.ar)[key];
     if (s === undefined) s = STR.en[key] !== undefined ? STR.en[key] : key;
@@ -3733,6 +3854,7 @@ window.HCC_LOGO = { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAboAAAFo
     g.be = new Uint16Array(buf, o, n); o += 2 * n;
     g.date = new Uint16Array(buf, o, n); o = align4(o + 2 * n);
     g.res = new Uint8Array(buf, o, n); o = align4(o + n);
+    if (dv.getUint8(3) === 50) { g.aw = new Uint8Array(buf, o, n); o += n; g.ab = new Uint8Array(buf, o, n); o = align4(o + n); }   // 'HCG2': accuracies
     g.start = new Uint32Array(buf, o, n + 1); o += 4 * (n + 1);
     g.moves = new Uint8Array(buf, o, ml);
     return g;
@@ -3768,7 +3890,7 @@ window.HCC_LOGO = { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAboAAAFo
   }
   db.info = function (i) {
     return { id: i, white: players[G.w[i]], black: players[G.b[i]], whiteElo: G.we[i], blackElo: G.be[i],
-      event: events[G.e[i]], date: dateText(G.date[i]), year: 2000 + (G.date[i] >> 9), result: ['1-0', '½-½', '0-1', '*'][G.res[i]], plies: G.start[i + 1] - G.start[i] };
+      event: events[G.e[i]], date: dateText(G.date[i]), year: 2000 + (G.date[i] >> 9), result: ['1-0', '½-½', '0-1', '*'][G.res[i]], plies: G.start[i + 1] - G.start[i], accW: G.aw ? G.aw[i] : null, accB: G.ab ? G.ab[i] : null };
   };
   /** The game's moves as UCI strings. */
   db.moves = function (i) {
@@ -5469,7 +5591,7 @@ window.HCC_LOGO = { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAboAAAFo
     }
     /** The ready-made academy courses: the admin adds them to the library (one folder per subject) and edits them there like any file. */
     function academySheet() {
-      var SUBJ = [['1-', 'acOpenings', '📖'], ['2-', 'acEndgames', '🏁'], ['3-', 'acTactics', '⚔️'], ['4-', 'acStrategy', '🧠']];
+      var SUBJ = [['0-', 'acPieces', '♟️'], ['1-', 'acOpenings', '📖'], ['2-', 'acEndgames', '🏁'], ['3-', 'acTactics', '⚔️'], ['4-', 'acStrategy', '🧠']];
       var have = {}; docs.forEach(function (d) { have[d.title] = true; });
       var files = (content.academy || []).map(function (f) { var m = /\[Course "([^"]+)"\]/.exec(f.text); return { f: f, title: pick(m ? m[1] : f.name.replace(/\.pgn$/, '')), n: content.check(f.name, f.text) }; });
       var box = h('div', { class: 'list ac-sheet' }), picks = [];
@@ -7174,6 +7296,7 @@ window.HCC_LOGO = { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAboAAAFo
     return h('a', { class: 'btn primary apk-btn', href: APK_URL, rel: 'noopener', download: 'HashemChessPuzzle.apk' }, '📲 ' + t('apkGet'), h('span', { class: 'apk-sub', text: t('apkSub') }));
   }
   function homeView() {
+    if (state.school) return schoolView();
     if (state.cv && (role() === 'coach' || (/^ad/.test(state.cv.page) && HCC.cloud.isAdmin()))) return coachView();
     setTop();
     var next = content.nextUnit(), pz = store.data.puzzle, page = h('div', { class: 'page' });
@@ -7198,6 +7321,9 @@ window.HCC_LOGO = { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAboAAAFo
         h('p', { class: 'muted', text: t('heroPuzzlesSub') }),
         h('div', { class: 'btns' }, btn(t('start'), 'primary', function () { go('puzzles'); }))));
     }
+    if (schoolAllowed()) page.appendChild(h('button', { type: 'button', class: 'card tap sch-home', onclick: function () { HCC.openSchool(); } },
+      h('div', { class: 'sch-home-toons' }, toon('N', 40), toon('Q', 40), toon('P', 40)),
+      h('div', { class: 'grow' }, h('h3', { text: t('schTitle') }), h('span', { class: 'small', text: t('schHomeSub') })), chev()));
     page.appendChild(h('div', { class: 'grid2' },
       h('button', { type: 'button', class: 'card tap', style: 'flex-direction:column;align-items:flex-start;gap:4px', onclick: function () { go('puzzles'); } },
         h('span', { class: 'eyebrow', text: t('puzzleRating') }), h('span', { class: 'big', text: String(pz.rating) }),
@@ -7376,6 +7502,481 @@ window.HCC_LOGO = { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAboAAAFo
       return false;
     }, function () { return false; });
   }
+  // ================================================================ Piece School: colourful, step-by-step lessons on how each
+  // piece moves (for children who need more time): a cartoon for each piece, then "reach the star in 2 / 3 moves", and the race
+  // of all the pieces to the last rank.
+  var SCH = {
+    R: { n: C.ROOK, col: '#ff5d73', name: ['الطابية', 'The Rook'], ic: '🏰', start: 'a1' },
+    N: { n: C.KNIGHT, col: '#ff9f1c', name: ['الحصان', 'The Knight'], ic: '🐴', start: 'b1' },
+    B: { n: C.BISHOP, col: '#2ec4b6', name: ['الفيل', 'The Bishop'], ic: '⛪', start: 'c1' },
+    Q: { n: C.QUEEN, col: '#9b5de5', name: ['الوزير', 'The Queen'], ic: '👑', start: 'd1' },
+    K: { n: C.KING, col: '#3a86ff', name: ['الملك', 'The King'], ic: '🤴', start: 'e1' },
+    P: { n: C.PAWN, col: '#f4a300', name: ['العسكري', 'The Pawn'], ic: '💂', start: 'f2' }
+  };
+  var SCH_ORDER = ['R', 'B', 'Q', 'K', 'N', 'P'];
+  function sL(x) { return store.data.lang === 'ar' ? x[0] : x[1]; }
+  var SVGN = 'http://www.w3.org/2000/svg';
+  function ssv(tag, at, kids) { var e = document.createElementNS(SVGN, tag); for (var k in at || {}) e.setAttribute(k, at[k]); (kids || []).forEach(function (c) { if (c) e.appendChild(c); }); return e; }
+  /** A cartoon piece: the piece shape in its colour, with big blinking eyes, cheeks and a mouth that can talk. */
+  function toon(key, size) {
+    var P = SCH[key], eyeY = { R: 52, N: 40, B: 52, Q: 55, K: 58, P: 50 }[key], eyeX = key === 'N' ? [44, 58] : [41, 59], mw = eyeX[1] - eyeX[0];
+    var s = ssv('svg', { viewBox: '0 0 100 100', width: size || 64, height: size || 64, class: 'toon toon-' + key, overflow: 'visible' }, [
+      ssv('use', { href: '#pc-' + P.n, fill: P.col, stroke: '#fff', 'stroke-width': 3, 'paint-order': 'stroke' }),
+      ssv('ellipse', { cx: 50, cy: 30, rx: 9, ry: 4, fill: '#fff', opacity: .35, transform: 'rotate(-20 50 30)' }),
+      ssv('g', { class: 'eyes', style: 'animation-delay:' + (Math.random() * 3).toFixed(2) + 's' }, [
+        ssv('ellipse', { cx: eyeX[0], cy: eyeY, rx: 6.5, ry: 7.5, fill: '#fff', stroke: '#1b1b3a', 'stroke-width': .8 }), ssv('ellipse', { cx: eyeX[1], cy: eyeY, rx: 6.5, ry: 7.5, fill: '#fff', stroke: '#1b1b3a', 'stroke-width': .8 }),
+        ssv('g', { class: 'pupils' }, [ssv('circle', { cx: eyeX[0] + 1, cy: eyeY + 1, r: 3.4, fill: '#1b1b3a' }), ssv('circle', { cx: eyeX[1] + 1, cy: eyeY + 1, r: 3.4, fill: '#1b1b3a' }),
+          ssv('circle', { cx: eyeX[0] + 2.2, cy: eyeY - .4, r: 1.1, fill: '#fff' }), ssv('circle', { cx: eyeX[1] + 2.2, cy: eyeY - .4, r: 1.1, fill: '#fff' })])]),
+      ssv('path', { class: 'mouth', d: 'M' + (eyeX[0] + 2) + ' ' + (eyeY + 11) + ' q ' + (mw / 2 - 2) + ' 8 ' + (mw - 4) + ' 0 z', fill: '#c2185b', stroke: '#1b1b3a', 'stroke-width': 2, 'stroke-linejoin': 'round' }),
+      ssv('circle', { cx: eyeX[0] - 6, cy: eyeY + 9, r: 3.4, fill: '#ff8fab', opacity: .75 }), ssv('circle', { cx: eyeX[1] + 6, cy: eyeY + 9, r: 3.4, fill: '#ff8fab', opacity: .75 })
+    ]);
+    return s;
+  }
+  /** Turns the eyes towards a direction (dx, dy in -1..1). */
+  function look(svg, dx, dy) { var p = svg && svg.querySelector('.pupils'); if (p) p.setAttribute('transform', 'translate(' + (dx * 2.2).toFixed(2) + ',' + (dy * 2.2).toFixed(2) + ')'); }
+  function sqi(s) { return C.sqIndex(s); }
+  function sqn(i) { return 'abcdefgh'.charAt(i & 7) + (8 - (i >> 4)); }
+  /** Squares a piece reaches from `from` on a board of blockers (own pieces) and targets it may take (enemy pieces). */
+  function schMoves(key, from, own, enemy) {
+    var out = [], b = {}, i, to;
+    (own || []).forEach(function (s) { b[s] = 1; }); (enemy || []).forEach(function (s) { b[s] = 2; });
+    function add(s) { if (s & 0x88) return false; if (!b[s]) { out.push(s); return true; } if (b[s] === 2) out.push(s); return false; }
+    var KN = [-33, -31, -18, -14, 14, 18, 31, 33], KG = [-17, -16, -15, -1, 1, 15, 16, 17], RK = [-16, -1, 1, 16], BS = [-17, -15, 15, 17];
+    if (key === 'P') {
+      to = from - 16;
+      if (!(to & 0x88) && !b[to]) { out.push(to); if ((from >> 4) === 6 && !b[to - 16]) out.push(to - 16); }
+      [-17, -15].forEach(function (d) { var s = from + d; if (!(s & 0x88) && b[s] === 2) out.push(s); });
+    } else if (key === 'N' || key === 'K') (key === 'N' ? KN : KG).forEach(function (d) { add(from + d); });
+    else {
+      var dirs = key === 'R' ? RK : key === 'B' ? BS : RK.concat(BS);
+      for (i = 0; i < dirs.length; i++) for (to = from + dirs[i]; add(to); to += dirs[i]) { /* slide */ }
+    }
+    return out;
+  }
+  /** Fewest moves from `from` to every square (enemy pieces disappear when taken), and one shortest path to each. */
+  function schBfs(key, from, own, enemy) {
+    var dist = {}, prev = {}, q = [from]; dist[from] = 0;
+    while (q.length) {
+      var s = q.shift(), en = (enemy || []).filter(function (e) { return e !== s; });
+      schMoves(key, s, own, en).forEach(function (t2) { if (dist[t2] === undefined) { dist[t2] = dist[s] + 1; prev[t2] = s; q.push(t2); } });
+    }
+    return { dist: dist, path: function (to) { var p = []; while (to !== undefined && to !== from) { p.unshift(to); to = prev[to]; } return p; } };
+  }
+  function allSq() { var a = []; for (var r = 0; r < 8; r++) for (var f = 0; f < 8; f++) a.push(r * 16 + f); return a; }
+  function rnd(a) { return a[Math.floor(Math.random() * a.length)]; }
+  /** A new "reach the star in exactly n moves" exercise for a piece. */
+  function schTask(key, n) {
+    for (var tries = 0; tries < 400; tries++) {
+      var sqs = allSq(), from = rnd(key === 'P' ? sqs.filter(function (s) { return (s >> 4) === 6 || ((s >> 4) >= 4 && (s >> 4) <= 6 && n === 2); }) : sqs);
+      var own = [], enemy = [];
+      // rooks, bishops and queens reach any square in 2 moves on an empty board: blockers make the 3-move puzzles
+      var nb = key === 'P' ? 0 : (n === 3 && 'RBQ'.indexOf(key) >= 0) ? 3 + Math.floor(Math.random() * 4) : Math.random() < .4 ? 1 + Math.floor(Math.random() * 2) : 0;
+      while (own.length < nb) { var o = rnd(sqs); if (o !== from && own.indexOf(o) < 0) own.push(o); }   // rocks
+      if (key === 'P') { var ne = 1 + Math.floor(Math.random() * 3); while (enemy.length < ne) { var e = rnd(sqs.filter(function (s) { return (s >> 4) >= 1 && (s >> 4) < (from >> 4); })); if (enemy.indexOf(e) < 0) enemy.push(e); } }
+      var B = schBfs(key, from, own, enemy), cand = Object.keys(B.dist).map(Number).filter(function (s) { return B.dist[s] === n && own.indexOf(s) < 0 && enemy.indexOf(s) < 0; });
+            if (cand.length) { var to = rnd(cand); return { key: key, from: from, own: own, enemy: enemy, to: to, n: n, path: B.path(to) }; }
+    }
+    return null;
+  }
+  function schSpeak(text) {
+    try {
+      if (!root.speechSynthesis) return;
+      root.speechSynthesis.cancel();
+      var u = new root.SpeechSynthesisUtterance(text); u.lang = store.data.lang === 'ar' ? 'ar-EG' : 'en-US'; u.rate = .9;
+      root.speechSynthesis.speak(u);
+    } catch (e) { /* no voice on this device */ }
+  }
+  /** "1 move", "2 moves", "3 moves" in proper Arabic. */
+  function nMoves(n) { return store.data.lang === 'ar' ? (n === 1 ? 'نقلة واحدة' : n === 2 ? 'نقلتين' : n <= 10 ? n + ' نقلات' : n + ' نقلة') : n + (n === 1 ? ' move' : ' moves'); }
+  function schData() { if (!store.data.school) store.data.school = {}; return store.data.school; }
+
+  // ---------------------------------------------------------------- the cartoon: a candy board and a piece that walks on it
+  var SCENES = {
+    R: [
+      { say: ['أنا الطابية! 🏰 بمشي في خط مستقيم بس: لفوق، لتحت، يمين، وشمال.', 'I am the Rook! 🏰 I move only in straight lines: up, down, right and left.'], at: 'd4', rays: [-16, 16, -1, 1] },
+      { say: ['وأقدر أمشي خانات كتير مرة واحدة! زوووم 💨', 'And I can go many squares at once! Zoooom 💨'], at: 'd4', path: ['d8', 'd4', 'h4', 'a4', 'd4'] },
+      { say: ['بس أنا مبعرفش أنطّ! لو قطعة في طريقي لازم أقف قبلها. 🛑', 'But I cannot jump! If a piece is in my way, I stop before it. 🛑'], at: 'd4', own: ['d7'], path: ['d6'], bump: 'd7' }
+    ],
+    B: [
+      { say: ['أنا الفيل! ⛪ بمشي مايل بس، زي علامة ×.', 'I am the Bishop! ⛪ I move only diagonally, like an ×.'], at: 'd4', rays: [-17, -15, 15, 17] },
+      { say: ['أقدر أمشي مايل خانات كتير مرة واحدة. ويييي! 🛝', 'I can slide diagonally many squares at once. Wheee! 🛝'], at: 'c1', path: ['h6', 'f8', 'a3', 'c1'] },
+      { say: ['سر صغير: أنا بفضل طول الماتش على نفس لون المربعات! 🎨', 'A little secret: I stay on the same colour of squares all game! 🎨'], at: 'c1', colour: true }
+    ],
+    Q: [
+      { say: ['أنا الوزير! 👑 أقوى قطعة. بمشي مستقيم زي الطابية، ومايل زي الفيل.', 'I am the Queen! 👑 The strongest piece. I move straight like a rook and diagonally like a bishop.'], at: 'd4', rays: [-16, 16, -1, 1, -17, -15, 15, 17] },
+      { say: ['أروح في أي اتجاه من التمانية، وخانات كتير مرة واحدة! ✨', 'I go in any of the eight directions, many squares at once! ✨'], at: 'd4', path: ['d8', 'a5', 'e1', 'h4', 'd4'] }
+    ],
+    K: [
+      { say: ['أنا الملك! 🤴 أهم قطعة. بمشي خطوة واحدة بس، في أي اتجاه.', 'I am the King! 🤴 The most important piece. I move just one step, in any direction.'], at: 'e4', rays: [-17, -16, -15, -1, 1, 15, 16, 17], one: true },
+      { say: ['خطوة... خطوة... خطوة. بالراحة وبأمان. 👣', 'Step... step... step. Slowly and safely. 👣'], at: 'e4', path: ['e5', 'f6', 'g6', 'g5', 'f4', 'e4'] }
+    ],
+    N: [
+      { say: ['أنا الحصان! 🐴 بمشي على شكل حرف L: خطوتين مستقيم، وبعدين خطوة على الجنب.', 'I am the Knight! 🐴 I move in an L: two steps straight, then one step to the side.'], at: 'd4', ell: ['d5', 'd6', 'e6'], path: ['e6'], jump: true },
+      { say: ['من مكاني أقدر أنطّ لتمن مربعات. شوف النجوم! ⭐', 'From here I can jump to eight squares. Look at the stars! ⭐'], at: 'd4', stars: ['c6', 'e6', 'f5', 'f3', 'e2', 'c2', 'b3', 'b5'] },
+      { say: ['وأنا القطعة الوحيدة اللي بتنطّ فوق القطع! هوب! 🦘', 'And I am the only piece that jumps over other pieces! Hop! 🦘'], at: 'b1', own: ['a2', 'b2', 'c2', 'd2'], path: ['c3'], jump: true }
+    ],
+    P: [
+      { say: ['أنا العسكري! 💂 بمشي لقدّام بس. وفي أول نقلة ليّا أقدر أمشي خطوتين.', 'I am the Pawn! 💂 I only move forward. On my very first move I may go two steps.'], at: 'e2', path: ['e4'] },
+      { say: ['بعد كده خطوة واحدة بس كل مرة. ومبرجعش لورا أبدًا!', 'After that, only one step each time. And I never go back!'], at: 'e4', path: ['e5', 'e6'] },
+      { say: ['بمشي لقدّام، لكن باكل مايل! 😋', 'I move forward, but I capture diagonally! 😋'], at: 'e5', enemy: ['d6', 'e6'], path: ['d6'] },
+      { say: ['ولما أوصل لآخر صف... أتحوّل لوزير! 👑🎉', 'And when I reach the last row... I turn into a queen! 👑🎉'], at: 'e6', path: ['e7', 'e8'], promote: true }
+    ]
+  };
+  /** The cartoon stage: sky, sun and drifting clouds over a candy-coloured board in a wooden frame; cartoon pieces hop on it
+   *  with squash and stretch, shadows, dust puffs, speed lines and sparkles. */
+  function schStage() {
+    var root2 = ssv('svg', { viewBox: '-6 -22 92 108', class: 'sch-stage' }), defs = ssv('defs'), bg = ssv('g'), sqs = ssv('g'), fx = ssv('g'), sh = ssv('g'), pcs = ssv('g'), top = ssv('g');
+    defs.innerHTML = '<linearGradient id="schSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd3ff"/><stop offset="1" stop-color="#d8f3ff"/></linearGradient>' +
+      '<linearGradient id="schWood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb347"/><stop offset="1" stop-color="#e07b39"/></linearGradient>';
+    root2.appendChild(defs);
+    bg.appendChild(ssv('rect', { x: -6, y: -22, width: 92, height: 108, fill: 'url(#schSky)' }));
+    var sun = ssv('g', { class: 'sch-sun', transform: 'translate(72,-12)' }, [ssv('g', { class: 'sch-rays' }, [0, 45, 90, 135, 180, 225, 270, 315].map(function (a) { return ssv('rect', { x: -.6, y: -9.5, width: 1.2, height: 3.4, rx: .6, fill: '#ffd60a', transform: 'rotate(' + a + ')' }); })),
+      ssv('circle', { r: 5, fill: '#ffd60a' }), ssv('circle', { cx: -1.6, cy: -.8, r: .6, fill: '#5a3b00' }), ssv('circle', { cx: 1.6, cy: -.8, r: .6, fill: '#5a3b00' }), ssv('path', { d: 'M-1.8 1.2 q1.8 1.8 3.6 0', fill: 'none', stroke: '#5a3b00', 'stroke-width': .6, 'stroke-linecap': 'round' })]);
+    bg.appendChild(sun);
+    [[6, -14, 1, 0], [34, -9, .8, -9], [54, -17, .6, -4]].forEach(function (c) {
+      bg.appendChild(ssv('g', { class: 'sch-cloud', style: 'animation-delay:' + c[3] + 's' }, [ssv('g', { transform: 'translate(' + c[0] + ',' + c[1] + ') scale(' + c[2] + ')' }, [
+        ssv('ellipse', { cx: 0, cy: 0, rx: 6, ry: 3.2, fill: '#fff' }), ssv('circle', { cx: -2.5, cy: -2, r: 3, fill: '#fff' }), ssv('circle', { cx: 2, cy: -2.6, r: 3.6, fill: '#fff' })])]));
+    });
+    bg.appendChild(ssv('rect', { x: -6, y: 82, width: 92, height: 6, fill: '#8ac926' }));
+    bg.appendChild(ssv('rect', { x: -3.2, y: -3.2, width: 86.4, height: 86.4, rx: 3.5, fill: 'url(#schWood)', stroke: '#9c4a14', 'stroke-width': .8 }));
+    for (var r = 0; r < 8; r++) for (var f = 0; f < 8; f++) sqs.appendChild(ssv('rect', { x: f * 10, y: r * 10, width: 10, height: 10, fill: (r + f) & 1 ? '#ffc9de' : '#fff3c4' }));
+    root2.appendChild(bg); root2.appendChild(sqs); root2.appendChild(fx); root2.appendChild(sh); root2.appendChild(pcs); root2.appendChild(top);
+    function xy(s) { var i = sqi(s); return [(i & 7) * 10, (i >> 4) * 10]; }
+    function tmp(el, ms) { top.appendChild(el); setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, ms || 900); return el; }
+    function place(g, x, y, sx, sy, rot) {
+      g.setAttribute('transform', 'translate(' + x.toFixed(2) + ',' + y.toFixed(2) + ')');
+      g._body.setAttribute('transform', 'translate(5,10) rotate(' + (rot || 0).toFixed(1) + ') scale(' + (sx || 1).toFixed(3) + ',' + (sy || 1).toFixed(3) + ') translate(-5,-10)');
+    }
+    var api = {
+      el: root2,
+      clear: function () { HCC.clear(fx); HCC.clear(sh); HCC.clear(pcs); HCC.clear(top); },
+      piece: function (key, s, enemy) {
+        var g = ssv('g', { class: 'sch-pc' }), p = xy(s), body = ssv('g'), inner;
+        if (enemy) inner = ssv('use', { href: '#pc-' + SCH[key].n, fill: '#3b3b5c', stroke: '#fff', 'stroke-width': 3, x: 1, y: 1, width: 8, height: 8 });
+        else { inner = toon(key, 12.5); inner.setAttribute('x', -1.25); inner.setAttribute('y', -3); }
+        var wrap = ssv('g', { class: 'sch-w' }, [inner]); body.appendChild(wrap); g.appendChild(body); g._wrap = wrap; g._body = body; g._toon = enemy ? null : inner; g._at = p;
+        var shadow = ssv('ellipse', { cx: p[0] + 5, cy: p[1] + 9.3, rx: 3.4, ry: .9, fill: 'rgba(60,20,60,.22)' }); sh.appendChild(shadow); g._sh = shadow;
+        place(g, p[0], p[1]); pcs.appendChild(g); return g;
+      },
+      own: function (s) { var p = xy(s); var g = ssv('g', { transform: 'translate(' + p[0] + ',' + p[1] + ')' }, [ssv('use', { href: '#pc-1', fill: '#ffffff', stroke: '#9aa0b8', 'stroke-width': 4, x: 1, y: 1, width: 8, height: 8 })]); pcs.appendChild(g); return g; },
+      glow: function (s, col, delay, star) {
+        var p = xy(s), e = star ? ssv('text', { x: p[0] + 5, y: p[1] + 7.6, 'text-anchor': 'middle', 'font-size': 7, class: 'sch-pop sch-twk', style: 'animation-delay:' + (delay || 0) + 'ms' }) : ssv('circle', { cx: p[0] + 5, cy: p[1] + 5, r: 3.4, fill: col, class: 'sch-pop', style: 'animation-delay:' + (delay || 0) + 'ms' });
+        if (star) e.textContent = '⭐';
+        fx.appendChild(e);
+      },
+      tint: function (s, col, delay) { var p = xy(s); fx.appendChild(ssv('rect', { x: p[0] + .5, y: p[1] + .5, width: 9, height: 9, rx: 1.5, fill: col, opacity: .55, class: 'sch-pop', style: 'animation-delay:' + (delay || 0) + 'ms' })); },
+      trail: function (a, b, col) { var p = xy(a), q = xy(b); fx.appendChild(ssv('line', { x1: p[0] + 5, y1: p[1] + 5, x2: q[0] + 5, y2: q[1] + 5, stroke: col, 'stroke-width': 1.6, 'stroke-linecap': 'round', 'stroke-dasharray': '2 1.6', class: 'sch-draw' })); },
+      /** Dust puffs where a piece lands. */
+      puff: function (x, y) { [-1, 1].forEach(function (d) { for (var i = 0; i < 3; i++) tmp(ssv('circle', { cx: x + 5 + d * (1.5 + i), cy: y + 9, r: 1.2 - i * .25, fill: '#fff', stroke: '#e6d5c3', 'stroke-width': .2, class: 'sch-puff', style: '--dx:' + (d * (2 + i * 1.6)) + 'px;animation-delay:' + i * 40 + 'ms' }), 700); }); },
+      sparkle: function (x, y, col) { var e = ssv('text', { x: x + 5, y: y + 6, 'text-anchor': 'middle', 'font-size': 3.2, class: 'sch-spark' }); e.textContent = rnd(['✨', '⭐', '💫']); tmp(e, 800); },
+      speed: function (x, y, dx, dy) { for (var i = 0; i < 3; i++) tmp(ssv('line', { x1: x + 5 - dx * 3, y1: y + 3 + i * 2 - dy * 3, x2: x + 5 - dx * 7, y2: y + 3 + i * 2 - dy * 7, stroke: '#fff', 'stroke-width': .7, 'stroke-linecap': 'round', class: 'sch-speed' }), 400); },
+      confetti: function (x, y, n) {
+        for (var i = 0; i < (n || 18); i++) {
+          var a = Math.random() * Math.PI * 2, d = 8 + Math.random() * 14;
+          tmp(ssv('rect', { x: x + 5, y: y + 5, width: 1.6, height: .9, rx: .3, fill: RAINBOW[i % RAINBOW.length], class: 'sch-conf', style: '--tx:' + (Math.cos(a) * d).toFixed(1) + 'px;--ty:' + (Math.sin(a) * d - 6).toFixed(1) + 'px;--r:' + Math.round(Math.random() * 720 - 360) + 'deg' }), 1300);
+        }
+      },
+      big: function (text, col) { var e = ssv('text', { x: 40, y: 46, 'text-anchor': 'middle', 'font-size': 26, 'font-weight': 900, fill: col || '#ff595e', stroke: '#fff', 'stroke-width': 1.6, 'paint-order': 'stroke', class: 'sch-big' }); e.textContent = text; tmp(e, 900); },
+      /** Drops a piece onto its square from the sky, with a bounce. */
+      drop: function (g) {
+        return new Promise(function (res) {
+          var p = g._at, t0 = null, d = 650;
+          function step(ts) {
+            if (!g.isConnected) return res();
+            if (t0 === null) t0 = ts; var k = Math.min(1, (ts - t0) / d), y, sx = 1, sy = 1;
+            if (k < .6) { var q = k / .6; y = p[1] - 30 * (1 - q * q); sx = .9; sy = 1.12; }
+            else { var b = (k - .6) / .4; y = p[1] - Math.sin(b * Math.PI) * 3 * (1 - b); sy = 1 - Math.sin(b * Math.PI) * .22; sx = 1 + Math.sin(b * Math.PI) * .18; }
+            place(g, p[0], y, sx, sy); g._sh.setAttribute('rx', (3.4 * (k < .6 ? .4 + k : 1)).toFixed(2));
+            if (k < 1) requestAnimationFrame(step); else { place(g, p[0], p[1]); api.puff(p[0], p[1]); res(); }
+          }
+          requestAnimationFrame(step);
+        });
+      },
+      /** Moves a piece to square s with anticipation, squash and stretch; jump = a high arc through the air. */
+      move: function (g, s, jump, ms) {
+        return new Promise(function (res) {
+          var a = g._at, b = xy(s), t0 = null, dist = Math.hypot(b[0] - a[0], b[1] - a[1]) / 10, d = ms || Math.max(420, 300 + dist * 120), lastSp = 0;
+          var dx = Math.sign(b[0] - a[0]), dy = Math.sign(b[1] - a[1]), slide = !jump && dist > 1.6;
+          look(g._toon, dx, dy);
+          function step(ts) {
+            if (!g.isConnected) return res();
+            if (t0 === null) t0 = ts; var k = Math.min(1, (ts - t0) / d), sx = 1, sy = 1, rot = 0, X, Y, hgt;
+            if (k < .15) { var c = k / .15; sx = 1 + .15 * c; sy = 1 - .2 * c; X = a[0]; Y = a[1]; hgt = 0; }   // crouch
+            else {
+              var u = (k - .15) / .85, e = u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+              X = a[0] + (b[0] - a[0]) * e; hgt = jump ? Math.sin(u * Math.PI) * 12 : slide ? Math.abs(Math.sin(u * Math.PI * Math.max(1, Math.round(dist)))) * 1.6 : Math.sin(u * Math.PI) * 3;
+              Y = a[1] + (b[1] - a[1]) * e - hgt;
+              sx = .88; sy = 1.14; rot = slide ? dx * 8 : jump ? dx * 14 * Math.cos(u * Math.PI) : 0;
+              if (u > .9) { var l = (u - .9) / .1; sx = 1 + .2 * l; sy = 1 - .22 * l; }
+              if (ts - lastSp > 70) { lastSp = ts; if (slide) api.speed(X, Y, dx, dy); else if (jump) api.sparkle(X, Y); }
+            }
+            place(g, X, Y, sx, sy, rot);
+            g._sh.setAttribute('cx', (X + 5).toFixed(2)); g._sh.setAttribute('cy', (a[1] + (b[1] - a[1]) * Math.min(1, Math.max(0, (k - .15) / .85)) + 9.3).toFixed(2));
+            g._sh.setAttribute('rx', (3.4 * (1 - Math.min(.6, (hgt || 0) / 20))).toFixed(2));
+            if (k < 1) requestAnimationFrame(step);
+            else {
+              g._at = b; api.puff(b[0], b[1]);
+              var t1 = null; requestAnimationFrame(function sp(ts2) { if (!g.isConnected) return res(); if (t1 === null) t1 = ts2; var q = Math.min(1, (ts2 - t1) / 260), w = Math.sin(q * Math.PI * 2) * (1 - q);
+                place(g, b[0], b[1], 1 + .2 * w, 1 - .2 * w); if (q < 1) requestAnimationFrame(sp); else { look(g._toon, 0, 0); res(); } });
+            }
+          }
+          requestAnimationFrame(step);
+        });
+      },
+      /** A happy jump on the spot (with a little spin). */
+      cheer: function (g) {
+        return new Promise(function (res) {
+          var p = g._at, t0 = null;
+          function step(ts) { if (!g.isConnected) return res(); if (t0 === null) t0 = ts; var k = Math.min(1, (ts - t0) / 700), y = Math.sin(k * Math.PI) * 7;
+            place(g, p[0], p[1] - y, 1, 1, k * 360); if (k < 1) requestAnimationFrame(step); else { place(g, p[0], p[1]); api.puff(p[0], p[1]); res(); } }
+          requestAnimationFrame(step); api.confetti(p[0], p[1], 14);
+        });
+      },
+      shake: function (g) { var p = g._at, t0 = null; requestAnimationFrame(function st2(ts) { if (t0 === null) t0 = ts; var k = Math.min(1, (ts - t0) / 500); place(g, p[0] + Math.sin(k * 30) * 1.2 * (1 - k), p[1], 1, 1, Math.sin(k * 30) * 6 * (1 - k)); if (k < 1) requestAnimationFrame(st2); }); var e = ssv('text', { x: p[0] + 8, y: p[1] - 1, 'font-size': 5, class: 'sch-spark' }); e.textContent = '💥'; tmp(e, 800); },
+      talk: function (g, on) { if (g && g._toon) g._toon.classList.toggle('talking', !!on); }
+    };
+    return api;
+  }
+  var RAINBOW = ['#ff595e', '#ffca3a', '#8ac926', '#1982c4', '#6a4c93', '#ff924c', '#52a675', '#c77dff'];
+  function playScene(st, key, sc) {
+    st.clear(); var run = { dead: false }, wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+    (sc.own || []).forEach(function (s) { st.own(s); });
+    (sc.enemy || []).forEach(function (s) { st.piece('P', s, true); });
+    var g = st.piece(key, sc.at), from = sqi(sc.at);
+    (async function () {
+      await st.drop(g); if (run.dead) return;
+      await wait(250);
+      if (sc.rays) sc.rays.forEach(function (d, k) { var s = from + d, n = 0; while (!(s & 0x88)) { st.glow(sqn(s), RAINBOW[k % RAINBOW.length], k * 260 + n * 90); n++; if (sc.one) break; s += d; } });
+      if (sc.stars) sc.stars.forEach(function (s, k) { st.glow(s, '', k * 220, true); });
+      if (sc.colour) allSq().forEach(function (s, k) { if ((((s >> 4) + (s & 7)) & 1) === (((from >> 4) + (from & 7)) & 1)) st.tint(sqn(s), '#2ec4b6', (k % 16) * 60); });
+      if (sc.ell) { var prev = sc.at; sc.ell.forEach(function (s, k) { st.trail(prev, s, RAINBOW[k]); st.glow(s, RAINBOW[k], k * 450); prev = s; }); }
+      if (sc.rays || sc.stars || sc.ell || sc.colour) { look(g._toon, 0, -1); await wait(1500); look(g._toon, 0, 0); } else await wait(300);
+      for (var i = 0; i < (sc.path || []).length && !run.dead; i++) {
+        if (!sc.jump && !sc.rays) st.trail(i ? sc.path[i - 1] : sc.at, sc.path[i], RAINBOW[(i + 2) % RAINBOW.length]);
+        var eatSq = sc.enemy && sc.enemy.indexOf(sc.path[i]) >= 0 ? sc.path[i] : null;
+        await st.move(g, sc.path[i], sc.jump);
+        if (eatSq) { Array.prototype.forEach.call(st.el.querySelectorAll('.sch-pc'), function (x) { if (x !== g && x._at[0] === (sqi(eatSq) & 7) * 10 && x._at[1] === (sqi(eatSq) >> 4) * 10) { x.classList.add('sch-gone'); x._sh.remove(); } }); st.big('😋', '#ff924c'); }
+        if (HCC.sfx) HCC.sfx(eatSq ? 'capture' : 'move');
+        await wait(220);
+      }
+      if (run.dead) return;
+      if (sc.bump) { st.shake(g); st.glow(sc.bump, '#ff595e', 0); await wait(700); }
+      if (sc.promote) {
+        await wait(200); var at = g._at; st.confetti(at[0], at[1], 30); g._sh.remove(); g.parentNode.removeChild(g);
+        var q = st.piece('Q', 'e8'); q._wrap.classList.add('sch-grow'); st.big('👑', '#9b5de5');
+        if (HCC.sfx) HCC.sfx('promote');
+        await wait(800); if (!run.dead) await st.cheer(q);
+      } else if (!run.dead) { await wait(200); await st.cheer(g); if (HCC.sfx) HCC.sfx('good'); }
+    })();
+    return run;
+  }
+
+  // ---------------------------------------------------------------- the pages
+  /** Piece School is for the academy's people only: admin, coaches and students (not visitors). */
+  function schoolAllowed() { var r = role(); return CL.isAdmin() || r === 'coach' || r === 'student'; }
+  function schoolView() {
+    if (!schoolAllowed()) { state.school = null; return homeView(); }
+    var S = state.school;
+    if (S.p && S.step === 'task') return schoolTask();
+    if (S.p) return schoolPiece();
+    if (S.race) return schoolRace();
+    setTop({ title: t('schTitle'), back: function () { state.school = null; render(); } });
+    var page = h('div', { class: 'page sch' }), D = schData();
+    page.appendChild(h('div', { class: 'sch-hero' }, h('h2', { text: t('schTitle') }), h('p', { text: t('schIntro') })));
+    var grid = h('div', { class: 'sch-grid' });
+    SCH_ORDER.forEach(function (k) {
+      var d = D[k] || {}, st = (d.seen ? 1 : 0) + ((d.l2 || 0) >= 5 ? 1 : 0) + ((d.l3 || 0) >= 5 ? 1 : 0);
+      grid.appendChild(h('button', { type: 'button', class: 'sch-card', 'data-p': k, style: '--pc:' + SCH[k].col, onclick: function () { state.school = { p: k, step: 'story', scene: 0 }; render(); } },
+        toon(k, 72), h('b', { text: sL(SCH[k].name) }), h('span', { class: 'sch-stars', text: stars(st) })));
+    });
+    page.appendChild(grid);
+    page.appendChild(h('button', { type: 'button', class: 'sch-race-card', onclick: function () { state.school = { race: true }; render(); } },
+      h('span', { class: 'sch-flag', text: '🏁' }), h('div', { class: 'grow' }, h('b', { text: t('schRace') }), h('span', { text: t('schRaceSub') }))));
+    mainEl.appendChild(page);
+  }
+  function schoolPiece() {
+    var S = state.school, k = S.p, P = SCH[k], scenes = SCENES[k], i = S.scene || 0, D = schData(), d = D[k] = D[k] || {};
+    setTop({ title: sL(P.name), back: function () { state.school = {}; render(); } });
+    var page = h('div', { class: 'page sch sch-piece', style: '--pc:' + P.col }), st = schStage(), run;
+    var narr = toon(k, 56), sayP = h('p', { dir: 'auto' }), say = h('div', { class: 'sch-say sch-bubble' }, narr, sayP), typing = null;
+    /** Types the words letter by letter while the narrator's mouth moves. */
+    function typeSay(text) {
+      clearInterval(typing); sayP.textContent = ''; narr.classList.add('talking'); var n = 0;
+      typing = setInterval(function () { n += 1; sayP.textContent = text.slice(0, n); if (n >= text.length) { clearInterval(typing); narr.classList.remove('talking'); } }, 38);
+    }
+    var dots = h('div', { class: 'sch-dots' }); scenes.forEach(function (x, j) { dots.appendChild(h('i', { class: j === i ? 'on' : j < i ? 'done' : '' })); });
+    var nav = h('div', { class: 'btns sch-nav' },
+      btn('🔁 ' + t('schAgain'), '', function () { run.dead = true; typeSay(sL(scenes[i].say)); run = playScene(st, k, scenes[i]); }),
+      root.speechSynthesis ? btn('🔊', 'sch-speak', function () { schSpeak(sL(scenes[i].say)); }) : null,
+      i + 1 < scenes.length ? btn(t('schNext') + ' ➜', 'primary', function () { run.dead = true; S.scene = i + 1; render(); }) : null);
+    page.appendChild(dots); page.appendChild(say); page.appendChild(h('div', { class: 'sch-board sch-enter' }, st.el)); page.appendChild(nav);
+    if (i + 1 >= scenes.length) {
+      d.seen = 1; store.save();
+      var l2 = d.l2 || 0, l3 = d.l3 || 0;
+      page.appendChild(h('div', { class: 'sch-tasks' },
+        h('h3', { text: t('schPractice') }),
+        h('button', { type: 'button', class: 'sch-task-btn t2', onclick: function () { S.step = 'task'; S.n = 2; S.done = 0; render(); } }, h('span', { class: 'big', text: '⭐⭐' }), h('div', { class: 'grow' }, h('b', { text: t('schIn2') }), h('span', { text: t('schRounds', { k: Math.min(l2, 5), n: 5 }) })), l2 >= 5 ? h('span', { text: '🏅' }) : null),
+        h('button', { type: 'button', class: 'sch-task-btn t3', onclick: function () { S.step = 'task'; S.n = 3; S.done = 0; render(); } }, h('span', { class: 'big', text: '⭐⭐⭐' }), h('div', { class: 'grow' }, h('b', { text: t('schIn3') }), h('span', { text: t('schRounds', { k: Math.min(l3, 5), n: 5 }) })), l3 >= 5 ? h('span', { text: '🏅' }) : null),
+        h('button', { type: 'button', class: 'sch-task-btn tr', onclick: function () { S.step = 'task'; S.n = 0; S.race = true; S.done = 0; render(); } }, h('span', { class: 'big', text: '🏁' }), h('div', { class: 'grow' }, h('b', { text: t('schToEnd') }), h('span', { text: t('schToEndSub', { n: nMoves(raceDist(k)) }) })))));
+    }
+    mainEl.appendChild(page);
+    run = playScene(st, k, scenes[i]); typeSay(sL(scenes[i].say));
+    state.cleanup = function () { run.dead = true; clearInterval(typing); try { root.speechSynthesis && root.speechSynthesis.cancel(); } catch (e) { /* */ } };
+  }
+  /** Fewest moves from the piece's place in the starting position to the last rank (on an empty board). */
+  function raceInfo(k, taken) {
+    var from = sqi(SCH[k].start), B = schBfs(k, from, [], []), best = null, tk = taken || [];
+    for (var f = 0; f < 8; f++) { var s = f; if (B.dist[s] !== undefined && (best === null || B.dist[s] < B.dist[best] || (B.dist[s] === B.dist[best] && (tk.indexOf(best) >= 0 && tk.indexOf(s) < 0 || (tk.indexOf(s) < 0) === (tk.indexOf(best) < 0) && Math.abs((s & 7) - (from & 7)) < Math.abs((best & 7) - (from & 7)))))) best = s; }
+    return { n: B.dist[best], to: best, path: B.path(best) };
+  }
+  function raceDist(k) { return raceInfo(k).n; }
+  /** The practice: move the piece onto the star in exactly n moves (n = 0: reach the last rank from the starting square). */
+  function schoolTask() {
+    var S = state.school, k = S.p, P = SCH[k], D = schData(), d = D[k] = D[k] || {}, T = timersBox();
+    var task;
+    if (S.race) { var ri = raceInfo(k); task = { key: k, from: sqi(P.start), own: [], enemy: [], to: -1, n: ri.n, path: ri.path, race: true }; }
+    else task = schTask(k, S.n);
+    setTop({ title: sL(P.name) + ' · ' + (S.race ? t('schToEnd') : t(S.n === 2 ? 'schIn2' : 'schIn3')), back: function () { T.clear(); S.step = 'story'; S.race = false; render(); } });
+    var page = h('div', { class: 'page sch sch-task', style: '--pc:' + P.col });
+    var host = h('div'), board = new HCC.Board(host, { coords: true }), chess = new C.Chess('8/8/8/8/8/8/8/8 w - - 0 1');
+    chess.board = chess.board.map(function () { return 0; });
+    var pos = task.from, used = 0, sel = false, over = false, star = null, rows = [];
+    function setUp() {
+      chess.board = chess.board.map(function () { return 0; });
+      chess.board[pos] = (k === 'P' ? C.PAWN : P.n);
+      rocks();
+      task.enemy.forEach(function (s) { if (s !== pos) chess.board[s] = 8 | C.PAWN; });
+      board.chess = chess; HCC._board = board; board.update(); hero();
+    }
+    // the student's piece is a cartoon that hops from square to square on top of the board
+    var heroT = toon(k === 'P' ? 'P' : k, 60), heroIn = h('div', { class: 'sch-hin' }), heroEl = h('div', { class: 'sch-hero-toon' }, heroIn), lastPos = -1;
+    heroIn.appendChild(heroT);
+    function hero(anim) {
+      T.later(function () { board.lastMove = 0; board.paint(); }, 450);
+      Object.keys(board.pcEls).forEach(function (q) { board.pcEls[q].classList.toggle('hero', +q === pos); });
+      if (!heroEl.parentNode) host.appendChild(heroEl);
+      var x = board.xy(pos);
+      if (anim && lastPos >= 0) { var a = board.xy(lastPos); look(heroT, Math.sign(x[0] - a[0]), Math.sign(x[1] - a[1])); heroIn.classList.remove('hop', 'jump', 'cheer', 'sad'); void heroIn.offsetWidth; heroIn.classList.add(k === 'N' ? 'jump' : 'hop');
+        T.later(function () { look(heroT, 0, 0); dust(x); }, 460); }
+      heroEl.classList.toggle('moving', !!anim);
+      heroEl.style.left = (x[0] * 12.5) + '%'; heroEl.style.top = (x[1] * 12.5) + '%';
+      if (k === 'P' && (pos >> 4) === 0 && !heroEl._queen) { heroEl._queen = true; T.later(function () { HCC.clear(heroIn); heroT = toon('Q', 60); heroIn.appendChild(heroT); heroIn.classList.add('cheer'); }, 450); }
+      if (!anim && heroEl._queen && (pos >> 4) !== 0) { heroEl._queen = false; HCC.clear(heroIn); heroT = toon('P', 60); heroIn.appendChild(heroT); }
+      lastPos = pos;
+    }
+    function dust(x) {
+      for (var i = 0; i < 6; i++) { var d = h('i', { class: 'sch-dust', style: 'left:' + (x[0] * 12.5 + 6.25) + '%;top:' + (x[1] * 12.5 + 11) + '%;--dx:' + ((i - 2.5) * 9) + 'px' }); host.appendChild(d); T.later((function (e) { return function () { e.remove(); }; })(d), 650); }
+    }
+    function burst() {
+      var x = board.xy(pos);
+      for (var i = 0; i < 36; i++) { var a = Math.random() * Math.PI * 2, r = 60 + Math.random() * 110;
+        var c = h('i', { class: 'sch-cf', style: 'left:' + (x[0] * 12.5 + 6.25) + '%;top:' + (x[1] * 12.5 + 6.25) + '%;background:' + RAINBOW[i % RAINBOW.length] + ';--tx:' + Math.round(Math.cos(a) * r) + 'px;--ty:' + Math.round(Math.sin(a) * r - 40) + 'px;--r:' + Math.round(Math.random() * 900 - 450) + 'deg' });
+        host.appendChild(c); T.later((function (e) { return function () { e.remove(); }; })(c), 1500); }
+    }
+    /** Rocks block the way (the student's piece may not stand on them or pass through them; a knight jumps over them). */
+    function rocks() {
+      Array.prototype.forEach.call(host.querySelectorAll('.sch-rock'), function (e) { e.remove(); });
+      task.own.forEach(function (s) { var x = board.xy(s); host.appendChild(h('span', { class: 'sch-rock', style: 'left:' + (x[0] * 12.5) + '%;top:' + (x[1] * 12.5) + '%', text: '🪨' })); });
+    }
+    function targets() { return task.race ? [0, 1, 2, 3, 4, 5, 6, 7] : [task.to]; }
+    function paint() {
+      var marks = targets().map(function (s) { return { sq: sqn(s), color: 'Y' }; });
+      if (sel) schMoves(k, pos, task.own, task.enemy).forEach(function (s) { marks.push({ sq: sqn(s), color: 'B' }); });
+      board.draw([], marks);
+      HCC.clear(counter);
+      for (var i = 0; i < task.n; i++) counter.appendChild(h('i', { class: i < used ? 'used' : '' }));
+    }
+    var counter = h('div', { class: 'sch-count' }), msg = h('div', { class: 'sch-say' }, toon(k, 48), h('p', { dir: 'auto' })), res = h('div');
+    function tell(text) { msg.lastChild.textContent = text; }
+    // stars on the target squares
+    function stars2() {
+      Array.prototype.forEach.call(host.querySelectorAll('.sch-star'), function (e) { e.remove(); });
+      targets().forEach(function (s) { var x = board.xy(s); host.appendChild(h('span', { class: 'sch-star', style: 'left:' + (x[0] * 12.5) + '%;top:' + (x[1] * 12.5) + '%', text: '⭐' })); });
+    }
+    function reset(note) { lastPos = -1; heroIn.classList.remove('hop', 'jump', 'cheer', 'sad'); pos = task.from; used = 0; sel = false; over = false; task.enemy = task.enemy0.slice(); setUp(); paint(); tell(note); Array.prototype.forEach.call(host.querySelectorAll('.sch-star'), function (e) { e.style.opacity = ''; }); }
+    task.enemy0 = task.enemy.slice(); HCC._schCur = task;
+    host.addEventListener('pointerdown', function (e) {
+      if (over) return;
+      var s = board.sqAt(e.clientX, e.clientY); if (s < 0) return;
+      if (s === pos) { sel = !sel; paint(); return; }
+      if (!sel) { sel = true; paint(); }
+      var ok = schMoves(k, pos, task.own, task.enemy).indexOf(s) >= 0;
+      if (!ok) { board.blink(s, 'bad'); tell(t('schNotThere', { p: sL(P.name) })); return; }
+      var took = task.enemy.indexOf(s) >= 0; if (took) task.enemy = task.enemy.filter(function (x) { return x !== s; });
+      var from = pos; pos = s; used++; sel = false;
+      chess.board[from] = 0; chess.board[s] = k === 'P' && (s >> 4) === 0 ? C.QUEEN : (k === 'P' ? C.PAWN : P.n);
+      board.update({ last: from | (s << 7), animate: true }); hero(true); paint();
+      var hit = targets().indexOf(s) >= 0;
+      if (hit && used <= task.n) { over = true; Array.prototype.forEach.call(host.querySelectorAll('.sch-star'), function (e) { e.style.opacity = '.25'; }); win(); return; }
+      if (used >= task.n) { over = true; tell(t('schAlmost')); T.later(function () { heroIn.classList.remove('hop', 'jump'); heroIn.classList.add('sad'); }, 480); T.later(function () { reset(t('schTryAgain', { n: nMoves(task.n) })); }, 1400); return; }
+      tell(t('schLeft', { n: nMoves(task.n - used) }));
+    });
+    function win() {
+      if (HCC.sfx) HCC.sfx('win');
+      var key = S.race ? 'race' : 'l' + S.n; d[key] = (d[key] || 0) + 1; store.save(); S.done = (S.done || 0) + 1;
+      tell(t(rnd(['schYay1', 'schYay2', 'schYay3', 'schYay4'])));
+      HCC.clear(res);
+      var box = h('div', { class: 'sch-win' }, h('div', { class: 'sch-confetti', text: '🎉 ⭐ 🎊 ⭐ 🎉' }), h('b', { text: t('schWin', { n: nMoves(task.n) }) }),
+        h('div', { class: 'btns' },
+          !S.race ? btn(t('schAnother') + ' ➜', 'primary', function () { render(); }) : null,
+          btn(t('schShow'), '', function () { showPath(); }),
+          btn(t('schBack'), '', function () { S.step = 'story'; S.race = false; render(); })));
+      res.appendChild(box); HCC.celebrate(box);
+      T.later(function () { heroIn.classList.remove('hop', 'jump', 'sad'); heroIn.classList.add('cheer'); burst(); }, 470);
+    }
+    /** Shows one shortest way, move by move. */
+    function showPath() {
+      reset(t('schWatch')); over = true;
+      task.path.forEach(function (s, i) {
+        T.later(function () { var from = pos; pos = s; chess.board[from] = 0; chess.board[s] = k === 'P' && (s >> 4) === 0 ? C.QUEEN : (k === 'P' ? C.PAWN : P.n); used = i + 1; board.update({ last: from | (s << 7), animate: true }); hero(true); paint(); if (i === task.path.length - 1) T.later(function () { over = false; reset(t('schYourTurn')); }, 1400); }, 900 * (i + 1));
+      });
+    }
+    page.appendChild(msg); page.appendChild(counter);
+    page.appendChild(h('div', { class: 'board-wrap sch-bwrap' }, host)); page.appendChild(res);
+    mainEl.appendChild(page);
+    setUp(); paint(); stars2();
+    tell(task.race ? t('schRaceGo', { p: sL(P.name), n: nMoves(task.n) }) : t('schGo', { n: nMoves(task.n) }) + (task.own.length ? ' ' + t(k === 'N' ? 'schOwnNoteN' : 'schOwnNote') : '') + (task.enemy.length ? ' ' + t('schEatNote') : ''));
+    state.cleanup = T.clear;
+  }
+  /** The race: every piece from its starting square to the last rank, all moving together, move by move. */
+  function schoolRace() {
+    setTop({ title: t('schRace'), back: function () { state.school = {}; render(); } });
+    var page = h('div', { class: 'page sch sch-race' }), st = schStage(), info = {}, timers = [], lane = h('div', { class: 'sch-lanes' }), label = h('div', { class: 'sch-turn' });
+    var taken = []; ['P', 'K', 'R', 'Q', 'B', 'N'].forEach(function (k) { info[k] = raceInfo(k, taken); taken.push(info[k].to); });
+    var order = SCH_ORDER.slice().sort(function (a, b) { return info[a].n - info[b].n; }), maxN = info[order[order.length - 1]].n;
+    function start() {
+      timers.forEach(clearTimeout); timers = []; st.clear(); HCC.clear(lane);
+      for (var f = 0; f < 8; f++) st.glow(sqn(f), '#ffd60a', f * 60, true);
+      var gs = {}; SCH_ORDER.forEach(function (k) { gs[k] = st.piece(k, SCH[k].start); });
+      label.textContent = t('schReady');
+      var GO = 2900;
+      ['3', '2', '1'].forEach(function (x, j) { timers.push(setTimeout(function () { st.big(x, RAINBOW[j * 2]); if (HCC.sfx) HCC.sfx('tick'); }, 300 + j * 800)); });
+      timers.push(setTimeout(function () { st.big(store.data.lang === 'ar' ? 'يلا!' : 'GO!', '#8ac926'); if (HCC.sfx) HCC.sfx('start'); }, 2700));
+      for (var m = 1; m <= maxN; m++) (function (m) {
+        timers.push(setTimeout(function () {
+          label.textContent = t('schMoveN', { n: m });
+          SCH_ORDER.forEach(function (k) { var p = info[k].path; if (p[m - 1] !== undefined) { st.move(gs[k], sqn(p[m - 1]), k === 'N', 750).then(function () { if (m === p.length && gs[k].isConnected) { finished(k); st.cheer(gs[k]); } }); } });
+          if (HCC.sfx) HCC.sfx('move');
+        }, GO + 1300 * (m - 1)));
+      })(m);
+      timers.push(setTimeout(function () { label.textContent = t('schRaceDone'); st.confetti(35, 0, 40); if (HCC.sfx) HCC.sfx('win'); }, GO + 1300 * (maxN - 1) + 1100));
+    }
+    function finished(k) {
+      var n = info[k].n, medal = n === 1 ? '🥇' : n === 2 ? '🥈' : n <= 4 ? '🥉' : '🏅';
+      lane.appendChild(h('div', { class: 'sch-lane', style: '--pc:' + SCH[k].col }, toon(k, 40), h('b', { text: sL(SCH[k].name) }),
+        h('div', { class: 'sch-bar' }, h('i', { style: 'width:' + Math.round(n / maxN * 100) + '%' })), h('span', { class: 'sch-n', text: nMoves(n) + ' ' + medal })));
+    }
+    page.appendChild(h('div', { class: 'sch-say' }, h('span', { class: 'sch-flag', text: '🏁' }), h('p', { text: t('schRaceIntro') })));
+    page.appendChild(label); page.appendChild(h('div', { class: 'sch-board sch-enter' }, st.el)); page.appendChild(lane);
+    page.appendChild(h('div', { class: 'btns' }, btn('🔁 ' + t('schAgain'), 'primary', function () { start(); })));
+    page.appendChild(h('p', { class: 'muted small', text: t('schRaceNote') }));
+    mainEl.appendChild(page);
+    start();
+    state.cleanup = function () { timers.forEach(clearTimeout); };
+  }
+  HCC.openSchool = function (p) { if (!schoolAllowed()) return; state.school = p ? { p: p, step: 'story', scene: 0 } : {}; state.tab = 'home'; render(); };
+  HCC._schTask = schTask; HCC._schRace = raceInfo; HCC._schState = function (S) { state.school = S; state.tab = 'home'; render(); };
+
   /** Squares the white piece on `from` can reach (captures of black pieces included). */
   function reachable(chess, from) {
     var b = chess.board, p = b[from] & 7, out = [], i, to;
@@ -11881,7 +12482,8 @@ window.HCC_LOGO = { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAboAAAFo
         } },
           h('div', { class: 'grow', style: 'display:flex;flex-direction:column;gap:2px' },
             h('b', { class: 'ltr', text: g.white + ' ' + g.whiteElo + ' – ' + g.black + ' ' + g.blackElo }),
-            h('span', { class: 'muted ltr', text: g.result + ' · ' + g.event + ' · ' + g.date + ' · ' + Math.ceil(g.plies / 2) + ' ' + t('gsMoves') })), chev()));
+            h('span', { class: 'muted ltr', text: g.result + ' · ' + g.event + ' · ' + g.date + ' · ' + Math.ceil(g.plies / 2) + ' ' + t('gsMoves') }),
+            g.accW !== null ? h('span', { class: 'gs-acc', text: t('gsAcc').replace('{w}', g.accW).replace('{b}', g.accB) }) : null), chev()));
       });
     }
     var form = h('form', { class: 'card', style: 'display:flex;flex-direction:column;gap:10px', onsubmit: function (e) { e.preventDefault(); pIn.blur(); run(); } },
