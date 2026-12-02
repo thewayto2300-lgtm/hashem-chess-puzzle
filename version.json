@@ -1,9 +1,10 @@
 {
- "version": "3.5.0",
- "code": 54,
+ "version": "3.5.1",
+ "code": 55,
  "apk": "https://github.com/thewayto2300-lgtm/hashem-chess-puzzle/releases/latest/download/HashemChessPuzzle.apk",
  "notes": {
   "ar": [
+   "إصلاح: جوجل كانت بتمنع تثبيت 3.5.0 على بعض الموبايلات، دلوقتي بيتثبّت عادي، وكلمة «الإشعارات» بقت بتبان",
    "البطولات: البورد بيفتح لوحده والإشعار بيوصل، تعديل البطولة، متابعة الماتشات، جدول خروج المغلوب، ووقت لأول نقلة زي lichess",
    "المجتمع: Players وFriends، بروفايل زي chess.com (ممكن تقفله)، زرار Watch، الرسائل والإبلاغ",
    "الإدارة: الإدارة كمان مدرب، بيانات المتدرب، صلاحيات المدرب، المدرب بيراجع الواجب مع المحرك، وحسابات الشهر وصافي الدخل",
@@ -11,6 +12,7 @@
    "أصوات القطع وفيلم تاريخ الشطرنج (من لعبة السِّنِت الفرعونية) بالعربي والإنجليزي والفرنساوي"
   ],
   "en": [
+   "Fix: Google Play Protect blocked installing 3.5.0 on some phones; it installs normally now, and the “Notifications” title is visible again",
    "Tournaments: the board opens by itself and the notification arrives, edit a tournament, watch games, knockout bracket, a first-move timer like Lichess",
    "Community: Players and Friends, chess.com-style profiles (can be private), Watch, inbox and reports",
    "Academy: the admin can coach, trainee details, coach permissions, engine-checked homework, the month’s accounts and net income",
