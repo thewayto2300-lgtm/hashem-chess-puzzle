@@ -7919,11 +7919,13 @@ window.HCC_LOGO = { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAboAAAFo
       h('span', { class: 'sch-folder-ic', text: '📁' }), h('span', { class: 'hist-ic', text: '📜' }),
       h('div', { class: 'grow' }, h('h3', { text: t('histTitle') }), h('span', { class: 'small', text: t('histSub') })), chev());
   }
+  // the iPhone (web) version streams the film from the 3.4.0 release; the Android app carries its own copy
+  var HIST_WEB = 'https://github.com/thewayto2300-lgtm/hashem-chess-puzzle/releases/download/v3.4.0/chess-history.mp4';
   function historyView() {
     if (!schoolAllowed()) { state.history = false; return homeView(); }
     setTop({ title: t('histTitle'), back: function () { state.history = false; render(); } });
     var page = h('div', { class: 'page hist-page' });
-    var v = h('video', { class: 'hist-video', src: 'media/chess-history.mp4', poster: 'media/chess-history.jpg', controls: 'controls', playsinline: 'playsinline', preload: 'metadata' });
+    var v = h('video', { class: 'hist-video', src: root.HCC_WEB && /^https?:/.test(location.protocol) ? HIST_WEB : 'media/chess-history.mp4', poster: 'media/chess-history.jpg', controls: 'controls', playsinline: 'playsinline', preload: 'metadata' });
     page.appendChild(v);
     page.appendChild(h('p', { class: 'muted small center', text: t('histHow') }));
     mainEl.appendChild(page);
