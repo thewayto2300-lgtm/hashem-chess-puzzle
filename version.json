@@ -1,23 +1,15 @@
 {
- "version": "3.5.2",
- "code": 56,
+ "version": "3.5.3",
+ "code": 57,
  "apk": "https://github.com/thewayto2300-lgtm/hashem-chess-puzzle/releases/latest/download/HashemChessPuzzle.apk",
  "notes": {
   "ar": [
-   "الرئيسية: صف «مدرسة القطع وتاريخ الشطرنج» بالصور والعناوين؛ مقفول للزوار ومعاه زرار «انضم للأكاديمية»",
-   "الإدارة: التبويبات في صفين، بحث في كل الحسابات بالاسم أو الإيميل، والضغط على أي حساب يفتح بروفايله",
-   "المجتمع: الإدارة بتلاقي كل الحسابات في البحث حتى اللي لسه ما فتحتش المجتمع",
-   "ساعة الشطرنج: بتملا الشاشة كلها، بألوان الأكاديمية، والأحمر بس في آخر 10 ثواني",
-   "المتجر: زرار «اطلب على واتساب» والطلب بيتسجل في التطبيق، والصورة بتملا الكارت",
-   "مكتبة الواجبات: الدرس اللي في فولدر ما بيظهرش برّه تاني، والكروت أصغر"
+   "تاريخ الشطرنج بقى 5 حلقات كرتون قصيرة بالعربي والإنجليزي والفرنساوي، بالصوت والرسوم المتزامنة",
+   "الحلقات في صف «مدرسة القطع وتاريخ الشطرنج» في الرئيسية، ومن غير تعليق الريأكشنات في أصوات القطع"
   ],
   "en": [
-   "Home: a «Piece School and the history of chess» row of covers; locked for visitors with a «Join the academy» button",
-   "Admin: tabs in two rows, search every account by name or e-mail, and tapping an account opens its profile",
-   "Community: the admin finds every account in search, even those that never opened the community",
-   "Chess clock: fills the whole screen, academy colours, red only in the last 10 seconds",
-   "Market: «Order on WhatsApp», the order is also kept in the app, and the photo fills the card",
-   "Homework library: a lesson in a folder no longer shows outside it, and the rows are smaller"
+   "The history of chess is now 5 short cartoon episodes in Arabic, English and French, with synced narration and motion graphics",
+   "Episodes are on the home row «Piece School and the history of chess»; reaction sounds removed from the piece voices"
   ]
  }
 }
