@@ -2465,7 +2465,7 @@ window.HCC_LOGO = { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAboAAAFo
   HCC.APP = {
     name: 'Hashem Chess Puzzle',
     academy: 'Hashem Chess Castle',      // the academy behind the app, shown on the About sheet
-    version: '3.5.7',
+    version: '3.5.8',
     // Academy contact details shown on the About sheet. Leave a field empty to hide it.
     facebook: 'https://www.facebook.com/profile.php?id=61569383516230',
     phone: '',
@@ -13296,7 +13296,7 @@ window.HCC_LOGO = { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAboAAAFo
   /** The board's square in the picture: [x, y, size] in the canvas's pixels. */
   function findBoard(cv) {
     var W = cv.width, H = cv.height, k = Math.max(1, Math.max(W, H) / 256), w = Math.round(W / k), hh = Math.round(H / k);
-    var c2 = document.createElement('canvas'); c2.width = w; c2.height = hh; c2.getContext('2d').drawImage(cv, 0, 0, w, hh);
+    var c2 = document.createElement('canvas'); c2.width = w; c2.height = hh; var c2x = c2.getContext('2d'); c2x.imageSmoothingQuality = 'high'; c2x.drawImage(k >= 2 ? smoothCrop(cv, 0, 0, W, H, w, hh) : cv, 0, 0, w, hh);
     var d = c2.getContext('2d').getImageData(0, 0, w, hh).data, L = new Float32Array(w * hh);
     for (var i = 0; i < w * hh; i++) L[i] = .299 * d[i * 4] + .587 * d[i * 4 + 1] + .114 * d[i * 4 + 2];
     var best = { s: -1 }, mn = Math.min(w, hh);
@@ -13343,7 +13343,16 @@ window.HCC_LOGO = { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAboAAAFo
     return b0;
   }
   /** Reads the 64 squares: returns the piece placement part of a FEN (white at the bottom of the picture). */
+  /** Shrinks part of a picture in halves (a single big jump skips pixels and turns wood grain and thin lines into noise). */
+  function smoothCrop(cv, sx, sy, sw, sh, tw, th) {
+    var c = document.createElement('canvas'); c.width = Math.max(1, Math.round(sw)); c.height = Math.max(1, Math.round(sh));
+    c.getContext('2d').drawImage(cv, sx, sy, sw, sh, 0, 0, c.width, c.height);
+    while (c.width / 2 >= tw && c.height / 2 >= th) { var n = document.createElement('canvas'); n.width = Math.round(c.width / 2); n.height = Math.round(c.height / 2); var nx = n.getContext('2d'); nx.imageSmoothingQuality = 'high'; nx.drawImage(c, 0, 0, n.width, n.height); c = n; }
+    return c;
+  }
   function readSquares(cv, box) {
+    // 3.5.8: work on a smoothly shrunk copy of the board (8 × 64 px), not on the full-size photo
+    if (box[2] > 600) { var sb = smoothCrop(cv, box[0], box[1], box[2], box[2], 512, 512); cv = sb; box = [0, 0, sb.width]; }
     var T = pcTemplates(), N = 32, cs = box[2] / 8, out = [];
     var c = document.createElement('canvas'); c.width = c.height = N; var x = c.getContext('2d');
     for (var r = 0; r < 8; r++) {
@@ -13393,6 +13402,22 @@ window.HCC_LOGO = { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAboAAAFo
     }
     return out;
   }
+  /** 3.5.8: is the picture upside down (black at the bottom)? Book diagrams and screenshots almost always have White at the bottom,
+   *  so turn it only on real evidence: pawns that could not stand there, or both kings deep on the "wrong" side with most pieces agreeing. */
+  function orientFlip(g) {
+    var wk = -1, bk = -1, wy = 0, by = 0, nw = 0, nb = 0, must = 0;
+    g.forEach(function (row, y) { row.forEach(function (p) {
+      if (!p) return;
+      if (p === 'K') wk = y; if (p === 'k') bk = y;
+      if (p === 'P') { if (y === 7) must = 1; if (y === 0) must = -1; }
+      if (p === 'p') { if (y === 0) must = 1; if (y === 7) must = -1; }
+      if (p === p.toUpperCase()) { wy += y; nw++; } else { by += y; nb++; }
+    }); });
+    if (must) return must > 0;
+    if (wk < 0 || bk < 0 || !nw || !nb) return false;
+    return wk <= 2 && bk >= 5 && wy / nw < by / nb - 1;
+  }
+  HCC._orientFlip = orientFlip;
   function gridFen(g, flip, turn) {
     var rows = (flip ? g.slice().reverse().map(function (r) { return r.slice().reverse(); }) : g).map(function (r) {
       var s = '', e = 0; r.forEach(function (p) { if (!p) e++; else { if (e) s += e; e = 0; s += p; } }); return s + (e ? e : '');
@@ -13419,8 +13444,7 @@ window.HCC_LOGO = { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAboAAAFo
         setTimeout(function () {
           var r = HCC._readBoard(cv);
           if (!r) { openSheet('📷 ' + t('phTitle'), h('div', { class: 'list' }, h('div', { class: 'note bad', text: t('phNoBoard') }), h('p', { class: 'muted small', text: t('phTips') }))); return; }
-          var wy = 0, by2 = 0, nw = 0, nbk = 0; r.grid.forEach(function (row, y) { row.forEach(function (p) { if (!p) return; if (p === p.toUpperCase()) { wy += y; nw++; } else { by2 += y; nbk++; } }); });
-          var flip = nw && nbk && wy / nw < by2 / nbk, turn = 'w';
+          var flip = orientFlip(r.grid), turn = 'w';
           var prev = h('div', { class: 'ph-prev' }), crop = document.createElement('canvas'); crop.width = crop.height = 220;
           crop.getContext('2d').drawImage(cv, r.box[0], r.box[1], r.box[2], r.box[2], 0, 0, 220, 220);
           var tseg = h('div', { class: 'seg', role: 'group' });

@@ -1,15 +1,13 @@
 {
- "version": "3.5.7",
- "code": 61,
+ "version": "3.5.8",
+ "code": 62,
  "apk": "https://github.com/thewayto2300-lgtm/hashem-chess-puzzle/releases/latest/download/HashemChessPuzzle.apk",
  "notes": {
   "ar": [
-   "صفحات اللعب بقت مضغوطة وبتتشاف كلها من غير scroll: اختيار الوقت بقى صفوف صغيرة، وشرح القواعد بيظهر بس لما تشغّلها",
-   "الرئيسية بقت أصغر وأسرع في التصفح"
+   "«موقف من صورة» بقى أدق مع الصور الكبيرة والرقع الخشب، ومابقاش يقلب الرقعة من نفسه غير لو متأكد"
   ],
   "en": [
-   "Play setup screens now fit without scrolling: compact time rows, and rule explanations show only when a rule is on",
-   "A tighter home page"
+   "«Position from a picture» reads large photos and wooden boards better, and no longer turns the board upside down unless it is sure"
   ]
  }
 }
