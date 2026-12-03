@@ -2421,7 +2421,7 @@ window.HCC_LOGO = { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAboAAAFo
   HCC.APP = {
     name: 'Hashem Chess Puzzle',
     academy: 'Hashem Chess Castle',      // the academy behind the app, shown on the About sheet
-    version: '3.5.4',
+    version: '3.5.5',
     // Academy contact details shown on the About sheet. Leave a field empty to hide it.
     facebook: 'https://www.facebook.com/profile.php?id=61569383516230',
     phone: '',
@@ -4813,7 +4813,7 @@ window.HCC_LOGO = { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAboAAAFo
   HCC._accountGone = accountGone;
   /** Another account signs in on this phone: nothing of the last one's (homework, solutions, games, ratings) may show or be counted for it. */
   var ACCT_KEYS = ['hwMeta', 'hwGot', 'hwSince', 'hwBasics', 'hwMini', 'myGroup', 'coach', 'hw', 'lbTop', 'lbRank', 'lbLast', 'progress', 'myMistakes', 'studentName', 'badges', 'drills', 'reviews',
-    'actDays', 'myGames', 'duelSeen', 'duelDone', 'frSeen', 'arenaQ', 'secrets', 'notifs', 'rush', 'prating', 'kbrating', 'kbDone', 'opProg', 'photo', 'photoThumb', 'play', 'tourAuto', 'tourTold', 'pzm', 'remindedOn', 'dueRemindedOn', 'adSeen', 'basicsOpen', 'school', 'inboxSeen'];
+    'actDays', 'myGames', 'duelSeen', 'duelDone', 'frSeen', 'arenaQ', 'secrets', 'notifs', 'rush', 'prating', 'kbrating', 'kbDone', 'opProg', 'photo', 'photoThumb', 'photoPushed', 'thumbV', 'play', 'tourAuto', 'tourTold', 'pzm', 'remindedOn', 'dueRemindedOn', 'adSeen', 'basicsOpen', 'school', 'inboxSeen'];
   function acctSwitch(uid) {
     if (!uid) return Promise.resolve();
     var was = store.data.acctUid;
@@ -6311,7 +6311,7 @@ window.HCC_LOGO = { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAboAAAFo
           }
           function jpg(c, max) { var q = 0.9, u = c.toDataURL('image/jpeg', q); while (u.length > max && q > 0.4) { q -= 0.08; u = c.toDataURL('image/jpeg', q); } return u; }
           var cv = down(src, Math.min(384, side)), tv = down(cv, Math.min(112, cv.width));
-          store.data.photoThumb = jpg(tv, 11000);
+          store.data.photoThumb = jpg(tv, 11000); store.data.thumbV = 2;
           setPhoto(jpg(cv, 80000), done);
         };
         img.onerror = function () { HCC.toast(t('photoBad')); };
@@ -6325,11 +6325,43 @@ window.HCC_LOGO = { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAboAAAFo
   function setPhoto(url, done) {
     store.data.photo = url; if (!url) store.data.photoThumb = ''; store.save(); ratingPush(true);
     var p = CL.signedIn() ? CL.profile() : null;
-    if (p) { p.photo = url; CL.update('users/' + CL.uid(), { photo: url }).then(function () { HCC.toast(url ? t('photoSaved') : t('photoRemoved')); }, function (e) { HCC.toast(t(CL.errKey(e))); }); }
+    if (p) { p.photo = url; CL.update('users/' + CL.uid(), { photo: url }).then(function () { HCC.toast(url ? t('photoSaved') : t('photoRemoved')); }, function (e) { HCC.toast(t(CL.errKey(e))); }); photoPush(true); pubPush({}); }
     else HCC.toast(url ? t('photoSaved') : t('photoRemoved'));
     if (done) done();
   }
   HCC._setPhoto = setPhoto;
+  /** 3.5.5: the full-size photo (384 px) is kept in photos/{uid} so a profile page shows it sharp; lists keep the small card photo. */
+  function photoPush(force) {
+    if (!onlineOn()) return Promise.resolve();
+    var url = myPhoto(), key = url ? HCC.hash(url) : 'none';
+    if (!force && store.data.photoPushed === key) return Promise.resolve();
+    var me = CL.uid(), job = url ? CL.set('photos/' + me, { p: url, at: Date.now() }) : CL.del('photos/' + me);
+    return job.then(function () { store.data.photoPushed = key; store.save(); }, function () { /* rules not published yet */ });
+  }
+  HCC._photoPush = photoPush;
+  /** Photos saved before 3.5.4 have a 48 px card photo: remake it at 112 px from the saved photo, once. */
+  function thumbFix() {
+    var url = myPhoto();
+    if (!url || store.data.thumbV === 2) return Promise.resolve();
+    return new Promise(function (res) {
+      var img = new Image();
+      img.onload = function () {
+        var S = Math.min(112, img.width), c = document.createElement('canvas'); c.width = c.height = S;
+        var x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.fillStyle = '#fff'; x.fillRect(0, 0, S, S); x.drawImage(img, 0, 0, S, S);
+        var q = 0.9, u = c.toDataURL('image/jpeg', q); while (u.length > 11000 && q > 0.4) { q -= 0.08; u = c.toDataURL('image/jpeg', q); }
+        store.data.photoThumb = u; store.data.thumbV = 2; store.save(); pubPush({}); ratingPush(true); res();
+      };
+      img.onerror = function () { store.data.thumbV = 2; res(); };
+      img.src = url;
+    });
+  }
+  var bigPhotos = {};
+  /** The sharp photo of a player, for the big avatar on the profile page (falls back to the small one). */
+  function bigPhoto(uid) {
+    if (uid === CL.uid()) return Promise.resolve(myPhoto());
+    var c = bigPhotos[uid]; if (c && Date.now() - c.at < 120000) return Promise.resolve(c.p);   // a short memory, so a new photo shows soon
+    return CL.get('photos/' + uid).then(function (d) { var u = (d && d.p) || ''; if (u) bigPhotos[uid] = { p: u, at: Date.now() }; return u; }, function () { return ''; });
+  }
   function photoCard(after) {
     var card = h('div', { class: 'card photo-card' });
     function draw() {
@@ -6648,7 +6680,7 @@ window.HCC_LOGO = { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAboAAAFo
       if (!CL.blocked() && !(state.tab === 'play' && !state.duel)) jobs.push(duelsPull().then(function () { return false; }));
       if (!CL.blocked() && liveN % 2) jobs.push(friendsPull().then(function () { return false; }, function () { return false; }));
       if (!CL.blocked()) jobs.push(tourTick().then(function () { return false; }, function () { return false; }));
-      if (!CL.blocked()) jobs.push(inboxPull().then(function () { return false; }, function () { return false; }), pubPush().then(function () { return false; }, function () { return false; }));
+      if (!CL.blocked()) jobs.push(inboxPull().then(function () { return false; }, function () { return false; }), pubPush().then(function () { return false; }, function () { return false; }), thumbFix().then(photoPush).then(function () { return false; }, function () { return false; }));
       if (liveN % 10 === 1) jobs.push(payLoad().then(function (c) { return !!(c && c.on); }, function () { return false; }));   // new challenges (the Play screen looks more often itself)
       if (cloudCoach() && (changed || liveN % 5 === 0)) {
         var d = coachData(), k0 = JSON.stringify(d.groups.map(function (g) { return [g.id, g.name, g.students]; }));
@@ -7099,7 +7131,7 @@ window.HCC_LOGO = { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAboAAAFo
         var b = this; if (!sure) { return confirmBox(t('cfUser', { n: u.name || '' }), t('cfYes'), function () { sure = true; b.click(); }); }
         b.disabled = true;
         var g0 = adGroupOf(u._id);
-        adMove(u, '').then(function () { return g0 ? CL.del('groups/' + g0._id + '/lb/' + u._id).catch(function () {}) : null; }).then(function () { return CL.del('users/' + u._id); }).then(function () { closeSheet(); }).then(adDone('adDeleted'), adErr(b));
+        adMove(u, '').then(function () { return g0 ? CL.del('groups/' + g0._id + '/lb/' + u._id).catch(function () {}) : null; }).then(function () { return CL.del('users/' + u._id); }).then(function () { return dropTraces(u._id); }).then(function () { closeSheet(); }).then(adDone('adDeleted'), adErr(b));
       })));
     box.appendChild(h('p', { class: 'muted small', text: t('adBlockHow') }));
     openSheet(t('adUser'), box);
@@ -11770,6 +11802,11 @@ window.HCC_LOGO = { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAboAAAFo
     }).catch(function () {});
     pubPush({ playing: '' });
   }
+  /** 3.5.5: a deleted account's public traces (player card, results, rating, photo), so it stops showing in the community and in searches. */
+  function dropTraces(uid) {
+    return Promise.all(['pub/', 'pubstats/', 'ratings/', 'photos/'].map(function (c) { return CL.del(c + uid).catch(function () { /* already gone or not allowed */ }); }));
+  }
+  HCC._dropTraces = dropTraces;
   /** Everyone a member can find: the public cards, plus whoever played a rated game; the admin also gets every account. */
   function peoplePull() {
     if (!onlineOn()) return Promise.resolve([]);
@@ -11779,6 +11816,11 @@ window.HCC_LOGO = { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAboAAAFo
       if (!CL.isAdmin()) return l;
       var a = adminData();
       return (a.users ? Promise.resolve() : adminLoad().catch(function () {})).then(function () {
+        if ((a.users || []).length) {   // cards left behind by accounts the academy deleted: remove them for good
+          var ids = {}; a.users.forEach(function (u) { ids[u._id] = 1; });
+          var gone = l.filter(function (x) { return !ids[x._id] && x._id !== CL.uid(); });
+          if (gone.length) { gone.forEach(function (x) { dropTraces(x._id); }); l = l.filter(function (x) { return ids[x._id] || x._id === CL.uid(); }); ratingsCache = ratingsCache.filter(function (x) { return ids[x._id] || x._id === CL.uid(); }); }
+        }
         (a.users || []).forEach(function (u) {
           if (have[u._id]) { have[u._id].username = u.username || ''; return; }
           if (u.blocked) return;
@@ -11841,10 +11883,11 @@ window.HCC_LOGO = { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAboAAAFo
       HCC.clear(page);
       var on = Date.now() - (P.seen || 0) < 6 * 60000;
       page.appendChild(h('section', { class: 'prof-head' },
-        h('div', { class: 'prof-av' }, photoOf2(P, 'xl'), h('i', { class: 'dot-on' + (on ? ' on' : '') })),
+        h('div', { class: 'prof-av' }, photoOf2(mine && myPhoto() ? { name: P.name, photo: myPhoto() } : P, 'xl'), h('i', { class: 'dot-on' + (on ? ' on' : '') })),
         h('div', { class: 'grow' }, h('h2', { dir: 'auto', text: P.name || '?' }),
           h('div', { class: 'muted small', text: [P.role === 'coach' ? '👨‍🏫 ' + t('roleCoach') : P.role === 'admin' ? '🏰 ' + t('adTitle') : P.role === 'student' ? '🎓 ' + t('roleStudent') + (P.grp ? ' · ' + t('profGroup', { g: P.grp }) : '') : '', P.joined ? t('profJoined', { d: new Date(P.joined).toLocaleDateString(HCC.locale(), { month: 'long', year: 'numeric' }) }) : '', P.private ? '🔒 ' + t('profPrivateShort') : ''].filter(Boolean).join(' · ') }),
           h('div', { class: 'small ' + (P.playing ? 'warn-t' : on ? 'good-t' : 'muted'), text: P.playing ? '🔴 ' + t('profPlaying') : on ? '🟢 ' + t('profOnline') : P.seen ? t('profSeen', { d: fmtWhen(P.seen) }) : '' }))));
+      bigPhoto(uid).then(function (u) { var im = page.querySelector('.prof-av img'); if (u && im && !closed) im.src = u; else if (u && !closed) { var av = page.querySelector('.prof-av .avatar'); if (av) { HCC.clear(av); av.classList.remove('ph'); av.appendChild(h('img', { src: u, alt: '' })); } } });
       var acts = h('div', { class: 'btns prof-acts' });
       if (P.playing) acts.appendChild(btn('👁 ' + t('watchGame'), 'primary', function () { state.profile = null; state.duel = P.playing; render(); }));
       if (!mine) {

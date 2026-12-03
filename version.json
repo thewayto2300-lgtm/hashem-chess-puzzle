@@ -1,25 +1,15 @@
 {
- "version": "3.5.4",
- "code": 58,
+ "version": "3.5.5",
+ "code": 59,
  "apk": "https://github.com/thewayto2300-lgtm/hashem-chess-puzzle/releases/latest/download/HashemChessPuzzle.apk",
  "notes": {
   "ar": [
-   "مدرسة القطع ليها صف لوحدها في الرئيسية، وحلقات تاريخ الشطرنج ليها صف لوحدها",
-   "صور البروفايل بقت أوضح بكتير (ارفع صورتك تاني عشان تاخد الجودة الجديدة)",
-   "«موقف من صورة» بقى أدق: مابقاش يقرا الأرقام والحروف اللي على المربعات كقطع، وبيفرّق ألوان القطع صح",
-   "صفحة اللعب اتظبطت: «أونلاين» بعرض الصف، وأيقونات جديدة أوضح، وشلنا زرار «مع صاحبك»",
-   "إضافة صديق: مابيظهرش حد غير لما تكتب اسمه، والبحث بقى يلاقي الاسم بأي ترتيب للكلمات",
-   "من بروفايل أي حد تقدر تبعتله تحدي لو هو فاتح التحديات، وفيه زرار «شير البروفايل» يبعت لينك بروفايله",
-   "بروفايل المتدرب بيظهر فيه اسم مجموعته، ومستويات المتدربين بقت 6 مستويات بالأرقام، ومابقاش فيه تصنيف للكابوكي"
+   "صورة البروفايل بقت بتظهر بجودتها الكاملة في صفحة البروفايل، والصور الصغيرة في القوائم بقت أوضح",
+   "الحساب اللي الأكاديمية بتحذفه بيختفي من المجتمع والبحث والترتيب كمان"
   ],
   "en": [
-   "Piece School and the history of chess episodes now have their own separate rows on the home screen",
-   "Profile photos are much sharper (upload yours again to get the new quality)",
-   "«Position from a picture» is more accurate: board coordinates are no longer read as pieces, and piece colours are read correctly",
-   "Play page redesigned: «Online» spans the row, clearer new icons, and the «With a friend» button is gone",
-   "Add friend: nobody is listed until you type a name, and names are found with the words in any order",
-   "Challenge anyone from their profile when they accept challenges, and share a link to any profile",
-   "A trainee's profile shows their group; trainee levels are now numbered 1 to 6; Kabuki is no longer rated"
+   "Profile photos now show at full quality on the profile page, and the small ones in lists are sharper",
+   "An account the academy deletes now also disappears from the community, searches and rankings"
   ]
  }
 }
