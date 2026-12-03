@@ -566,7 +566,11 @@ textarea#verify-msg { width: 100%; border: 1.5px solid var(--line); border-radiu
 .vf-ic{font-size:40px;line-height:1}
 .vf-mail{font-size:1.05em;word-break:break-all}
 .vf .btns.col{margin-top:12px}
-.ad-tabs{margin:6px 0 12px}
+.ad-tabs{margin:6px 0 12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.ad-tabs button{min-width:0;white-space:normal;line-height:1.2;padding:8px 2px}
+.ad #ad-q{width:100%;margin-bottom:8px}
+.ad-user .avatar{flex:none}
+.page.ad{max-width:100%;overflow-x:hidden}
 .ad-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 .ad-chips .chip.warn:not([aria-pressed="true"]){border-color:#e0a100;color:#8a5a00}
 .ad-user .grow{display:flex;flex-direction:column;gap:2px}
@@ -1356,16 +1360,23 @@ body.app-night .gclock.run { background: #8fb4ff; color: #0a0f1f; }
 .simul-bd { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px; border-radius: 14px; border: 2px solid rgba(127,127,127,.25); background: var(--card, #fff); font: inherit; color: inherit; }
 .simul-bd.turn { border-color: #2dc653; box-shadow: 0 0 0 3px rgba(45,198,83,.25); } .simul-bd.over { opacity: .55; }
 .thumb-bd { border-radius: 6px; } 
-.clk { display: flex; flex-direction: column; height: calc(100dvh - 140px); gap: 0; margin: -8px -12px 0; }
-.clk-half { flex: 1; border: none; font: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; background: #e9ecf5; color: #021542; transition: background .2s; }
+.clk { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; gap: 0; background: #010b26; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+.clk-half { flex: 1 1 0; min-height: 0; border: none; font: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; background: #0b1533; color: #7d87a6; transition: background .25s, color .25s; }
 .clk-half.flip { transform: rotate(180deg); }
-.clk-half.run { background: linear-gradient(135deg, #021542, #23408e); color: #fff; } .clk-half.run.low { background: linear-gradient(135deg, #9d0208, #e85d04); }
-.clk-half.flag { background: #d00000; color: #fff; } .clk-half.idle { background: #f6f3e7; }
-.clk-time { font: 900 clamp(64px, 20vw, 140px)/1 system-ui, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: -2px; }
-.clk-sub { opacity: .8; font-weight: 700; }
-.clk-bar { display: flex; align-items: center; justify-content: space-around; padding: 6px; background: #f8d400; }
-.clk-ic { border: none; background: rgba(2,21,66,.12); border-radius: 50%; width: 46px; height: 46px; font-size: 1.3rem; }
-.clk-logo svg, .clk-logo img { width: 42px; height: 42px; }
+.clk-half.idle { background: #0f1d45; color: #e8ecf7; }
+.clk-half.run { background: radial-gradient(120% 90% at 50% 50%, #1d3c8c 0%, #021542 75%); color: #f8d400; }
+.clk-half.run .clk-time { text-shadow: 0 0 24px rgba(248,212,0,.45); }
+.clk-half.run.low { background: radial-gradient(120% 90% at 50% 50%, #c1121f 0%, #6a040f 80%); color: #fff; animation: clkPulse 1s ease-in-out infinite; }
+.clk-half.run.low .clk-time { text-shadow: 0 0 22px rgba(255,255,255,.35); }
+.clk-half.flag { background: #9d0208; color: #fff; }
+@keyframes clkPulse { 50% { filter: brightness(1.25); } }
+.clk-time { font: 900 clamp(72px, 24vw, 170px)/1 system-ui, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: -2px; }
+.clk-sub { opacity: .85; font-weight: 700; font-size: 1.05rem; }
+.clk-bar { flex: none; display: flex; align-items: center; justify-content: space-around; padding: 8px 6px; background: #f8d400; }
+.clk-ic { border: none; background: transparent; border-radius: 50%; width: 48px; height: 48px; display: grid; place-items: center; color: #021542; }
+.clk-ic:active { background: rgba(2,21,66,.12); }
+.clk-ic svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.clk-logo svg, .clk-logo img { width: 46px; height: 46px; }
 .lfm-board { max-width: 340px; margin: 8px auto; } .lfm-msg p { text-align: center; font-weight: 700; }
 .ph-pair { justify-content: center; gap: 10px; flex-wrap: wrap; } .ph-col { display: flex; flex-direction: column; align-items: center; gap: 4px; }
 .ph-col canvas, .ph-col svg { width: 150px; height: 150px; border-radius: 8px; }
@@ -1376,8 +1387,13 @@ body.app-night .gclock.run { background: #8fb4ff; color: #0a0f1f; }
 .mk-img img { width: 100%; height: 100%; object-fit: cover; }
 .mk-title { font-size: .92rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .mk-price b { color: #d62828; font-size: 1.05rem; } .mk-price s { margin-inline-start: 6px; }
-.pd-img { aspect-ratio: 1; border-radius: 18px; overflow: hidden; background: #f1f1f1; display: flex; align-items: center; justify-content: center; }
-.pd-img img { width: 100%; height: 100%; object-fit: contain; background: #fff; }
+.pd-img { border-radius: 18px; overflow: hidden; background: #f1f1f1; display: flex; align-items: center; justify-content: center; min-height: 160px; }
+.pd-img img { display: block; width: 100%; height: auto; max-height: 70vh; object-fit: contain; }
+.pd-buy { margin: 12px 0; gap: 8px; }
+.pd-buy .pd-wa { justify-content: center; font-size: 1.05rem; padding: 14px; background: #f8d400; color: #021542; border-color: #f8d400; font-weight: 800; }
+.pd-buy .pd-wa svg { width: 22px; height: 22px; }
+.pd-buy.preview { border: 2px dashed var(--line, #ccd3e6); border-radius: 14px; padding: 10px; opacity: .85; }
+.pd-buy .hidden { display: none; }
 .pd-dots { display: flex; gap: 6px; margin: 8px 0; overflow-x: auto; } .pd-thumb { width: 58px; height: 58px; border-radius: 10px; overflow: hidden; border: 2px solid transparent; padding: 0; }
 .pd-thumb.on { border-color: var(--accent, #f8d400); } .pd-thumb img { width: 100%; height: 100%; object-fit: cover; }
 .pd-price { display: flex; align-items: baseline; gap: 10px; } .pd-price b { font-size: 1.6rem; color: #d62828; }
@@ -1387,6 +1403,33 @@ body.app-night .gclock.run { background: #8fb4ff; color: #0a0f1f; }
 .pd-spec input { flex: 1; min-width: 0; }
 .sub-card.on { border: 2px solid #f8d400; } .pay-amt { font: 900 2.2rem/1.2 system-ui; text-align: center; color: #021542; margin: 6px 0; }
 .pay-row.paid { opacity: .7; } .hist-langs { margin-bottom: 8px; }
+/* 3.5.2: homework library rows, compact (✕ in the corner, every button on one line) */
+.lib-row { gap: 6px; padding: 10px 12px; }
+.lib-row .lib-head > .icon-btn { width: 32px; height: 32px; flex: none; align-self: flex-start; margin: -4px -6px 0 0; }
+.lib-row .lib-acts { flex-wrap: nowrap; gap: 4px; }
+.lib-row .lib-acts .btn { min-height: 34px; padding: 6px 10px; white-space: nowrap; }
+.lib-row .lib-acts .icon-btn { width: 34px; height: 34px; flex: none; }
+/* 3.5.2: home shelf — Piece School and the history of chess */
+.shelf { margin: 14px 0 6px; }
+.shelf-top { align-items: center; margin-bottom: 6px; }
+.shelf-top h3 { margin: 0; }
+.shelf-top .link { background: none; border: 0; color: var(--accent-ink, #1d3c8c); font-weight: 700; }
+.shelf-row { display: flex; gap: 10px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; padding: 2px 2px 8px; margin: 0 -2px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.shelf-row::-webkit-scrollbar { display: none; }
+.shelf-card { flex: 0 0 132px; scroll-snap-align: start; border: 0; background: var(--card, #fff); border-radius: 16px; padding: 8px; display: flex; flex-direction: column; gap: 4px; text-align: start; box-shadow: 0 1px 3px rgba(10,25,60,.15); font: inherit; color: inherit; }
+.shelf-card b { font-size: 14px; line-height: 1.25; }
+.shelf-card small { font-size: 12px; }
+.shelf-card.hist { flex-basis: 200px; }
+.shelf-cover { position: relative; height: 96px; border-radius: 12px; overflow: hidden; display: grid; place-items: center; }
+.sch-cover { width: 100%; height: 100%; display: grid; place-items: center; background: radial-gradient(circle at 50% 40%, #fff 0%, color-mix(in srgb, var(--pc, #ffd166) 45%, #fff) 100%); }
+.race-cover { background: linear-gradient(135deg, #fff1d6, #ffd166); font-size: 44px; }
+.hist-cover { width: 100%; height: 100%; display: grid; place-items: center; background: linear-gradient(135deg, #021542, #23408e); }
+.hist-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hist-cover .hist-ic { font-size: 40px; }
+.shelf-card.locked .shelf-cover > :first-child { filter: grayscale(.6) brightness(.8); opacity: .75; }
+.shelf-lock { position: absolute; top: 6px; inset-inline-end: 6px; background: rgba(2,21,66,.78); color: #fff; border-radius: 50%; width: 28px; height: 28px; display: grid; place-items: center; font-size: 14px; }
+.shelf-locked p { font-size: 1.05rem; text-align: center; margin: 4px 0 10px; }
+.shelf-locked .btn { justify-content: center; }
 
 </style>
 </head>
@@ -2359,7 +2402,7 @@ window.HCC_LOGO = { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAboAAAFo
   HCC.APP = {
     name: 'Hashem Chess Puzzle',
     academy: 'Hashem Chess Castle',      // the academy behind the app, shown on the About sheet
-    version: '3.5.1',
+    version: '3.5.2',
     // Academy contact details shown on the About sheet. Leave a field empty to hide it.
     facebook: 'https://www.facebook.com/profile.php?id=61569383516230',
     phone: '',
@@ -2416,6 +2459,10 @@ window.HCC_LOGO = { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAboAAAFo
     chat: 'M4 5h16v11H9l-5 4zM8 9h8M8 12h5',
     people: 'M9 11a3 3 0 1 0 0-6a3 3 0 1 0 0 6zM3 20c0-3 3-5 6-5s6 2 6 5M16 11a2.5 2.5 0 1 0 0-5M18 15c2 .5 3 2 3 5',
     menu: 'M4 6h16M4 12h16M4 18h16',
+    pause: 'M8 5v14M16 5v14',
+    gear: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z',  // Feather (MIT)
+    sound: 'M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11',
+    mute: 'M4 9h4l5-4v14l-5-4H4zM17 9.5l5 5M22 9.5l-5 5',
     play: 'M8 5v14l11-7z',
     share: 'M18 3a3 3 0 1 0 0 6a3 3 0 1 0 0-6zM6 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6zM18 15a3 3 0 1 0 0 6a3 3 0 1 0 0-6zM8.6 13.5l6.8 4M15.4 6.5l-6.8 4',
     down: 'M5 9l7 7 7-7',
@@ -2741,6 +2788,8 @@ window.HCC_LOGO = { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAboAAAFo
   (function (X) { ['ar', 'en', 'fr'].forEach(function (l) { for (var k in X[l]) STR[l][k] = X[l][k]; }); })({"ar": {"acPieces": "حركة القطع (للمبتدئين خطوة بخطوة)"}, "en": {"acPieces": "Moving the pieces (step by step for beginners)"}, "fr": {"acPieces": "Déplacer les pièces (pas à pas pour débutants)"}});
   (function (X) { ['ar', 'en', 'fr'].forEach(function (l) { for (var k in X[l]) STR[l][k] = X[l][k]; }); })({"ar": {"schTitle": "مدرسة القطع 🎨", "schHomeSub": "اتعلّم حركة كل قطعة بالرسوم والألعاب", "schIntro": "اختار قطعة، اتفرّج على حكايتها، وبعدين العب معاها وكسّب نجوم!", "schRace": "سباق لآخر صف 🏁", "schRaceSub": "مين أسرع قطعة توصل لآخر الرقعة؟", "schAgain": "تاني", "schNext": "التالي", "schPractice": "يلا نلعب! 🎮", "schIn2": "وصّل للنجمة في نقلتين", "schIn3": "وصّل للنجمة في 3 نقلات", "schRounds": "{k} من {n} جولات", "schToEnd": "لآخر صف", "schToEndSub": "من مكانها في أول الماتش لآخر صف في {n}", "schNotThere": "{p} مبيقدرش يروح هنا. شوف المربعات الزرقا!", "schAlmost": "قربت! 💪", "schTryAgain": "يلا نجرب تاني! لازم توصل للنجمة في {n}.", "schLeft": "فاضل {n}", "schYay1": "برافو عليك! 🌟", "schYay2": "انت بطل! 🏆", "schYay3": "ممتاز جدًا! 🎉", "schYay4": "شاطر شاطر! 👏", "schWin": "وصلت للنجمة في {n}!", "schAnother": "جولة تانية", "schShow": "وريني الطريق", "schBack": "رجوع للحكاية", "schWatch": "اتفرّج على الطريق...", "schYourTurn": "دورك! جرّب انت.", "schGo": "وصّل القطعة للنجمة ⭐ في {n} بالظبط. المس القطعة وبعدين المربع.", "schOwnNote": "الصخور 🪨 بتقفل الطريق.", "schOwnNoteN": "الحصان بينطّ فوق الصخور 🪨 بس مايقفش عليها.", "schEatNote": "العساكر السودا تقدر تاكلها مايل.", "schRaceGo": "{p} في مكانه في أول الماتش. وصّله لأي مربع في آخر صف ⭐ في {n}.", "schReady": "استعد... 🚦", "schMoveN": "نقلة {n}", "schRaceDone": "خلص السباق! 🏆", "schNMoves": "{n} نقلات", "schRaceIntro": "كل قطعة بتبدأ من مكانها في أول الماتش وبتجري لآخر صف. مين يوصل الأول؟", "schRaceNote": "الحساب ده على رقعة فاضية: كل قطعة لوحدها من غير ما حد يقف في طريقها."}, "en": {"schTitle": "Piece School 🎨", "schHomeSub": "Learn how every piece moves with cartoons and games", "schIntro": "Pick a piece, watch its story, then play with it and win stars!", "schRace": "Race to the last row 🏁", "schRaceSub": "Which piece reaches the end of the board first?", "schAgain": "Again", "schNext": "Next", "schPractice": "Let's play! 🎮", "schIn2": "Reach the star in 2 moves", "schIn3": "Reach the star in 3 moves", "schRounds": "{k} of {n} rounds", "schToEnd": "To the last row", "schToEndSub": "From its starting square to the last row in {n}", "schNotThere": "{p} cannot go there. Look at the blue squares!", "schAlmost": "So close! 💪", "schTryAgain": "Let's try again! Reach the star in {n}.", "schLeft": "{n} left", "schYay1": "Well done! 🌟", "schYay2": "You are a hero! 🏆", "schYay3": "Excellent! 🎉", "schYay4": "Great job! 👏", "schWin": "You reached the star in {n}!", "schAnother": "Another round", "schShow": "Show me the way", "schBack": "Back to the story", "schWatch": "Watch the way...", "schYourTurn": "Your turn! Try it.", "schGo": "Take the piece to the star ⭐ in exactly {n}. Touch the piece, then the square.", "schOwnNote": "Rocks 🪨 block the way.", "schOwnNoteN": "The knight jumps over rocks 🪨 but cannot land on them.", "schEatNote": "You may take the black pawns diagonally.", "schRaceGo": "{p} is on its starting square. Take it to any square on the last row ⭐ in {n}.", "schReady": "Ready... 🚦", "schMoveN": "Move {n}", "schRaceDone": "The race is over! 🏆", "schNMoves": "{n} moves", "schRaceIntro": "Each piece starts from its place at the start of the game and runs to the last row. Who gets there first?", "schRaceNote": "Counted on an empty board: each piece on its own, with nobody in the way."}, "fr": {"schTitle": "Piece School 🎨", "schHomeSub": "Learn how every piece moves with cartoons and games", "schIntro": "Pick a piece, watch its story, then play with it and win stars!", "schRace": "Race to the last row 🏁", "schRaceSub": "Which piece reaches the end of the board first?", "schAgain": "Again", "schNext": "Next", "schPractice": "Let's play! 🎮", "schIn2": "Reach the star in 2 moves", "schIn3": "Reach the star in 3 moves", "schRounds": "{k} of {n} rounds", "schToEnd": "To the last row", "schToEndSub": "From its starting square to the last row in {n}", "schNotThere": "{p} cannot go there. Look at the blue squares!", "schAlmost": "So close! 💪", "schTryAgain": "Let's try again! Reach the star in {n}.", "schLeft": "{n} left", "schYay1": "Well done! 🌟", "schYay2": "You are a hero! 🏆", "schYay3": "Excellent! 🎉", "schYay4": "Great job! 👏", "schWin": "You reached the star in {n}!", "schAnother": "Another round", "schShow": "Show me the way", "schBack": "Back to the story", "schWatch": "Watch the way...", "schYourTurn": "Your turn! Try it.", "schGo": "Take the piece to the star ⭐ in exactly {n}. Touch the piece, then the square.", "schOwnNote": "Rocks 🪨 block the way.", "schOwnNoteN": "The knight jumps over rocks 🪨 but cannot land on them.", "schEatNote": "You may take the black pawns diagonally.", "schRaceGo": "{p} is on its starting square. Take it to any square on the last row ⭐ in {n}.", "schReady": "Ready... 🚦", "schMoveN": "Move {n}", "schRaceDone": "The race is over! 🏆", "schNMoves": "{n} moves", "schRaceIntro": "Each piece starts from its place at the start of the game and runs to the last row. Who gets there first?", "schRaceNote": "Counted on an empty board: each piece on its own, with nobody in the way."}});
   /*S35*/(function (X) { ['ar', 'en', 'fr'].forEach(function (l) { for (var k in X[l]) STR[l][k] = X[l][k]; }); })({"ar": {"tcgBullet": "بوليت", "tcgBlitz": "بليتز", "tcgRapid": "رابيد", "tcgClassical": "كلاسيك", "tcgNone": "من غير ساعة", "duelLost": "فاز {n}", "watching": "بتتفرج", "watchGame": "اتفرج", "tourEdit": "تعديل البطولة", "tourSaved": "اتحفظت التعديلات", "tourGo": "ماتشك بدأ! يلا العب", "tourStartedN": "بطولة «{n}» بدأت، ادخل العب ماتشك", "koTable": "جدول خروج المغلوب", "koFinal": "النهائي", "koSemi": "نصف النهائي", "byNoShow": "ما لعبش أول نقلة في الوقت، فاتحسب انسحاب", "mbTitle": "بيانات المتدرب", "mbCoachTitle": "بيانات المدرب", "mbEdit": "تعديل", "mbLevel": "المستوى", "mbAge": "السن", "mbYears": "{n} سنة", "mbBirth": "تاريخ الميلاد", "mbParent": "رقم ولي الأمر", "mbParentHow": "رقم ولي الأمر بيظهر بس لو سن المتدرب أقل من 18 سنة.", "mbPhone": "رقم المتدرب", "mbNotes": "ملاحظات", "lvBeginner": "مبتدئ", "lvBasic": "أساسي", "lvInter": "متوسط", "lvAdvanced": "متقدم", "lvExpert": "محترف / بطولات", "mbPay": "أجر المدرب", "payT_pct": "نسبة من الاشتراكات", "payT_hour": "بالساعة", "payT_fixed": "مبلغ ثابت", "payR_pct": "النسبة % من اشتراكات طلابه المدفوعة", "payR_hour": "أجر الساعة", "payR_fixed": "المبلغ في الشهر", "pay_pct": "{r}% من الاشتراكات", "pay_hour": "{r} في الساعة", "pay_fixed": "{r} في الشهر", "mbLen": "مدة الحصة (ساعة)", "mbLib": "صلاحيات المكتبة", "mbLibHow": "من غير صلاحيات المدرب بيشوف بس الواجبات اللي اتبعتت لطلابه والملفات اللي هو رفعها. تقدر تفتحله فولدرات معينة أو المكتبة كلها.", "mbLibAll": "المكتبة كلها", "mbLibSome": "{n} فولدر", "mbLibSent": "اللي اتبعت لطلابه بس", "mbLibEdit": "تعديل الملفات", "mbLibEditLong": "يقدر يعدّل الملفات اللي بيشوفها (الاسم والفولدر والحلول)", "mbNoFolders": "مفيش فولدرات في المكتبة لسه.", "finTitle": "حسابات الشهر", "finIncome": "الاشتراكات المدفوعة", "finCoaches": "أجور المدربين", "finNoCoaches": "مفيش مدربين.", "finPct": "{r}% من {s}", "finHour": "{h} ساعة × {r} ({n} حصة)", "finFixed": "مبلغ ثابت", "finNoPay": "الأجر مش متحدد (افتح بياناته من المستخدمين)", "finAdmin": "الإدارة", "finCosts": "مصاريف تانية", "finAds": "الحملة الإعلانية", "finComms": "أجر مسؤول التواصل", "finOther": "مصاريف أخرى", "finNet": "صافي دخل الأكاديمية", "finHow": "الصافي = الاشتراكات المدفوعة − أجور المدربين − الإعلانات − مسؤول التواصل − المصاريف الأخرى. الأجر بالساعة محسوب من الحصص اللي المدرب سجّلها في الشهر.", "finCopy": "انسخ الحسابات", "adCoachMe": "الإدارة كمان مدرب", "adCoachMeSub": "فعّل أدوات المدرب لحسابك: مجموعات، حضور، وواجبات. وبعدها تقدر تحط نفسك مدرب لأي مجموعة.", "adCoachMeOn": "حسابك شغال كمدرب كمان. اختار نفسك مدرب للمجموعة من «المجموعات».", "adCoachMeTurn": "فعّل", "adCoachMeYes": "مفعّل", "bcNoSol": "مفيش حل مكتوب", "bcEngSuggest": "المحرك بيقترح:", "commTitle": "المجتمع", "commSub": "اللاعيبة والأصدقاء والرسائل", "commPlayers": "اللاعيبة", "commFriends": "الأصدقاء", "commSearch": "دوّر على اسم لاعب", "profTitle": "البروفايل", "profPrivateShort": "مقفول", "profPlaying": "بيلعب دلوقتي", "profOnline": "أونلاين", "profSeen": "آخر ظهور {d}", "profJoined": "عضو من {d}", "profFriendReq": "طلب صداقة", "profIsPublic": "بروفايلي مفتوح للكل", "profIsPrivate": "بروفايلي مقفول", "profPrivacy": "خصوصية البروفايل", "profPrivacyHow": "البروفايل المقفول بيظهر فيه اسمك وصورتك وزرار طلب الصداقة بس. نتايجك ومبارياتك وإحصائياتك مش بيشوفها غير إنت والإدارة والمدربين. وزرار «اتفرج» بيفضل يظهر وإنت بتلعب.", "profLocked": "البروفايل ده مقفول. صاحبه مش عايز يعرض نتايجه ومبارياته.", "profOnlineR": "تصنيف اللعب", "profKabuki": "تصنيف الكابوكي", "profStats": "الإحصائيات", "profGames": "آخر المباريات", "profNoGames": "مفيش مباريات أونلاين لسه.", "profVs": "ضد {n}", "profNoReplay": "المباراة دي مينفعش تتفتح على رقعة التحليل.", "inboxTitle": "الرسائل", "inboxSub": "رسائلك مع اللاعيبة والمدربين والإدارة.", "inboxSubShort": "ابعت واستقبل رسائل", "inboxUnreadN": "{n} رسالة جديدة", "inboxNone": "مفيش رسائل لسه. افتح بروفايل أي لاعب ودوس «رسالة».", "inboxSend": "رسالة", "inboxWrite": "اكتب رسالتك…", "inboxYou": "إنت", "inboxStart": "ابدأ الكلام مع {n}", "inboxNew": "رسالة جديدة من {n}", "repTitle": "إبلاغ", "repAbout": "إبلاغ عن {n}", "repHow": "البلاغ بيوصل للإدارة بس، والشخص مش بيعرف مين بلّغ.", "repHint": "احكي حصل إيه (اختياري)", "rep_abuse": "إساءة", "rep_cheat": "غش", "rep_spam": "إزعاج", "rep_other": "سبب تاني", "repSend": "ابعت البلاغ", "repSent": "البلاغ وصل للإدارة. شكرًا.", "repNone": "مفيش بلاغات.", "repFrom": "من {n}", "repDone": "اتعامل معاه", "adTab_flags": "البلاغات", "smTitle": "سيمولتانيه (Simul)", "smRule": "لاعب واحد (غالبًا المدرب) بيلعب ضد كذا لاعب في نفس الوقت، كل واحد على رقعة. المضيف بيتنقل بين الرقع ويلعب نقلته في كل واحدة.", "smOpen": "السيمولات", "smNew": "اعمل سيمول", "smCreate": "اعمل السيمول", "smHostColor": "لون المضيف", "smMax": "أقصى عدد لاعيبة", "smBy": "سيمول {n}", "smPlayersN": "{n} من {m} لاعب", "smOpenSt": "مفتوح للتسجيل", "smLive": "شغال", "smDone": "خلص", "smNobody": "محدش سجّل لسه.", "smStart": "ابدأ السيمول", "smCancel": "إلغاء السيمول", "cfSimul": "تلغي السيمول؟", "smJoin": "سجّلني", "smHostHow": "لما اللاعيبة يسجلوا دوس «ابدأ السيمول». هتشوف كل الرقع، والرقعة اللي مستنياك بتنوّر.", "smWaitHow": "أول ما المضيف يبدأ، ماتشك هيفتح لوحده.", "smYourDone": "ماتشك في السيمول خلص.", "smWaitingN": "{n} رقعة مستنياك", "smAllMoved": "لعبت في كل الرقع، استنى ردودهم", "smNone": "مفيش سيمولات دلوقتي.", "smGone": "السيمول ده اتلغى.", "histLangs": "لغة الفيلم", "clkTitle": "ساعة الشطرنج", "clkSub": "ساعة للماتشات على الرقعة", "clkPause": "إيقاف مؤقت", "clkReset": "من الأول", "clkResetQ": "ترجّع الساعة من الأول؟", "clkSettings": "إعدادات الساعة", "clkSound": "الصوت", "clkMoves": "{n} نقلة", "clkDelayS": "تأخير {s} ث", "clkInc": "زيادة بعد كل نقلة", "clkDelay": "تأخير (Delay)", "clkAfter": "الثواني الإضافية", "clkOdds": "وقت مختلف لكل لاعب", "clkBlackTime": "وقت الأسود", "clkApply": "تمام", "lfmBtn": "🎓 اتعلم من أخطائك ({n})", "lfmTitle": "اتعلم من أخطائك", "lfmN": "غلطة {i} من {n}", "lfmFind": "هنا لعبت {m}. لاقي نقلة أحسن لـ{c}!", "lfmShow": "وريني الحل", "lfmSkip": "تخطّي", "lfmNext": "اللي بعده", "lfmFinish": "خلصت", "lfmBestWas": "أحسن نقلة: {m}", "lfmChecking": "المحرك بيشوف نقلتك…", "lfmNo": "{m} مش أحسن حاجة. جرّب تاني!", "lfmYes": "برافو! {m} نقلة ممتازة.", "lfmDone": "خلصت! لقيت {k} من {n} من أول مرة.", "phTitle": "موقف من صورة", "phReading": "بقرا الصورة…", "phNoBoard": "ملقيتش رقعة في الصورة.", "phTips": "استخدم لقطة شاشة لرقعة من تطبيق أو موقع (زي Lichess أو chess.com)، ويُفضّل تقصّها على الرقعة بس.", "phPicture": "الصورة", "phRead": "اللي قريته", "phCheck": "قارن الرقعتين. لو فيه قطعة غلط، دوس «عدّل» وصلّحها.", "phWhiteMove": "الدور على الأبيض", "phBlackMove": "الدور على الأسود", "phFlip": "اقلب", "phEdit": "عدّل", "phAnalyse": "حلّل", "phIllegal": "الموقف ناقص (مثلًا ملك مش ظاهر). صلّحه في المحرر.", "phBad": "مقدرتش أفتح الصورة.", "mkTitle": "المتجر", "mkSub": "رقع، ساعات، كتب، ومنتجات الأكاديمية", "mkSearch": "دوّر على منتج", "mkAll": "الكل", "mkBoards": "رقع وقطع", "mkClocks": "ساعات", "mkBooks": "كتب", "mkClothes": "ملابس", "mkCourses": "كورسات", "mkOther": "حاجات تانية", "mkAdd": "أضف منتج", "mkOrders": "الطلبات", "mkSettings": "إعدادات المتجر", "mkNone": "مفيش منتجات هنا لسه.", "mkEGP": "ج.م", "mkSoldBy": "البائع: {n}", "mkOrder": "اطلب", "mkContact": "كلم البائع", "mkWaText": "السلام عليكم، عايز أسأل عن «{p}» من متجر Hashem Chess Puzzle.", "mkSpecs": "المواصفات", "mkDesc": "الوصف", "mkName": "اسم المنتج", "mkPrice": "السعر", "mkOld": "السعر قبل الخصم (اختياري)", "mkCat": "القسم", "mkAddSpec": "أضف مواصفة", "mkSpecK": "مثلًا: المقاس", "mkSpecV": "مثلًا: 50 × 50 سم", "mkPhone": "رقم واتساب للتواصل (اختياري)", "mkAddPhoto": "صورة", "mkNeed": "اكتب اسم المنتج وسعره.", "mkFeeNote": "الأكاديمية بتاخد {p}% من كل بيعة بتتم من المتجر.", "cfMkDel": "تمسح المنتج ده؟", "mkQty": "الكمية", "mkOrderHint": "ملاحظة للبائع (العنوان، المقاس…)", "mkOrderHow": "الطلب بيوصل للبائع ورسالة في الـ Inbox، وهو بيتواصل معاك للدفع والتوصيل.", "mkSendOrder": "ابعت الطلب", "mkOrderMsg": "طلب جديد: {p} × {q} = {s}", "mkOrdered": "الطلب وصل للبائع", "mkNoOrders": "مفيش طلبات.", "mkBuyer": "المشتري: {n}", "mkFee": "عمولة {a}", "mkFeeSum": "عمولة الأكاديمية: {a} من طلبات خلصت، و{b} من طلبات لسه.", "mkStNew": "جديد", "mkStDone": "اتباع ✓", "mkStCancel": "اتلغى", "mkCommission": "عمولة الأكاديمية من كل بيعة (%)", "mkCommissionHow": "بتتحسب على طلبات البائعين التانيين (مش منتجات الأكاديمية)، وبتظهرلك في «الطلبات».", "mkSellers": "مين يقدر يعرض منتجات", "mkSellersHow": "علّم على الحسابات اللي تسمحلها تعرض منتجاتها في المتجر.", "subTitle": "الاشتراك الشهري", "subSub": "ادفع بانستا باي أو محفظة، وحسابك يتفعل لوحده", "subActive": "مشترك لحد {d} ⭐", "subOff": "الاشتراك مش متاح دلوقتي.", "subStudentWhat": "اشتراك الأكاديمية الشهري: {p}", "subVisitorWhat": "اشتراك شهري ({p}) بيفتحلك مدرسة القطع وفيلم تاريخ الشطرنج ومميزات أكتر.", "subStart": "اشترك ({p})", "subSend": "حوّل المبلغ ده بالظبط", "subExact": "مهم: حوّل المبلغ بالقروش زي ما هو، علشان نعرف إن التحويل ده بتاعك.", "subWallet": "محفظة إلكترونية", "subAuto": "أول ما التحويل يوصل، حسابك بيتفعل لوحده خلال دقايق.", "subCheck": "اتأكد من التفعيل", "adTab_pay": "الاشتراكات", "payOn": "افتح الاشتراكات", "payPriceStudent": "سعر المتدرب (شهريًا)", "payPriceVisitor": "سعر الزائر (شهريًا)", "payHow": "كل طلب اشتراك بياخد مبلغ مميز بالقروش (زي 200.37). لما التحويل يوصل، موبايلك بيقرا الإشعار ويفعّل الحساب لوحده.", "payPhone": "موبايل الإدارة بيقرا إشعارات الدفع", "payPhoneHow": "دوس «اسمح» واختار Hashem Chess Puzzle في «الوصول للإشعارات». التطبيق بيقرا بس إشعارات استلام الفلوس من انستا باي والمحافظ والبنوك، ومش بيحفظ أي حاجة تانية.", "payPhoneNeedApp": "كل طلب ليه مبلغ مختلف بالقروش، فلما توصلك فلوس بنفس المبلغ دوس «تم الدفع» جنب الطلب والحساب يتفعّل على طول.", "payAllow": "اسمح", "payReqs": "طلبات الاشتراك", "payNone": "مفيش طلبات.", "payMark": "اتدفع ✓", "payDone": "اتفعل اشتراك {n}", "sub_student": "متدرب", "sub_visitor": "زائر", "payBy_auto": "أوتوماتيك", "payBy_hand": "يدوي"}, "en": {"tcgBullet": "Bullet", "tcgBlitz": "Blitz", "tcgRapid": "Rapid", "tcgClassical": "Classical", "tcgNone": "No clock", "duelLost": "{n} won", "watching": "Watching", "watchGame": "Watch", "tourEdit": "Edit tournament", "tourSaved": "Changes saved", "tourGo": "Your game has started!", "tourStartedN": "“{n}” has started: play your game", "koTable": "Knockout bracket", "koFinal": "Final", "koSemi": "Semi-final", "byNoShow": "did not make the first move in time (forfeit)", "mbTitle": "Trainee details", "mbCoachTitle": "Coach details", "mbEdit": "Edit", "mbLevel": "Level", "mbAge": "Age", "mbYears": "{n} years", "mbBirth": "Date of birth", "mbParent": "Parent’s phone", "mbParentHow": "The parent’s phone shows only when the trainee is under 18.", "mbPhone": "Trainee’s phone", "mbNotes": "Notes", "lvBeginner": "Beginner", "lvBasic": "Basic", "lvInter": "Intermediate", "lvAdvanced": "Advanced", "lvExpert": "Expert / tournaments", "mbPay": "Coach pay", "payT_pct": "Share of fees", "payT_hour": "Per hour", "payT_fixed": "Fixed amount", "payR_pct": "% of his students’ paid fees", "payR_hour": "Pay per hour", "payR_fixed": "Amount per month", "pay_pct": "{r}% of fees", "pay_hour": "{r} per hour", "pay_fixed": "{r} a month", "mbLen": "Class length (hours)", "mbLib": "Library access", "mbLibHow": "Without extra access a coach sees only the homework sent to his students and his own files. You can open certain folders or the whole library to him.", "mbLibAll": "The whole library", "mbLibSome": "{n} folders", "mbLibSent": "Only what was sent to his students", "mbLibEdit": "Edit files", "mbLibEditLong": "May edit the files he sees (name, folder, solutions)", "mbNoFolders": "No folders in the library yet.", "finTitle": "The month’s accounts", "finIncome": "Fees collected", "finCoaches": "Coaches’ pay", "finNoCoaches": "No coaches.", "finPct": "{r}% of {s}", "finHour": "{h} h × {r} ({n} classes)", "finFixed": "Fixed amount", "finNoPay": "Pay not set (open his details under Users)", "finAdmin": "The academy", "finCosts": "Other costs", "finAds": "Ad campaign", "finComms": "Communications officer", "finOther": "Other", "finNet": "Academy net income", "finHow": "Net = fees collected − coaches’ pay − ads − communications − other. Hourly pay counts the classes the coach recorded this month.", "finCopy": "Copy the accounts", "adCoachMe": "The academy also coaches", "adCoachMeSub": "Turn on the coach tools for your account: groups, attendance and homework. Then pick yourself as the coach of any group.", "adCoachMeOn": "Your account also works as a coach. Pick yourself as a group’s coach under Groups.", "adCoachMeTurn": "Turn on", "adCoachMeYes": "On", "bcNoSol": "no solution written", "bcEngSuggest": "The engine suggests:", "commTitle": "Community", "commSub": "Players, friends and messages", "commPlayers": "Players", "commFriends": "Friends", "commSearch": "Search a player’s name", "profTitle": "Profile", "profPrivateShort": "Private", "profPlaying": "Playing now", "profOnline": "Online", "profSeen": "Last seen {d}", "profJoined": "Joined {d}", "profFriendReq": "Friend request", "profIsPublic": "My profile is public", "profIsPrivate": "My profile is private", "profPrivacy": "Profile privacy", "profPrivacyHow": "A private profile shows only your name, photo and the friend-request button. Your results, games and stats are seen only by you, the academy and the coaches. The Watch button still shows while you play.", "profLocked": "This profile is private. Its owner does not show results and games.", "profOnlineR": "Play rating", "profKabuki": "Kabuki rating", "profStats": "Stats", "profGames": "Recent games", "profNoGames": "No online games yet.", "profVs": "vs {n}", "profNoReplay": "This game cannot be opened on the analysis board.", "inboxTitle": "Inbox", "inboxSub": "Your messages with players, coaches and the academy.", "inboxSubShort": "Send and receive messages", "inboxUnreadN": "{n} new messages", "inboxNone": "No messages yet. Open a player’s profile and tap Message.", "inboxSend": "Message", "inboxWrite": "Write a message…", "inboxYou": "You", "inboxStart": "Start a conversation with {n}", "inboxNew": "New message from {n}", "repTitle": "Report", "repAbout": "Report {n}", "repHow": "The report goes only to the academy; the person does not know who reported.", "repHint": "What happened? (optional)", "rep_abuse": "Abuse", "rep_cheat": "Cheating", "rep_spam": "Spam", "rep_other": "Other", "repSend": "Send report", "repSent": "The report reached the academy. Thank you.", "repNone": "No reports.", "repFrom": "from {n}", "repDone": "Handled", "adTab_flags": "Reports", "smTitle": "Simul", "smRule": "One player (usually the coach) plays several opponents at once, one board each. The host moves from board to board.", "smOpen": "Simuls", "smNew": "New simul", "smCreate": "Create simul", "smHostColor": "Host’s colour", "smMax": "Max players", "smBy": "{n}’s simul", "smPlayersN": "{n} of {m} players", "smOpenSt": "Open", "smLive": "Live", "smDone": "Finished", "smNobody": "Nobody has joined yet.", "smStart": "Start the simul", "smCancel": "Cancel the simul", "cfSimul": "Cancel this simul?", "smJoin": "Join", "smHostHow": "When players have joined, tap Start. You will see every board; the boards waiting for you light up.", "smWaitHow": "When the host starts, your game opens by itself.", "smYourDone": "Your simul game is over.", "smWaitingN": "{n} boards are waiting for you", "smAllMoved": "You moved on every board; wait for replies", "smNone": "No simuls right now.", "smGone": "This simul was cancelled.", "histLangs": "Film language", "clkTitle": "Chess clock", "clkSub": "A clock for over-the-board games", "clkPause": "Pause", "clkReset": "Reset", "clkResetQ": "Reset the clock?", "clkSettings": "Clock settings", "clkSound": "Sound", "clkMoves": "{n} moves", "clkDelayS": "delay {s}s", "clkInc": "Increment", "clkDelay": "Delay", "clkAfter": "Extra seconds", "clkOdds": "Different time for each player", "clkBlackTime": "Black’s time", "clkApply": "Done", "lfmBtn": "Learn from your mistakes ({n})", "lfmTitle": "Learn from your mistakes", "lfmN": "Mistake {i} of {n}", "lfmFind": "Here you played {m}. Find a better move for {c}!", "lfmShow": "Show me", "lfmSkip": "Skip", "lfmNext": "Next", "lfmFinish": "Finish", "lfmBestWas": "Best move: {m}", "lfmChecking": "The engine is checking your move…", "lfmNo": "{m} is not best. Try again!", "lfmYes": "Well done! {m} is a great move.", "lfmDone": "Done! You found {k} of {n} on the first try.", "phTitle": "Position from a picture", "phReading": "Reading the picture…", "phNoBoard": "No board found in the picture.", "phTips": "Use a screenshot of a board from an app or site (like Lichess or chess.com), ideally cropped to the board.", "phPicture": "Picture", "phRead": "What I read", "phCheck": "Compare both boards. If a piece is wrong, tap Edit and fix it.", "phWhiteMove": "White to move", "phBlackMove": "Black to move", "phFlip": "Flip", "phEdit": "Edit", "phAnalyse": "Analyse", "phIllegal": "The position is incomplete (e.g. a missing king). Fix it in the editor.", "phBad": "Could not open the picture.", "mkTitle": "Market", "mkSub": "Boards, clocks, books and academy products", "mkSearch": "Search products", "mkAll": "All", "mkBoards": "Boards & pieces", "mkClocks": "Clocks", "mkBooks": "Books", "mkClothes": "Clothes", "mkCourses": "Courses", "mkOther": "Other", "mkAdd": "Add product", "mkOrders": "Orders", "mkSettings": "Market settings", "mkNone": "No products here yet.", "mkEGP": "EGP", "mkSoldBy": "Sold by {n}", "mkOrder": "Order", "mkContact": "Contact seller", "mkWaText": "Hello, I’d like to ask about “{p}” from the Hashem Chess Puzzle market.", "mkSpecs": "Specifications", "mkDesc": "Description", "mkName": "Product name", "mkPrice": "Price", "mkOld": "Price before discount (optional)", "mkCat": "Category", "mkAddSpec": "Add a spec", "mkSpecK": "e.g. Size", "mkSpecV": "e.g. 50 × 50 cm", "mkPhone": "WhatsApp number (optional)", "mkAddPhoto": "Photo", "mkNeed": "Write the product’s name and price.", "mkFeeNote": "The academy takes {p}% of every sale made through the market.", "cfMkDel": "Delete this product?", "mkQty": "Quantity", "mkOrderHint": "A note for the seller (address, size…)", "mkOrderHow": "The order and a message reach the seller, who contacts you about payment and delivery.", "mkSendOrder": "Send order", "mkOrderMsg": "New order: {p} × {q} = {s}", "mkOrdered": "The order reached the seller", "mkNoOrders": "No orders.", "mkBuyer": "Buyer: {n}", "mkFee": "fee {a}", "mkFeeSum": "Academy commission: {a} from completed orders, {b} pending.", "mkStNew": "New", "mkStDone": "Sold ✓", "mkStCancel": "Cancelled", "mkCommission": "Academy commission per sale (%)", "mkCommissionHow": "Counted on other sellers’ orders (not the academy’s own products) and shown under Orders.", "mkSellers": "Who may sell", "mkSellersHow": "Tick the accounts allowed to show their products in the market.", "subTitle": "Monthly subscription", "subSub": "Pay by InstaPay or a wallet; your account switches on by itself", "subActive": "Subscribed until {d} ⭐", "subOff": "Subscriptions are not open right now.", "subStudentWhat": "The academy’s monthly fee: {p}", "subVisitorWhat": "A monthly subscription ({p}) opens Piece School, the chess-history film and more.", "subStart": "Subscribe ({p})", "subSend": "Send exactly this amount", "subExact": "Important: send the exact amount, piasters included, so we know the transfer is yours.", "subWallet": "Mobile wallet", "subAuto": "As soon as the transfer arrives, your account switches on within minutes.", "subCheck": "Check activation", "adTab_pay": "Subscriptions", "payOn": "Open subscriptions", "payPriceStudent": "Student price (monthly)", "payPriceVisitor": "Visitor price (monthly)", "payHow": "Each request gets its own amount with piasters (e.g. 200.37). When the money arrives, your phone reads the notification and switches the account on.", "payPhone": "The academy’s phone reads payment notifications", "payPhoneHow": "Tap Allow and pick Hashem Chess Puzzle under Notification access. The app only reads money-received notifications from InstaPay, wallets and banks, and keeps nothing else.", "payPhoneNeedApp": "Each request has its own amount down to the piaster, so when that exact amount arrives, tap “Paid” next to the request and the account is switched on at once.", "payAllow": "Allow", "payReqs": "Subscription requests", "payNone": "No requests.", "payMark": "Mark paid ✓", "payDone": "Subscription on for {n}", "sub_student": "Student", "sub_visitor": "Visitor", "payBy_auto": "automatic", "payBy_hand": "by hand"}, "fr": {"tcgBullet": "Bullet", "tcgBlitz": "Blitz", "tcgRapid": "Rapide", "tcgClassical": "Classique", "tcgNone": "Sans pendule", "duelLost": "{n} a gagné", "watching": "Tu regardes", "watchGame": "Regarder", "tourEdit": "Modifier le tournoi", "tourSaved": "Modifications enregistrées", "tourGo": "Ta partie commence !", "tourStartedN": "« {n} » a commencé : joue ta partie", "koTable": "Tableau à élimination", "koFinal": "Finale", "koSemi": "Demi-finale", "byNoShow": "n’a pas joué le premier coup à temps (forfait)", "mbTitle": "Fiche de l’élève", "mbCoachTitle": "Fiche de l’entraîneur", "mbEdit": "Modifier", "mbLevel": "Niveau", "mbAge": "Âge", "mbYears": "{n} ans", "mbBirth": "Date de naissance", "mbParent": "Téléphone du parent", "mbParentHow": "Le téléphone du parent n’apparaît que si l’élève a moins de 18 ans.", "mbPhone": "Téléphone de l’élève", "mbNotes": "Notes", "lvBeginner": "Débutant", "lvBasic": "Élémentaire", "lvInter": "Intermédiaire", "lvAdvanced": "Avancé", "lvExpert": "Expert / tournois", "mbPay": "Rémunération", "payT_pct": "Part des cotisations", "payT_hour": "À l’heure", "payT_fixed": "Montant fixe", "payR_pct": "% des cotisations payées de ses élèves", "payR_hour": "Tarif horaire", "payR_fixed": "Montant par mois", "pay_pct": "{r}% des cotisations", "pay_hour": "{r} de l’heure", "pay_fixed": "{r} par mois", "mbLen": "Durée du cours (heures)", "mbLib": "Accès à la bibliothèque", "mbLibHow": "Sans accès supplémentaire, l’entraîneur ne voit que les devoirs envoyés à ses élèves et ses propres fichiers. Tu peux lui ouvrir certains dossiers ou toute la bibliothèque.", "mbLibAll": "Toute la bibliothèque", "mbLibSome": "{n} dossiers", "mbLibSent": "Seulement ce qui a été envoyé à ses élèves", "mbLibEdit": "Modifier les fichiers", "mbLibEditLong": "Peut modifier les fichiers qu’il voit (nom, dossier, solutions)", "mbNoFolders": "Pas encore de dossiers dans la bibliothèque.", "finTitle": "Comptes du mois", "finIncome": "Cotisations encaissées", "finCoaches": "Rémunération des entraîneurs", "finNoCoaches": "Aucun entraîneur.", "finPct": "{r}% de {s}", "finHour": "{h} h × {r} ({n} cours)", "finFixed": "Montant fixe", "finNoPay": "Rémunération non définie (ouvre sa fiche dans Utilisateurs)", "finAdmin": "L’académie", "finCosts": "Autres frais", "finAds": "Campagne publicitaire", "finComms": "Chargé de communication", "finOther": "Autres", "finNet": "Revenu net de l’académie", "finHow": "Net = cotisations encaissées − entraîneurs − publicité − communication − autres. Le tarif horaire compte les cours enregistrés ce mois.", "finCopy": "Copier les comptes", "adCoachMe": "L’académie entraîne aussi", "adCoachMeSub": "Active les outils d’entraîneur pour ton compte : groupes, présences, devoirs. Puis choisis-toi comme entraîneur d’un groupe.", "adCoachMeOn": "Ton compte est aussi entraîneur. Choisis-toi comme entraîneur d’un groupe dans Groupes.", "adCoachMeTurn": "Activer", "adCoachMeYes": "Activé", "bcNoSol": "pas de solution écrite", "bcEngSuggest": "Le moteur propose :", "commTitle": "Communauté", "commSub": "Joueurs, amis et messages", "commPlayers": "Joueurs", "commFriends": "Amis", "commSearch": "Chercher un joueur", "profTitle": "Profil", "profPrivateShort": "Privé", "profPlaying": "En train de jouer", "profOnline": "En ligne", "profSeen": "Vu {d}", "profJoined": "Membre depuis {d}", "profFriendReq": "Demande d’ami", "profIsPublic": "Mon profil est public", "profIsPrivate": "Mon profil est privé", "profPrivacy": "Confidentialité du profil", "profPrivacyHow": "Un profil privé ne montre que ton nom, ta photo et le bouton d’ami. Tes résultats, parties et stats ne sont vus que par toi, l’académie et les entraîneurs. Le bouton Regarder reste visible quand tu joues.", "profLocked": "Ce profil est privé. Son propriétaire ne montre pas ses résultats ni ses parties.", "profOnlineR": "Classement de jeu", "profKabuki": "Classement Kabuki", "profStats": "Statistiques", "profGames": "Parties récentes", "profNoGames": "Pas encore de parties en ligne.", "profVs": "contre {n}", "profNoReplay": "Cette partie ne peut pas s’ouvrir sur l’échiquier d’analyse.", "inboxTitle": "Messages", "inboxSub": "Tes messages avec les joueurs, les entraîneurs et l’académie.", "inboxSubShort": "Envoyer et recevoir", "inboxUnreadN": "{n} nouveaux messages", "inboxNone": "Pas encore de messages. Ouvre le profil d’un joueur et appuie sur Message.", "inboxSend": "Message", "inboxWrite": "Écris un message…", "inboxYou": "Toi", "inboxStart": "Commence la conversation avec {n}", "inboxNew": "Nouveau message de {n}", "repTitle": "Signaler", "repAbout": "Signaler {n}", "repHow": "Le signalement va seulement à l’académie ; la personne ne sait pas qui l’a envoyé.", "repHint": "Que s’est-il passé ? (facultatif)", "rep_abuse": "Insultes", "rep_cheat": "Triche", "rep_spam": "Spam", "rep_other": "Autre", "repSend": "Envoyer", "repSent": "Le signalement est arrivé à l’académie. Merci.", "repNone": "Aucun signalement.", "repFrom": "de {n}", "repDone": "Traité", "adTab_flags": "Signalements", "smTitle": "Simultanée", "smRule": "Un joueur (souvent l’entraîneur) affronte plusieurs adversaires en même temps, un échiquier chacun. L’hôte passe d’un échiquier à l’autre.", "smOpen": "Simultanées", "smNew": "Nouvelle simultanée", "smCreate": "Créer", "smHostColor": "Couleur de l’hôte", "smMax": "Joueurs max", "smBy": "Simultanée de {n}", "smPlayersN": "{n} sur {m} joueurs", "smOpenSt": "Inscriptions ouvertes", "smLive": "En cours", "smDone": "Terminée", "smNobody": "Personne n’a encore rejoint.", "smStart": "Démarrer", "smCancel": "Annuler", "cfSimul": "Annuler cette simultanée ?", "smJoin": "Rejoindre", "smHostHow": "Quand les joueurs ont rejoint, appuie sur Démarrer. Tu verras tous les échiquiers ; ceux qui t’attendent s’allument.", "smWaitHow": "Quand l’hôte démarre, ta partie s’ouvre toute seule.", "smYourDone": "Ta partie est terminée.", "smWaitingN": "{n} échiquiers t’attendent", "smAllMoved": "Tu as joué partout ; attends les réponses", "smNone": "Pas de simultanée en ce moment.", "smGone": "Cette simultanée a été annulée.", "histLangs": "Langue du film", "clkTitle": "Pendule d’échecs", "clkSub": "Une pendule pour l’échiquier", "clkPause": "Pause", "clkReset": "Réinitialiser", "clkResetQ": "Réinitialiser la pendule ?", "clkSettings": "Réglages", "clkSound": "Son", "clkMoves": "{n} coups", "clkDelayS": "délai {s} s", "clkInc": "Incrément", "clkDelay": "Délai", "clkAfter": "Secondes en plus", "clkOdds": "Temps différent par joueur", "clkBlackTime": "Temps des Noirs", "clkApply": "OK", "lfmBtn": "Apprends de tes erreurs ({n})", "lfmTitle": "Apprends de tes erreurs", "lfmN": "Erreur {i} sur {n}", "lfmFind": "Ici tu as joué {m}. Trouve un meilleur coup pour les {c} !", "lfmShow": "Montre-moi", "lfmSkip": "Passer", "lfmNext": "Suivant", "lfmFinish": "Terminer", "lfmBestWas": "Meilleur coup : {m}", "lfmChecking": "Le moteur vérifie ton coup…", "lfmNo": "{m} n’est pas le meilleur. Réessaie !", "lfmYes": "Bravo ! {m} est un excellent coup.", "lfmDone": "Fini ! Tu en as trouvé {k} sur {n} du premier coup.", "phTitle": "Position depuis une image", "phReading": "Lecture de l’image…", "phNoBoard": "Aucun échiquier trouvé dans l’image.", "phTips": "Utilise une capture d’écran d’un échiquier (Lichess, chess.com…), de préférence recadrée.", "phPicture": "Image", "phRead": "Ce que j’ai lu", "phCheck": "Compare les deux. Si une pièce est fausse, touche Modifier.", "phWhiteMove": "Trait aux Blancs", "phBlackMove": "Trait aux Noirs", "phFlip": "Retourner", "phEdit": "Modifier", "phAnalyse": "Analyser", "phIllegal": "Position incomplète (roi manquant ?). Corrige-la dans l’éditeur.", "phBad": "Impossible d’ouvrir l’image.", "mkTitle": "Boutique", "mkSub": "Échiquiers, pendules, livres et produits", "mkSearch": "Chercher un produit", "mkAll": "Tout", "mkBoards": "Échiquiers & pièces", "mkClocks": "Pendules", "mkBooks": "Livres", "mkClothes": "Vêtements", "mkCourses": "Cours", "mkOther": "Autres", "mkAdd": "Ajouter un produit", "mkOrders": "Commandes", "mkSettings": "Réglages boutique", "mkNone": "Pas encore de produits.", "mkEGP": "EGP", "mkSoldBy": "Vendu par {n}", "mkOrder": "Commander", "mkContact": "Contacter le vendeur", "mkWaText": "Bonjour, je voudrais des infos sur « {p} ».", "mkSpecs": "Caractéristiques", "mkDesc": "Description", "mkName": "Nom du produit", "mkPrice": "Prix", "mkOld": "Prix avant remise (facultatif)", "mkCat": "Catégorie", "mkAddSpec": "Ajouter", "mkSpecK": "ex. Taille", "mkSpecV": "ex. 50 × 50 cm", "mkPhone": "Numéro WhatsApp (facultatif)", "mkAddPhoto": "Photo", "mkNeed": "Indique le nom et le prix.", "mkFeeNote": "L’académie prend {p} % de chaque vente.", "cfMkDel": "Supprimer ce produit ?", "mkQty": "Quantité", "mkOrderHint": "Note pour le vendeur (adresse, taille…)", "mkOrderHow": "La commande et un message arrivent au vendeur, qui te contacte pour le paiement et la livraison.", "mkSendOrder": "Envoyer", "mkOrderMsg": "Nouvelle commande : {p} × {q} = {s}", "mkOrdered": "Commande envoyée", "mkNoOrders": "Aucune commande.", "mkBuyer": "Acheteur : {n}", "mkFee": "commission {a}", "mkFeeSum": "Commission : {a} (terminées), {b} (en cours).", "mkStNew": "Nouvelle", "mkStDone": "Vendue ✓", "mkStCancel": "Annulée", "mkCommission": "Commission par vente (%)", "mkCommissionHow": "Calculée sur les commandes des autres vendeurs, visible dans Commandes.", "mkSellers": "Qui peut vendre", "mkSellersHow": "Coche les comptes autorisés à vendre.", "subTitle": "Abonnement mensuel", "subSub": "Paie par InstaPay ou portefeuille ; activation automatique", "subActive": "Abonné jusqu’au {d} ⭐", "subOff": "Abonnements fermés pour le moment.", "subStudentWhat": "Cotisation mensuelle : {p}", "subVisitorWhat": "Un abonnement mensuel ({p}) ouvre l’École des pièces, le film et plus.", "subStart": "S’abonner ({p})", "subSend": "Envoie exactement ce montant", "subExact": "Important : envoie le montant exact, centimes compris.", "subWallet": "Portefeuille mobile", "subAuto": "Dès réception, ton compte s’active en quelques minutes.", "subCheck": "Vérifier", "adTab_pay": "Abonnements", "payOn": "Ouvrir les abonnements", "payPriceStudent": "Prix élève (mensuel)", "payPriceVisitor": "Prix visiteur (mensuel)", "payHow": "Chaque demande a son propre montant (ex. 200,37). À réception, ton téléphone lit la notification et active le compte.", "payPhone": "Le téléphone de l’académie lit les notifications de paiement", "payPhoneHow": "Touche Autoriser et choisis Hashem Chess Puzzle dans « Accès aux notifications ». L’app ne lit que les notifications de réception d’argent.", "payPhoneNeedApp": "Chaque demande a son propre montant au centime près : quand ce montant arrive, touche « Payé » à côté de la demande et le compte s’active aussitôt.", "payAllow": "Autoriser", "payReqs": "Demandes", "payNone": "Aucune demande.", "payMark": "Marquer payé ✓", "payDone": "Abonnement activé pour {n}", "sub_student": "Élève", "sub_visitor": "Visiteur", "payBy_auto": "automatique", "payBy_hand": "manuel"}});/*S35END*/
+  /*S352*/(function (X) { ['ar', 'en', 'fr'].forEach(function (l) { for (var k in X[l]) STR[l][k] = X[l][k]; }); })({"ar": {"adSearch": "دوّر بالاسم أو الإيميل في كل الحسابات", "adManage": "إدارة الحساب", "adTab_fees": "الحسابات", "adTab_pay": "اشتراكات التطبيق", "clkExit": "خروج", "mkBuyerSees": "ده منتجك. المشتري بيشوف الأزرار دي:", "mkOrderWa": "اطلب على واتساب", "mkWaOrder": "السلام عليكم، عايز أطلب: {p}\nالكمية: {q}\nالسعر: {s}\nالاسم: {n}\n(من متجر تطبيق Hashem Chess Puzzle)", "shelfTitle": "مدرسة القطع وتاريخ الشطرنج", "shelfFilm": "فيلم كرتون", "shelfAll": "الكل", "shelfLockedT": "لطلاب الأكاديمية", "shelfLocked": "الدروس دي لطلاب الأكاديمية بس 🔒", "shelfJoin": "انضم للأكاديمية", "shelfJoinText": "السلام عليكم، عايز أعرف تفاصيل الانضمام للأكاديمية"}, "en": {"adSearch": "Search every account by name or e-mail", "adManage": "Manage account", "adTab_fees": "Accounts", "adTab_pay": "App subscriptions", "clkExit": "Exit", "mkBuyerSees": "This is your product. Buyers see these buttons:", "mkOrderWa": "Order on WhatsApp", "mkWaOrder": "Hello, I'd like to order: {p}\nQuantity: {q}\nPrice: {s}\nName: {n}\n(from the Hashem Chess Puzzle app store)", "shelfTitle": "Piece School and the history of chess", "shelfFilm": "Cartoon film", "shelfAll": "All", "shelfLockedT": "For academy students", "shelfLocked": "These lessons are for academy students only 🔒", "shelfJoin": "Join the academy", "shelfJoinText": "Hello, I'd like to know how to join the academy"}, "fr": {"adSearch": "Chercher un compte par nom ou e-mail", "adManage": "Gérer le compte", "adTab_fees": "Comptes", "adTab_pay": "Abonnements à l’app", "clkExit": "Quitter", "mkBuyerSees": "C’est ton produit. Les acheteurs voient ces boutons :", "mkOrderWa": "Commander sur WhatsApp", "mkWaOrder": "Bonjour, je voudrais commander : {p}\nQuantité : {q}\nPrix : {s}\nNom : {n}\n(depuis la boutique de l’app Hashem Chess Puzzle)", "shelfTitle": "L’école des pièces et l’histoire des échecs", "shelfFilm": "Dessin animé", "shelfAll": "Tout", "shelfLockedT": "Pour les élèves de l’académie", "shelfLocked": "Ces leçons sont réservées aux élèves de l’académie 🔒", "shelfJoin": "Rejoindre l’académie", "shelfJoinText": "Bonjour, je voudrais savoir comment rejoindre l’académie"}});
+  HCC._STR = function (lg) { return STR[lg] || {}; };
   HCC.t = function (key, vars) {
     var s = (STR[HCC.store.data.lang] || STR.ar)[key];
     if (s === undefined) s = STR.en[key] !== undefined ? STR.en[key] : key;
@@ -4498,6 +4547,7 @@ window.HCC_LOGO = { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAboAAAFo
     if (tab === 'puzzles') state.pz = null;
     if (tab !== 'play') { state.clock = false; state.simul = null; state.simulBack = null; state.comm = null; state.profile = null; state.thread = null; state.mini = false; state.duel = null; state.tour = null; state.kabuki = null; state.playPage = null; state.kbTour = null; state.coords = null; }
     if (tab === 'home') state.cv = null;
+    if (state.tab !== tab) { state.school = null; state.history = false; }
     state.market = null;   // the puzzle book always opens at its contents
     if (state.tab === tab) { if (tab === 'lessons') { state.lessons.course = null; state.lessons.unit = -1; } render(); return; }
     state.tab = tab;
@@ -5664,7 +5714,7 @@ window.HCC_LOGO = { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAboAAAFo
       var fold = (item.id && canEdit) || (item.basics && CL.isAdmin()) ? h('button', { type: 'button', class: 'icon-btn lib-fold', 'aria-label': t('libMoveTo'), title: t('libMoveTo'), onclick: function () { moveSheet(item); } }, '📁') : null;
       var tryB = h('button', { type: 'button', class: 'btn small lib-try', 'aria-label': t('libTry'), onclick: function () { tryHomework(item.title, libPgn(item) || null, null, true, item.id || null); } }, '▶️ ' + t('libPreview'));
       return h('div', { class: 'unit lib-row', 'data-title': item.title, 'data-k': item.k || '' },
-        h('div', { class: 'lib-head' }, mv, h('div', { class: 'grow' }, h('b', { dir: 'auto', text: item.title }), h('div', { class: 'muted small', text: item.sub }))),
+        h('div', { class: 'lib-head' }, mv, h('div', { class: 'grow' }, h('b', { dir: 'auto', text: item.title }), h('div', { class: 'muted small', text: item.sub })), del),
         h('div', { class: 'lib-acts' }, btn(t('libSendTo'), 'primary small', function () { groupPick(item); }), tryB,
           item.id && (canEdit || item.byUid === CL.uid()) ? h('button', { type: 'button', class: 'icon-btn lib-check', 'aria-label': t('bcTitle'), title: t('bcTitle'), onclick: function () {
             batchCheck(item.title, libPgn(item), function (txt, changed) {
@@ -5673,7 +5723,7 @@ window.HCC_LOGO = { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAboAAAFo
                 libLatest[item.id] = txt; item.pgn = txt; closeSheet(); HCC.toast('💾 ' + t('bcChanged', { k: changed })); if (!libInPage) libManager();
               }, function (e) { HCC.toast(t(CL.errKey(e)) + ' ' + t('solRules')); });
             });
-          } }, '🧠') : null, ren, fold, del));
+          } }, '🧠') : null, ren, fold));
     }
     /** The beginners' homework as library items; which folder each is in is kept in config/libFolders (bf). */
     function bItems() { return basicsOrdered().map(function (c) { return { basics: c.id, k: 'b:' + c.id, title: pick(c.title), folder: bf[c.id] || '', sub: t('libBasics') + ' · ' + c.units.length + ' ' + t('exercises') }; }); }
@@ -5708,7 +5758,6 @@ window.HCC_LOGO = { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAboAAAFo
         return;
       }
       if (admin && all.length > 1) list.appendChild(h('div', { class: 'btns' }, btn('☑️ ' + t('libPickMany'), 'small lib-pick-many', function () { pickMany(all, null); })));
-      list.appendChild(schoolFolder()); list.appendChild(historyFolder());
       folders.forEach(function (F) {
         var n = all.filter(function (x) { return x.folder === F.id; }).length;
         list.appendChild(h('button', { type: 'button', class: 'unit tap lib-folder', 'data-folder': F.id, onclick: function () { inFolder = state.libFolder = F.id; q.value = ''; draw(); } },
@@ -5744,9 +5793,26 @@ window.HCC_LOGO = { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAboAAAFo
       Promise.all([CL.query('library', []), CL.get('config/libFolders').catch(function () { return null; })]).then(function (r) {
         var l = r[0]; folders = (r[1] && r[1].list) || []; bf = (r[1] && r[1].bf) || {};
         docs = ordSort(l.map(function (x) { return { id: x._id, k: x._id, byUid: x.byUid || '', title: x.title, pgn: x.pgn, at: x.at, ord: x.ord, folder: x.folder || '', sub: (x.byName ? x.byName + ' · ' : '') + fmtDay(isoOf(x.at)) + (x.n ? ' · ' + x.n + ' ' + t('exercises') : '') }; }));
+        if (CL.isAdmin()) refileAcademy(docs, folders);
         if (!CL.isAdmin()) { coachLibFilter(docs, folders).then(function (r) { docs = r.docs; folders = r.folders; canEdit = r.edit; draw(); }); return; }
         draw();
       }, function (e) { HCC.clear(list); list.appendChild(h('div', { class: 'note bad', text: t(CL.errKey(e)) })); });
+    }
+    /** Academy course lessons that dropped out of their subject folder (an older version re-saved them without it) go back in. */
+    function STRS(lg) { return HCC._STR ? HCC._STR(lg) : {}; }
+    function pickIn(text, lg) { var parts = String(text || '').split('||'); if (parts.length < 2) return String(text || '').trim(); return (lg === 'ar' ? parts[0] : lg === 'fr' && parts[2] ? parts[2] : parts[1]).trim(); }
+    function refileAcademy(list, fl) {
+      var SUBJ = [['0-', 'acPieces', '♟️'], ['1-', 'acOpenings', '📖'], ['2-', 'acEndgames', '🏁'], ['3-', 'acTactics', '⚔️'], ['4-', 'acStrategy', '🧠']], known = {}, byTitle = {};
+      fl.forEach(function (F) { known[F.id] = F; });
+      (content.academy || []).forEach(function (f) {
+        var m = /\[Course "([^"]+)"\]/.exec(f.text), S = SUBJ.filter(function (x) { return f.name.indexOf(x[0]) === 0; })[0]; if (!S) return;
+        var F = fl.filter(function (x) { return ['ar', 'en', 'fr'].some(function (lg) { return x.name === S[2] + ' ' + (STRS(lg)[S[1]] || ''); }) || x.name === S[2] + ' ' + t(S[1]); })[0];
+        if (F) ['ar', 'en', 'fr'].forEach(function (lg) { byTitle[pickIn(m ? m[1] : f.name.replace(/\.pgn$/, ''), lg)] = F.id; });
+      });
+      list.forEach(function (x) {
+        var fid = byTitle[x.title];
+        if (fid && (!x.folder || !known[x.folder])) { x.folder = fid; CL.update('library/' + x.id, { folder: fid }).catch(function () {}); }
+      });
     }
     /** The ready-made academy courses: the admin adds them to the library (one folder per subject) and edits them there like any file. */
     function academySheet() {
@@ -5988,7 +6054,12 @@ window.HCC_LOGO = { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAboAAAFo
   function toLibrary(title, text, n, folder) {
     var p = CL.profile() || {}, doc = { title: title, pgn: text, n: n, byUid: CL.uid(), byName: p.name || '', at: Date.now() };
     if (folder) doc.folder = folder;
-    return CL.set('library/l' + HCC.hash(title), doc).catch(function () { /* the group got it anyway */ });
+    var path = 'library/l' + HCC.hash(title);
+    // sending a lesson again must not take it out of its folder (or lose its place in the list)
+    return CL.get(path).catch(function () { return null; }).then(function (old) {
+      if (old) { if (!folder && old.folder) doc.folder = old.folder; if (old.ord != null) doc.ord = old.ord; }
+      return CL.set(path, doc);
+    }).catch(function () { /* the group got it anyway */ });
   }
   function sendGroupHw(g, name, text, msgEl, after) {
     function say(cls, k, v) { HCC.clear(msgEl); msgEl.appendChild(h('div', { class: 'note ' + cls, text: t(k, v) })); }
@@ -6903,11 +6974,14 @@ window.HCC_LOGO = { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAboAAAFo
           .then(function () { HCC.toast('✅ ' + t('adCoachMeOn')); renderTabs(); render(); }, function (e) { b.disabled = false; HCC.toast(t(CL.errKey(e))); });
       }));
   }
+  /** Search text: lower case, Arabic marks and letter forms folded, so «rabab», «Rabab» and «رَباب» all match. */
+  function normQ(x) { return String(x || '').toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/\s+/g, ' ').trim(); }
+  HCC._normQ = normQ;
   function adAsks(u) { return u.role === 'coach' && !u.approved ? 'coach' : u.role === 'visitor' && (u.requested === 'coach' || u.requested === 'student') ? u.requested : ''; }
   function adCat(u) { if (u.blocked) return 'blocked'; if (adAsks(u)) return 'pending'; if (u.role === 'coach') return 'coach'; return u.role === 'visitor' ? 'visitor' : 'student'; }
   function adGroupOf(uid) { return (adminData().groups || []).filter(function (g) { return (g.memberUids || []).indexOf(uid) >= 0; })[0] || null; }
   function adErr(b) { return function (e) { if (b) b.disabled = false; HCC.toast(t(CL.errKey(e))); }; }
-  function adDone(k) { return function () { return adminLoad().then(function () { if (k) HCC.toast(t(k)); render(); }); }; }
+  function adDone(k) { return function () { if (state.cv) state.profile = null; return adminLoad().then(function () { if (k) HCC.toast(t(k)); render(); }); }; }
   function adSaveGroup(g) {
     g.members = g.members || [];
     return CL.set('groups/' + g._id, { name: g.name, coachUid: g.coachUid || '', coachName: g.coachName || '', members: g.members, memberUids: g.members.map(function (m) { return m.uid; }), days: g.days || [], time: g.time || '', slots: g.slots || [], at: Date.now() });
@@ -6926,11 +7000,15 @@ window.HCC_LOGO = { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAboAAAFo
     var a = adminData(), cats = ['pending', 'coach', 'student', 'visitor', 'blocked'], n = {};
     cats.forEach(function (c) { n[c] = 0; }); a.users.forEach(function (u) { n[adCat(u)]++; });
     if (!a.filter) a.filter = n.pending ? 'pending' : 'student';
+    var q = h('input', { type: 'search', id: 'ad-q', dir: 'auto', placeholder: t('adSearch'), value: a.q || '' });
+    q.oninput = function () { a.q = q.value; var at = q.selectionStart; render(); var q2 = document.getElementById('ad-q'); if (q2) { q2.focus(); try { q2.setSelectionRange(at, at); } catch (e) {} } };
+    body.appendChild(q);
     body.appendChild(h('div', { class: 'ad-chips' }, cats.filter(function (c) { return c !== 'pending' || n.pending; }).map(function (c) {
       return h('button', { type: 'button', class: 'chip' + (c === 'pending' ? ' warn' : ''), 'aria-pressed': String(a.filter === c), 'data-cat': c, onclick: function () { a.filter = c; render(); } }, t('adCat_' + c) + ' (' + n[c] + ')');
     })));
-    var list = a.users.filter(function (u) { return adCat(u) === a.filter; });
-    if (a.filter === 'pending') { state.adReq = a.users.filter(function (u) { return u.role === 'visitor' && adAsks(u) && !u.blocked; }); adMarkSeen(); }
+    var qv = normQ(a.q);
+    var list = qv ? a.users.filter(function (u) { return normQ([u.name, u.username, u.email].join(' ')).indexOf(qv) >= 0; }) : a.users.filter(function (u) { return adCat(u) === a.filter; });
+    if (!qv && a.filter === 'pending') { state.adReq = a.users.filter(function (u) { return u.role === 'visitor' && adAsks(u) && !u.blocked; }); adMarkSeen(); }
     if (!list.length) body.appendChild(h('p', { class: 'muted', text: t('adEmpty') }));
     list.forEach(function (u) {
       var g = adGroupOf(u._id), sub = [];
@@ -6938,7 +7016,9 @@ window.HCC_LOGO = { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAboAAAFo
       if (u.role === 'coach') sub.push(t('adGroupsN', { n: (a.groups || []).filter(function (x) { return x.coachUid === u._id; }).length }));
       if (adAsks(u) && !u.blocked) sub.push(t('adAsks', { r: t('role' + adAsks(u).charAt(0).toUpperCase() + adAsks(u).slice(1)) }));
       if (u.verified === false) sub.push(t('adUnconfirmed'));
-      body.appendChild(h('button', { type: 'button', class: 'card tap ad-user', 'data-uid': u._id, onclick: function () { adUserSheet(u); } },
+      if (qv) sub.unshift(t('adCat_' + adCat(u)));
+      body.appendChild(h('button', { type: 'button', class: 'card tap ad-user', 'data-uid': u._id, onclick: function () { if (adAsks(u) && !u.blocked) adUserSheet(u); else { state.profile = u._id; render(); } } },
+        photoOf2({ name: u.name || u.username, photo: u.photo }, 'sm'),
         h('div', { class: 'grow' }, h('h3', { dir: 'auto', text: u.name || u.username }), h('span', { class: 'muted small ltr', text: uname(u.username) }),
           sub.length ? h('span', { class: 'small ad-sub' + (u.role === 'student' && !g ? ' warn' : ''), text: sub.join(' · ') }) : null), chev()));
     });
@@ -7712,8 +7792,11 @@ window.HCC_LOGO = { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAboAAAFo
       h('button', { type: 'button', class: 'btn primary small', onclick: function () { updateSheet(); } }, t('updNow')));
   }
   function homeView() {
+    if (state.school && schoolAllowed()) return schoolView();
+    if (state.history && schoolAllowed()) return historyView();
     state.school = null; state.history = false;
     if (state.market) return marketView();
+    if (state.profile && state.cv) return profileView();
     if (state.cv && (role() === 'coach' || (/^ad/.test(state.cv.page) && HCC.cloud.isAdmin()))) return coachView();
     setTop();
     var next = content.nextUnit(), pz = store.data.puzzle, page = h('div', { class: 'page' });
@@ -7739,6 +7822,7 @@ window.HCC_LOGO = { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAboAAAFo
         h('p', { class: 'muted', text: t('heroPuzzlesSub') }),
         h('div', { class: 'btns' }, btn(t('start'), 'primary', function () { go('puzzles'); }))));
     }
+    page.appendChild(lessonsShelf());
     page.appendChild(h('div', { class: 'grid2' },
       h('button', { type: 'button', class: 'card tap', style: 'flex-direction:column;align-items:flex-start;gap:4px', onclick: function () { go('puzzles'); } },
         h('span', { class: 'eyebrow', text: t('puzzleRating') }), h('span', { class: 'big', text: String(pz.rating) }),
@@ -7835,7 +7919,6 @@ window.HCC_LOGO = { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAboAAAFo
     } });
     if (!studentNoUpload()) page.appendChild(h('label', { for: 'hw-file', class: 'btn primary hw-add' }, icon('upload'), t('addHomework'), fileIn));
     page.appendChild(msg);
-    page.appendChild(schoolFolder()); page.appendChild(historyFolder());
     if (!studentNoUpload()) page.appendChild(h('button', { type: 'button', class: 'card tap basics-card', onclick: openBasics },
       h('span', { class: 'basics-ic', text: store.data.basicsOpen ? '♟' : '🔒' }),
       h('div', { class: 'grow' }, h('h3', { text: t('basicsTitle') }), h('span', { class: 'muted', text: t('basicsSub') })), chev()));
@@ -8234,6 +8317,32 @@ window.HCC_LOGO = { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAboAAAFo
       h('div', { class: 'sch-home-toons' }, toon('N', 34), toon('Q', 34), toon('P', 34)),
       h('div', { class: 'grow' }, h('h3', { text: t('schTitle') }), h('span', { class: 'small', text: t('schHomeSub') })), chev());
   }
+  /** Home: Piece School and the history of chess as a row of covers. Everyone sees them; only the academy's people open them. */
+  function lessonsShelf() {
+    var ok = schoolAllowed(), row = h('div', { class: 'shelf-row' });
+    function card(cls, cover, title, sub, open) {
+      return h('button', { type: 'button', class: 'shelf-card ' + cls + (ok ? '' : ' locked'), onclick: function () { if (ok) open(); else lockedSheet(); } },
+        h('div', { class: 'shelf-cover' }, cover, ok ? null : h('span', { class: 'shelf-lock', text: '🔒' })),
+        h('b', { dir: 'auto', text: title }), sub ? h('small', { class: 'muted', dir: 'auto', text: sub }) : null);
+    }
+    var D = ok ? schData() : {};
+    row.appendChild(card('hist', h('div', { class: 'hist-cover' }, h('img', { src: 'media/chess-history.jpg', alt: '', loading: 'lazy', onerror: function () { this.remove(); } }), h('span', { class: 'hist-ic', text: '📜' })),
+      t('histTitle'), t('shelfFilm'), function () { state.history = true; state.school = null; render(); }));
+    SCH_ORDER.forEach(function (k) {
+      var d = D[k] || {}, st = (d.seen ? 1 : 0) + ((d.l2 || 0) >= 5 ? 1 : 0) + ((d.l3 || 0) >= 5 ? 1 : 0);
+      row.appendChild(card('sch', h('div', { class: 'sch-cover', style: '--pc:' + SCH[k].col }, toon(k, 64)), sL(SCH[k].name), ok ? stars(st) : t('schTitle'),
+        function () { state.school = { p: k, step: 'story', scene: 0 }; state.history = false; render(); }));
+    });
+    row.appendChild(card('race', h('div', { class: 'sch-cover race-cover' }, h('span', { text: '🏁' })), t('schRace'), t('schTitle'), function () { state.school = { race: true }; state.history = false; render(); }));
+    return h('section', { class: 'shelf' }, h('div', { class: 'row shelf-top' }, h('h3', { class: 'grow', text: '🎬 ' + t('shelfTitle') }),
+      ok ? h('button', { type: 'button', class: 'link small', text: t('shelfAll'), onclick: function () { state.school = {}; state.history = false; render(); } }) : null), row);
+  }
+  function lockedSheet() {
+    var A = HCC.APP, wa = A.whatsapp ? 'https://wa.me/' + A.whatsapp.replace(/\D/g, '') + '?text=' + encodeURIComponent(t('shelfJoinText')) : '';
+    openSheet('🔒 ' + t('shelfLockedT'), h('div', { class: 'list shelf-locked' }, h('p', { text: t('shelfLocked') }),
+      wa ? h('a', { class: 'btn primary wa', href: wa, target: '_blank', rel: 'noopener' }, icon('chat'), t('shelfJoin')) : null));
+  }
+  HCC._lockedSheet = lockedSheet;
   /** "The history of chess": a narrated cartoon film, in its own folder next to Piece School. */
   function historyFolder() {
     if (!schoolAllowed()) return null;
@@ -11610,8 +11719,8 @@ window.HCC_LOGO = { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAboAAAFo
     var pubs = [];
     function draw() {
       HCC.clear(list);
-      var v = (C0.q = q.value.trim()).toLowerCase(), now = Date.now();
-      var l = pubs.filter(function (x) { return x.name && (!v || String(x.name).toLowerCase().indexOf(v) >= 0); }).sort(function (a, b) { return (b.playing ? 1 : 0) - (a.playing ? 1 : 0) || (b.seen || 0) - (a.seen || 0); }).slice(0, 80);
+      var v = normQ(C0.q = q.value.trim()), now = Date.now();
+      var l = pubs.filter(function (x) { return x.name && (!v || normQ(x.name + ' ' + (x.username || '')).indexOf(v) >= 0); }).sort(function (a, b) { return (b.playing ? 1 : 0) - (a.playing ? 1 : 0) || (b.seen || 0) - (a.seen || 0); }).slice(0, 80);
       if (!l.length) list.appendChild(h('p', { class: 'muted small', text: t('frNobody') }));
       l.forEach(function (x) {
         var on = now - (x.seen || 0) < 6 * 60000;
@@ -11624,7 +11733,21 @@ window.HCC_LOGO = { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAboAAAFo
     }
     q.oninput = draw;
     list.appendChild(h('p', { class: 'muted', text: t('loading') }));
-    CL.query('pub', [], 500).then(function (l) { pubs = l; if (list.isConnected) draw(); }, function () {
+    // the academy admin also sees accounts that never opened the community (no public card yet)
+    function withUsers(l) {
+      if (!CL.isAdmin()) return Promise.resolve(l);
+      var a = adminData();
+      return (a.users ? Promise.resolve() : adminLoad().catch(function () {})).then(function () {
+        var have = {}; l.forEach(function (x) { have[x._id] = x; });
+        (a.users || []).forEach(function (u) {
+          if (have[u._id]) { have[u._id].username = u.username || ''; return; }
+          if (u.blocked) return;
+          l.push({ _id: u._id, name: u.name || u.username || '', username: u.username || '', photo: u.photo || '', role: u.role, r: 0, seen: 0 });
+        });
+        return l;
+      });
+    }
+    CL.query('pub', [], 500).then(withUsers).then(function (l) { pubs = l; if (list.isConnected) draw(); }, function () {
       ratingsPull().then(function (l) { pubs = l; if (list.isConnected) draw(); });
     });
   }
@@ -11640,7 +11763,8 @@ window.HCC_LOGO = { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAboAAAFo
     mainEl.appendChild(page);
     Promise.all([CL.get('pub/' + uid).catch(function () { return null; }), CL.get('pubstats/' + uid).catch(function () { return 'hidden'; }), friendsPull(), ratingsPull()]).then(function (r) {
       if (closed) return;
-      var P = r[0] || ratingsCache.filter(function (x) { return x._id === uid; })[0] || { name: '?' }, S = r[1], fr = friendOf(uid), mine = uid === me;
+      var AU = CL.isAdmin() && state.ad && state.ad.users ? state.ad.users.filter(function (x) { return x._id === uid; })[0] : null;
+      var P = r[0] || ratingsCache.filter(function (x) { return x._id === uid; })[0] || (AU ? { name: AU.name || AU.username, photo: AU.photo || '', role: AU.role, joined: AU.at || 0 } : null) || { name: '?' }, S = r[1], fr = friendOf(uid), mine = uid === me;
       var canSee = mine || CL.isAdmin() || cloudCoach() || !P.private;
       HCC.clear(page);
       var on = Date.now() - (P.seen || 0) < 6 * 60000;
@@ -11659,6 +11783,7 @@ window.HCC_LOGO = { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAboAAAFo
         if (fr && fr.st === 'ok') acts.appendChild(btn('⚔️ ' + t('frChallenge'), '', function () { duelSheet('std', uid); }));
         acts.appendChild(btn('🚩 ' + t('repTitle'), 'small ghost', function () { reportSheet(uid, P.name); }));
       } else acts.appendChild(btn((store.data.privateProfile ? '🔒 ' : '🌍 ') + t(store.data.privateProfile ? 'profIsPrivate' : 'profIsPublic'), '', function () { privacySheet(); }));
+      if (AU && !mine) acts.appendChild(btn('⚙️ ' + t('adManage'), '', function () { adUserSheet(AU); }));
       page.appendChild(acts);
       if (!canSee || S === 'hidden') {
         page.appendChild(h('div', { class: 'card prof-locked' }, h('span', { class: 'big', text: '🔒' }), h('p', { text: t('profLocked') })));
@@ -12888,12 +13013,16 @@ window.HCC_LOGO = { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAboAAAFo
       return el;
     }
     var top = half('b'), bot = half('w');
+    function sndIc(b) { HCC.clear(b); b.appendChild(HCC.icon(store.data.clkMute ? 'mute' : 'sound')); }
+    var sndB = h('button', { type: 'button', class: 'clk-ic', 'aria-label': t('clkSound'), onclick: function () { store.data.clkMute = !store.data.clkMute; store.save(); sndIc(sndB); } });
+    sndIc(sndB);
     var bar = h('div', { class: 'clk-bar' },
-      h('button', { type: 'button', class: 'clk-ic', 'aria-label': t('clkPause'), text: '⏸', onclick: function () { pause(); } }),
-      h('button', { type: 'button', class: 'clk-ic', 'aria-label': t('clkReset'), text: '↺', onclick: function () { pause(); confirmBox(t('clkResetQ'), t('cfYes'), function () { reset(); }); } }),
+      root.HCC_WEB ? h('button', { type: 'button', class: 'clk-ic', 'aria-label': t('clkExit'), onclick: function () { state.clock = false; render(); } }, HCC.icon('back')) : null,
+      h('button', { type: 'button', class: 'clk-ic', 'aria-label': t('clkPause'), onclick: function () { pause(); } }, HCC.icon('pause')),
+      h('button', { type: 'button', class: 'clk-ic', 'aria-label': t('clkReset'), onclick: function () { pause(); confirmBox(t('clkResetQ'), t('cfYes'), function () { reset(); }); } }, HCC.icon('redo')),
       h('div', { class: 'clk-logo' }, HCC.mark()),
-      h('button', { type: 'button', class: 'clk-ic', 'aria-label': t('clkSettings'), text: '⚙️', onclick: function () { pause(); settings(); } }),
-      h('button', { type: 'button', class: 'clk-ic', 'aria-label': t('clkSound'), text: store.data.clkMute ? '🔇' : '🔊', onclick: function () { store.data.clkMute = !store.data.clkMute; store.save(); this.textContent = store.data.clkMute ? '🔇' : '🔊'; } }));
+      h('button', { type: 'button', class: 'clk-ic', 'aria-label': t('clkSettings'), onclick: function () { pause(); settings(); } }, HCC.icon('gear')),
+      sndB);
     var wrap = h('div', { class: 'clk' }, top, bar, bot);
     mainEl.appendChild(wrap);
     function fmt(ms) {
@@ -12909,7 +13038,7 @@ window.HCC_LOGO = { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAboAAAFo
         var side = x[0], el = x[1], ms = left(side);
         el.querySelector('.clk-time').textContent = fmt(ms);
         el.querySelector('.clk-sub').textContent = t('clkMoves', { n: st.n[side] }) + (S.mode === 'delay' ? ' · ' + t('clkDelayS', { s: inc(side) / 1000 }) : inc(side) ? ' · +' + inc(side) / 1000 + 's' : '');
-        el.classList.toggle('run', st.run === side); el.classList.toggle('low', ms < 20000 && ms > 0); el.classList.toggle('flag', st.over === side);
+        el.classList.toggle('run', st.run === side); el.classList.toggle('low', ms < 10000 && ms > 0); el.classList.toggle('flag', st.over === side);
         el.classList.toggle('idle', !st.run && !st.over);
         if (st.run === side && ms < 10500 && ms > 0) { var sec = Math.ceil(ms / 1000); if (lastBeep[side] !== sec) { lastBeep[side] = sec; if (!store.data.clkMute) HCC.sfx('tick'); } }
       });
@@ -13161,12 +13290,15 @@ window.HCC_LOGO = { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAboAAAFo
     page.appendChild(h('div', { class: 'pd-price' }, h('b', { text: money(x.price) }), x.old && x.old > x.price ? h('s', { class: 'muted', text: money(x.old) }) : null,
       x.old && x.old > x.price ? h('span', { class: 'pill warn', text: '−' + Math.round(100 - 100 * x.price / x.old) + '%' }) : null));
     page.appendChild(h('div', { class: 'muted small', dir: 'auto', text: t('mkSoldBy', { n: x.sellerName || t('adTitle') }) + (x.cat ? ' · ' + t(x.cat) : '') }));
-    var me = CL.uid(), mine = x.seller === me;
-    page.appendChild(h('div', { class: 'btns pd-acts' },
-      !mine ? btn('🛍️ ' + t('mkOrder'), 'primary', function () { orderSheet(x); }) : null,
-      !mine ? btn('💬 ' + t('mkContact'), '', function () { state.market = null; state.comm = { tab: 'inbox' }; state.thread = { uid: x.seller, name: x.sellerName }; go('play'); state.comm = { tab: 'inbox' }; state.thread = { uid: x.seller, name: x.sellerName }; render(); }) : null,
-      x.phone && !mine ? h('a', { class: 'btn wa', href: 'https://wa.me/' + String(x.phone).replace(/\D/g, '').replace(/^0/, '20') + '?text=' + encodeURIComponent(t('mkWaText', { p: x.title })), target: '_blank', rel: 'noopener' }, icon('chat'), 'WhatsApp') : null,
-      mine || CL.isAdmin() ? btn('✏️ ' + t('mbEdit'), '', function () { productSheet(x); }) : null));
+    var me = CL.uid(), mine = x.seller === me, wa = mkWa(x);
+    var buyer = h('div', { class: 'list pd-buy' + (mine ? ' preview' : '') },
+      mine ? h('p', { class: 'muted small', text: '👁 ' + t('mkBuyerSees') }) : null,
+      h('a', { class: 'btn primary wa pd-wa' + (wa ? '' : ' hidden'), href: wa ? mkWaHref(x, wa, 1) : '#', target: '_blank', rel: 'noopener', onclick: function (e) { if (mine) { e.preventDefault(); return; } mkLogOrder(x, 1, '', true); } }, icon('chat'), t('mkOrderWa')),
+      h('div', { class: 'btns' },
+        btn('🛍️ ' + t('mkOrder'), wa ? '' : 'primary', function () { if (!mine) orderSheet(x); }),
+        btn('💬 ' + t('mkContact'), '', function () { if (mine) return; state.market = null; go('play'); state.comm = { tab: 'inbox' }; state.thread = { uid: x.seller, name: x.sellerName }; render(); })));
+    page.appendChild(buyer);
+    if (mine || CL.isAdmin()) page.appendChild(h('div', { class: 'btns pd-acts' }, btn('✏️ ' + t('mbEdit'), '', function () { productSheet(x); })));
     if ((x.specs || []).length) {
       var tb = h('div', { class: 'card pd-specs' }, h('h3', { text: t('mkSpecs') }));
       x.specs.forEach(function (sp) { tb.appendChild(h('div', { class: 'unit mb-line' }, h('span', { class: 'muted grow', dir: 'auto', text: sp[0] }), h('b', { dir: 'auto', text: sp[1] }))); });
@@ -13215,6 +13347,21 @@ window.HCC_LOGO = { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAboAAAFo
       CL.set('market/' + id, doc).then(function () { closeSheet(); HCC.toast('✅ ' + t('adSaved')); mkLoad().then(render); }, function (e) { b.disabled = false; HCC.clear(msg); msg.appendChild(h('div', { class: 'note bad', text: t(CL.errKey(e)) })); });
     }), x ? btn(t('remove'), 'danger', askFirst('cfMkDel', function () { CL.del('market/' + x._id).then(function () { closeSheet(); state.market.pid = null; mkLoad().then(render); }); })) : null));
     openSheet((x ? '✏️ ' : '➕ ') + t(x ? 'mbEdit' : 'mkAdd'), box);
+  }
+  /** The WhatsApp number that takes orders for a product: the seller's own, or the academy's for the academy's products. */
+  function mkWa(x) {
+    var n = String(x.phone || (x.academy || !x.seller || x.sellerName === t('adTitle') ? HCC.APP.whatsapp : '') || '').replace(/\D/g, '');
+    if (/^0\d{10}$/.test(n)) n = '2' + n;
+    return n.length >= 10 ? n : '';
+  }
+  function mkWaHref(x, n, q, note) {
+    var p = CL.profile() || {};
+    return 'https://wa.me/' + n + '?text=' + encodeURIComponent(t('mkWaOrder', { p: x.title, q: q, s: money(x.price * q), n: p.name || (store.data.user || {}).name || '' }) + (note ? '\n' + note : ''));
+  }
+  /** Keeps every order in the app too (the seller's and the academy's order list), even when it was sent on WhatsApp. */
+  function mkLogOrder(x, q, note, viaWa) {
+    var p = CL.profile() || {}, price = x.price * q, fee = Math.round(price * ((mkCfg && mkCfg.commission) || 0)) / 100;
+    return CL.set('orders/o' + Date.now().toString(36), { pid: x._id, title: x.title, price: price, qty: q, buyer: CL.uid(), buyerName: p.name || '', seller: x.seller || '', sellerName: x.sellerName || '', note: String(note || '').slice(0, 500), st: 'new', at: Date.now(), fee: x.academy ? 0 : fee, wa: !!viaWa }).catch(function () {});
   }
   function orderSheet(x) {
     var qty = h('input', { type: 'number', id: 'od-qty', min: '1', value: '1' }), note = h('textarea', { id: 'od-note', rows: '3', dir: 'auto', placeholder: t('mkOrderHint') }), msg = h('div');
