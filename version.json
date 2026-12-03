@@ -1,13 +1,15 @@
 {
- "version": "3.5.6",
- "code": 60,
+ "version": "3.5.7",
+ "code": 61,
  "apk": "https://github.com/thewayto2300-lgtm/hashem-chess-puzzle/releases/latest/download/HashemChessPuzzle.apk",
  "notes": {
   "ar": [
-   "زرار الإعدادات في ساعة الشطرنج بقى بيفتح الإعدادات فوق الساعة صح"
+   "صفحات اللعب بقت مضغوطة وبتتشاف كلها من غير scroll: اختيار الوقت بقى صفوف صغيرة، وشرح القواعد بيظهر بس لما تشغّلها",
+   "الرئيسية بقت أصغر وأسرع في التصفح"
   ],
   "en": [
-   "The chess clock's settings button now opens its settings on top of the clock"
+   "Play setup screens now fit without scrolling: compact time rows, and rule explanations show only when a rule is on",
+   "A tighter home page"
   ]
  }
 }

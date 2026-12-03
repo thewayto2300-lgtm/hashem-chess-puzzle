@@ -1452,6 +1452,48 @@ body.app-night .gclock.run { background: #8fb4ff; color: #0a0f1f; }
 .hist-ep-ic { font-size: 30px; }
 .hist-page h2 { font-size: 20px; margin: 10px 0; }
 
+/* 3.5.7: compact setup pages and sheets (fit on one screen) */
+.tc-chips { flex-direction: column; flex-wrap: nowrap; gap: 5px; }
+.tc-group { margin: 0; display: grid; grid-template-columns: 54px 1fr; align-items: center; gap: 6px; }
+.tc-gname { margin: 0; display: flex; flex-direction: column; align-items: center; line-height: 1.1; font-size: .95rem; opacity: 1; }
+.tc-gname small { font-size: .66rem; font-weight: 700; opacity: .7; white-space: nowrap; }
+.tc-grid { grid-template-columns: repeat(4, 1fr); gap: 5px; }
+.tc-tile { min-height: 38px; padding: 4px 2px; border-radius: 11px; }
+.tc-tile b { font-size: 1rem; }
+.tc-last { display: flex; align-items: stretch; gap: 6px; }
+.tc-none { width: 54px; display: flex; flex-direction: column; align-items: center; gap: 1px; }
+.tc-none .chip { width: 100%; min-width: 0; }
+.tc-none small { font-size: .62rem; opacity: .7; white-space: nowrap; }
+.tc-last .tc-custom { margin-top: 0; padding: 4px 8px; flex-wrap: nowrap; gap: 4px; font-size: 13px; }
+.tc-last .tc-custom select { min-width: 54px; padding: 4px 6px; }
+.ill-row { padding: 6px 10px; }
+.ill-row .grow small { display: none; font-size: .78rem; }
+.ill-row.on .grow small { display: block; }
+.rule-switches { display: flex; flex-direction: column; gap: 6px; }
+.color-tile { flex-direction: row; justify-content: center; gap: 10px; padding: 6px 8px; }
+.ct-pc { width: 38px; height: 38px; }
+.color-tile[aria-pressed="true"] { transform: none; }
+.cpu-card .bot-face { width: 50px; height: 50px; font-size: 28px; }
+.cpu-card .field { gap: 4px; }
+.tiny-note { font-size: .74rem; line-height: 1.35; margin: 0; }
+
+/* 3.5.7: a tighter home page — less scrolling */
+.home-page { gap: 10px; }
+.home-page .hero { padding: 14px 16px; }
+.home-page .hero h2 { font-size: 1.2rem; margin: 2px 0; }
+.home-page .hero p { margin: 2px 0 8px; font-size: .85rem; }
+.home-page .hero .btn { min-height: 40px; padding: 8px 14px; }
+.home-page .shelf { margin: 4px 0 0; }
+.home-page .shelf-card { flex-basis: 104px; padding: 6px; border-radius: 14px; }
+.home-page .shelf-card.hist { flex-basis: 150px; }
+.home-page .shelf-cover { height: 68px; border-radius: 10px; }
+.home-page .shelf-cover .toon { width: 48px; height: 48px; }
+.home-page .shelf-card b { font-size: 13px; }
+.home-page .card.tap { padding: 10px 12px; }
+.home-page .card.tap h3 { font-size: 1rem; margin: 0; }
+.home-page .card.tap .muted { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.home-page .card .big { font-size: 1.6rem; }
+
 </style>
 </head>
 <body>
@@ -2423,7 +2465,7 @@ window.HCC_LOGO = { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAboAAAFo
   HCC.APP = {
     name: 'Hashem Chess Puzzle',
     academy: 'Hashem Chess Castle',      // the academy behind the app, shown on the About sheet
-    version: '3.5.6',
+    version: '3.5.7',
     // Academy contact details shown on the About sheet. Leave a field empty to hide it.
     facebook: 'https://www.facebook.com/profile.php?id=61569383516230',
     phone: '',
@@ -7859,7 +7901,7 @@ window.HCC_LOGO = { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAboAAAFo
     if (state.profile && state.cv) return profileView();
     if (state.cv && (role() === 'coach' || (/^ad/.test(state.cv.page) && HCC.cloud.isAdmin()))) return coachView();
     setTop();
-    var next = content.nextUnit(), pz = store.data.puzzle, page = h('div', { class: 'page' });
+    var next = content.nextUnit(), pz = store.data.puzzle, page = h('div', { class: 'page home-page' });
     var started = Object.keys(store.data.progress).length > 0, r = role();
     var uc = updCard(); if (uc) page.appendChild(uc);
     if (store.data.user) page.appendChild(h('div', { class: 'row hello' }, avatar('md', function () { if (CL.signedIn()) accountSheet(); else pickPhoto(render); }), h('h2', { class: 'grow', dir: 'auto', text: t('hello', { n: store.data.user.name }) }),
@@ -10375,14 +10417,18 @@ window.HCC_LOGO = { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAboAAAFo
     function draw() {
       HCC.clear(box);
       var preset = false;
+      // 3.5.7: one compact row per kind (name on the side, four chips), so the page fits without scrolling
+      var noneChip = null;
       TC_GROUPS.forEach(function (gr) {
         var grid = h('div', { class: 'tc-grid' });
         gr[1].forEach(function (tc) {
           var on = cur[0] === tc[0] && cur[1] === tc[1]; if (on) preset = true;
-          grid.appendChild(h('button', { type: 'button', class: 'chip tc-tile', 'data-tc': tc.join('+'), 'aria-pressed': String(on), onclick: function () { cur = tc; onPick(tc); draw(); } },
-            h('b', { class: 'ltr', text: tc[0] ? tcName(tc) : '∞' }), h('small', { text: t(gr[0]) })));
+          var chip = h('button', { type: 'button', class: 'chip tc-tile', 'data-tc': tc.join('+'), 'aria-pressed': String(on), 'aria-label': (tc[0] ? tcName(tc) : t('tcNone')) + ' ' + t(gr[0]), onclick: function () { cur = tc; onPick(tc); draw(); } },
+            h('b', { class: 'ltr', text: tc[0] ? tcName(tc) : '∞' }));
+          if (!tc[0]) { noneChip = chip; return; }
+          grid.appendChild(chip);
         });
-        box.appendChild(h('div', { class: 'tc-group' }, h('div', { class: 'tc-gname', text: gr[2] + ' ' + t(gr[0]) }), grid));
+        if (grid.childNodes.length) box.appendChild(h('div', { class: 'tc-group' }, h('div', { class: 'tc-gname' }, h('span', { text: gr[2] }), h('small', { text: t(gr[0]) })), grid));
       });
       // custom, like Lichess: minutes per side + increment in seconds
       var mSel = h('select', { class: 'tc-min', 'aria-label': t('tcMinutes') }), iSel = h('select', { class: 'tc-inc', 'aria-label': t('tcIncrement') });
@@ -10391,7 +10437,8 @@ window.HCC_LOGO = { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAboAAAFo
       if (!cur[0]) mSel.value = '5';
       function custom() { cur = [parseFloat(mSel.value), parseInt(iSel.value, 10)]; onPick(cur); draw(); }
       mSel.onchange = custom; iSel.onchange = custom;
-      box.appendChild(h('div', { class: 'tc-custom' + (!preset && cur[0] ? ' on' : '') }, h('span', { text: '⚙️ ' + t('tcCustom') }), mSel, h('span', { text: t('tcMinShort') + ' +' }), iSel, h('span', { text: t('tcSecShort') })));
+      box.appendChild(h('div', { class: 'tc-last' }, noneChip ? h('div', { class: 'tc-none' }, noneChip, h('small', { text: t('tcgNone') })) : null,
+        h('div', { class: 'tc-custom grow' + (!preset && cur[0] ? ' on' : '') }, h('span', { text: '⚙️' }), mSel, h('span', { text: t('tcMinShort') + ' +' }), iSel, h('span', { text: t('tcSecShort') }))));
     }
     draw();
     return box;
@@ -10462,7 +10509,9 @@ window.HCC_LOGO = { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAboAAAFo
   /** A rule chosen before a game (illegal-move rule, touch-move rule): off by default. */
   function ruleSwitch(obj, key, idp, ic, titleK, howK) {
     var sw = h('button', { type: 'button', class: 'switch', id: idp + key, 'aria-pressed': String(!!obj[key]), 'aria-label': t(titleK), onclick: function () { obj[key] = !obj[key]; sw.setAttribute('aria-pressed', String(obj[key])); } });
-    return h('div', { class: 'ill-row' }, h('div', { class: 'grow' }, h('b', { text: ic + t(titleK) }), h('small', { text: t(howK) })), sw);
+    var row = h('div', { class: 'ill-row' + (obj[key] ? ' on' : '') }, h('div', { class: 'grow' }, h('b', { text: ic + t(titleK) }), h('small', { text: t(howK) })), sw);
+    sw.addEventListener('click', function () { row.classList.toggle('on', !!obj[key]); });   // 3.5.7: the explanation shows only while the rule is on
+    return row;
   }
   function resumeCard() {
     var cur = store.data.play;
@@ -10543,12 +10592,12 @@ window.HCC_LOGO = { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAboAAAFo
     var range = h('input', { type: 'range', id: 'play-level', min: '1', max: String(maxLevel), step: '1', value: String(choice.level), oninput: function () { choice.level = +range.value; drawLevel(); } });
     drawSeg(); drawLevel();
     var rc = resumeCard(); if (rc) page.appendChild(rc);
-    page.appendChild(h('div', { class: 'card cpu-card', style: 'display:flex;flex-direction:column;gap:14px' },
+    page.appendChild(h('div', { class: 'card cpu-card', style: 'display:flex;flex-direction:column;gap:10px' },
       h('div', { class: 'field' }, h('label', { text: t('color') }), seg),
       h('div', { class: 'field' }, h('label', { for: 'play-level', text: t('level') }), h('div', { class: 'bot-row' }, bot, h('div', { class: 'grow' }, levelName, h('div', { class: 'level' }, range, levelNote)))),
       h('div', { class: 'field' }, h('label', { text: t('timeControl') }), tcPicker(choice.tc, function (tc) { choice.tc = tc; })),
       illegalSwitch(choice, 'illegal'),
-      h('p', { class: 'muted small', text: t('ratedNote') }),
+      h('p', { class: 'muted tiny-note', text: t('ratedNote') }),
       btn(t('start'), 'primary', function () {
         var you = choice.color;
         store.data.lastLevel = choice.level; store.data.lastTc = choice.tc; store.data.lastColor = you;
