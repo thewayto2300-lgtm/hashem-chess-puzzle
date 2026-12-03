@@ -1371,6 +1371,8 @@ body.app-night .gclock.run { background: #8fb4ff; color: #0a0f1f; }
 .simul-bd { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px; border-radius: 14px; border: 2px solid rgba(127,127,127,.25); background: var(--card, #fff); font: inherit; color: inherit; }
 .simul-bd.turn { border-color: #2dc653; box-shadow: 0 0 0 3px rgba(45,198,83,.25); } .simul-bd.over { opacity: .55; }
 .thumb-bd { border-radius: 6px; } 
+/* 3.5.6: sheets opened from the full-screen clock show above it */
+.sheet-bg.over-clk, body:has(.clk) .sheet-bg { z-index: 70; }
 .clk { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; gap: 0; background: #010b26; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
 .clk-half { flex: 1 1 0; min-height: 0; border: none; font: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; background: #0b1533; color: #7d87a6; transition: background .25s, color .25s; }
 .clk-half.flip { transform: rotate(180deg); }
@@ -2421,7 +2423,7 @@ window.HCC_LOGO = { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAboAAAFo
   HCC.APP = {
     name: 'Hashem Chess Puzzle',
     academy: 'Hashem Chess Castle',      // the academy behind the app, shown on the About sheet
-    version: '3.5.5',
+    version: '3.5.6',
     // Academy contact details shown on the About sheet. Leave a field empty to hide it.
     facebook: 'https://www.facebook.com/profile.php?id=61569383516230',
     phone: '',
@@ -13209,6 +13211,7 @@ window.HCC_LOGO = { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAboAAAFo
       box.appendChild(oddsBox);
       box.appendChild(h('div', { class: 'btns' }, btn(t('clkApply'), 'primary', function () { if (!S.tc[0]) S.tc = [5, 3]; if (!S.tcB[0]) S.tcB = S.tc; store.save(); closeSheet(); reset(); })));
       openSheet('⏱️ ' + t('clkSettings'), box);
+      var bg = document.querySelector('.sheet-bg'); if (bg) bg.classList.add('over-clk');   // 3.5.6: above the full-screen clock
     }
     tickI = setInterval(function () {
       if (closed) return;

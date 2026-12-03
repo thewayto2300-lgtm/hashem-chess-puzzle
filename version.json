@@ -1,15 +1,13 @@
 {
- "version": "3.5.5",
- "code": 59,
+ "version": "3.5.6",
+ "code": 60,
  "apk": "https://github.com/thewayto2300-lgtm/hashem-chess-puzzle/releases/latest/download/HashemChessPuzzle.apk",
  "notes": {
   "ar": [
-   "صورة البروفايل بقت بتظهر بجودتها الكاملة في صفحة البروفايل، والصور الصغيرة في القوائم بقت أوضح",
-   "الحساب اللي الأكاديمية بتحذفه بيختفي من المجتمع والبحث والترتيب كمان"
+   "زرار الإعدادات في ساعة الشطرنج بقى بيفتح الإعدادات فوق الساعة صح"
   ],
   "en": [
-   "Profile photos now show at full quality on the profile page, and the small ones in lists are sharper",
-   "An account the academy deletes now also disappears from the community, searches and rankings"
+   "The chess clock's settings button now opens its settings on top of the clock"
   ]
  }
 }
