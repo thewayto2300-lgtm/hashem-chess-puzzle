@@ -1,13 +1,27 @@
 {
- "version": "3.5.8",
- "code": 62,
+ "version": "3.5.9",
+ "code": 63,
  "apk": "https://github.com/thewayto2300-lgtm/hashem-chess-puzzle/releases/latest/download/HashemChessPuzzle.apk",
  "notes": {
   "ar": [
-   "«موقف من صورة» بقى أدق مع الصور الكبيرة والرقع الخشب، ومابقاش يقلب الرقعة من نفسه غير لو متأكد"
+   "تقييم لكل سرعة زي Lichess وChess.com: بوليت وبليتز ورابيد وكلاسيك، وظاهرين في البروفايل برسم بياني، وترتيب الأكاديمية لكل سرعة في «المجتمع». والماتشات ضد الكمبيوتر بقت للتمرين بس",
+   "«أونلاين» بقى زي اللعب مع الكمبيوتر: تختار لونك والقواعد والوقت، والتطبيق يدوّر على حد بنفس الوقت وأقرب تقييم ليك",
+   "شاشة ماتش جديدة: الرقعة في النص، وشريط تحت فيه الانسحاب (أو إلغاء الماتش قبل أول نقلة للأسود) والشات والنقلات، وعرض التعادل من ☰",
+   "زرار «ماتش تاني» بعد الماتش، ونقطة خضرا لو المنافس متصل، والتقييم يتغيّر قدام الأسماء، وإشعار قبول التحدي بقى بيوصل على طول",
+   "«شارك التطبيق» في الإعدادات بكود QR، وزرار «ادعُ صاحبك»",
+   "اسحب لتحت من أول أي صفحة عشان تحدّثها",
+   "لو حد اتحظر بسبب الغش، كل اللي خسروا قدامه بترجعلهم نقط التقييم",
+   "شكل القطع «التقليدي» (زي Lichess) بقى الأساسي، وفيه شكل «ناعم» جديد"
   ],
   "en": [
-   "«Position from a picture» reads large photos and wooden boards better, and no longer turns the board upside down unless it is sure"
+   "One rating per speed like Lichess and Chess.com — bullet, blitz, rapid and classical — on profiles with a graph, and an academy ranking per speed in «Community»; games against the computer are practice only",
+   "«Online» now looks like playing the computer: pick colour, rules and time, and the app finds someone with the same time and the closest rating",
+   "New game screen: the board in the middle; a bar with resign (or abort before Black's first move), chat and moves; draw offers from ☰",
+   "A «Rematch» button, a green dot when the opponent is connected, rating changes next to the names, and accepted challenges notified at once",
+   "«Share the app» in Settings with a QR code, and an «Invite a friend» button",
+   "Pull down at the top of any page to refresh it",
+   "When a player is banned for cheating, everyone who lost to them gets their rating points back",
+   "The «Traditional» pieces (like Lichess) are now the default, plus a new «Soft» set"
   ]
  }
 }
