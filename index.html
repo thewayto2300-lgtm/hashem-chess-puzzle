@@ -1717,6 +1717,26 @@ body.app-night .ghead .more-btn { background: rgba(255, 255, 255, .1) !important
 .pl-msg { min-height: 44px; }
 .ct-img { width: 100%; border-radius: 10px; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
 .pa-kid { display: flex; flex-direction: column; gap: 8px; } .pa-hw { display: flex; gap: 8px; }
+/* 3.6.1: classes left without attendance, make-ups, the coach's month, the attendance sheet */
+.td-row.td-miss { background: color-mix(in srgb, #e5484d 10%, transparent); border-radius: 12px; padding: 6px 8px; }
+.td-row.td-miss .td-time { color: #e5484d; }
+.miss-card { border: 2px solid #e5484d; display: flex; flex-direction: column; gap: 8px; }
+.miss-card h3 { margin: 0; color: #e5484d; }
+.ms-row { gap: 10px; align-items: center; }
+.red-dot { min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; background: #e5484d; color: #fff; font-weight: 800; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 0 0 3px color-mix(in srgb, #e5484d 25%, transparent); animation: redPulse 1.6s ease-in-out infinite; }
+@keyframes redPulse { 50% { box-shadow: 0 0 0 7px color-mix(in srgb, #e5484d 8%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .red-dot { animation: none; } }
+.pill.mk-owed { background: color-mix(in srgb, #FFC62B 30%, transparent); }
+.cg-ic.priv-ic { filter: saturate(1.2); }
+.pay-card { display: flex; flex-direction: column; gap: 4px; }
+.pay-card h3, .pay-card p { margin: 0; }
+.pay-card .mp-v { font-weight: 800; }
+.as-scroll { overflow-x: auto; max-width: 100%; }
+.as-table { border-collapse: collapse; font-size: 13px; min-width: 100%; }
+.as-table th, .as-table td { padding: 6px 8px; border-bottom: 1px solid var(--line, #dfe3ee); white-space: nowrap; text-align: center; }
+.as-table th { position: sticky; top: 0; background: var(--card, #fff); }
+.as-table tr.low td:last-child { color: #e5484d; font-weight: 800; }
+.as-acts a { text-decoration: none; }
 
 </style>
 </head>
@@ -2717,7 +2737,7 @@ window.HCC_LOGO = { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAboAAAFo
   HCC.APP = {
     name: 'Hashem Chess Puzzle',
     academy: 'Hashem Chess Castle',      // the academy behind the app, shown on the About sheet
-    version: '3.6.0',
+    version: '3.6.1',
     // Academy contact details shown on the About sheet. Leave a field empty to hide it.
     facebook: 'https://www.facebook.com/profile.php?id=61569383516230',
     phone: '',
@@ -3442,6 +3462,7 @@ window.HCC_LOGO = { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAboAAAFo
   (function (X) { ['ar', 'en', 'fr'].forEach(function (l) { for (var k in X[l]) STR[l][k] = X[l][k]; }); })({"ar": {"gsPlayerHint": "اسم المستخدم على Lichess"}, "en": {"gsPlayerHint": "Lichess username"}, "fr": {"gsPlayerHint": "Pseudo Lichess"}});
   (function (X) { ['ar', 'en', 'fr'].forEach(function (l) { for (var k in X[l]) STR[l][k] = X[l][k]; }); })({"ar": {"acPieces": "حركة القطع (للمبتدئين خطوة بخطوة)"}, "en": {"acPieces": "Moving the pieces (step by step for beginners)"}, "fr": {"acPieces": "Déplacer les pièces (pas à pas pour débutants)"}});
   (function (X) { ['ar', 'en', 'fr'].forEach(function (l) { for (var k in X[l]) STR[l][k] = X[l][k]; }); })({"ar": {"schTitle": "مدرسة القطع 🎨", "schHomeSub": "اتعلّم حركة كل قطعة بالرسوم والألعاب", "schIntro": "اختار قطعة، اتفرّج على حكايتها، وبعدين العب معاها وكسّب نجوم!", "schRace": "سباق لآخر صف 🏁", "schRaceSub": "مين أسرع قطعة توصل لآخر الرقعة؟", "schAgain": "تاني", "schNext": "التالي", "schPractice": "يلا نلعب! 🎮", "schIn2": "وصّل للنجمة في نقلتين", "schIn3": "وصّل للنجمة في 3 نقلات", "schRounds": "{k} من {n} جولات", "schToEnd": "لآخر صف", "schToEndSub": "من مكانها في أول الماتش لآخر صف في {n}", "schNotThere": "{p} مبيقدرش يروح هنا. شوف المربعات الزرقا!", "schAlmost": "قربت! 💪", "schTryAgain": "يلا نجرب تاني! لازم توصل للنجمة في {n}.", "schLeft": "فاضل {n}", "schYay1": "برافو عليك! 🌟", "schYay2": "انت بطل! 🏆", "schYay3": "ممتاز جدًا! 🎉", "schYay4": "شاطر شاطر! 👏", "schWin": "وصلت للنجمة في {n}!", "schAnother": "جولة تانية", "schShow": "وريني الطريق", "schBack": "رجوع للحكاية", "schWatch": "اتفرّج على الطريق...", "schYourTurn": "دورك! جرّب انت.", "schGo": "وصّل القطعة للنجمة ⭐ في {n} بالظبط. المس القطعة وبعدين المربع.", "schOwnNote": "الصخور 🪨 بتقفل الطريق.", "schOwnNoteN": "الحصان بينطّ فوق الصخور 🪨 بس مايقفش عليها.", "schEatNote": "العساكر السودا تقدر تاكلها مايل.", "schRaceGo": "{p} في مكانه في أول الماتش. وصّله لأي مربع في آخر صف ⭐ في {n}.", "schReady": "استعد... 🚦", "schMoveN": "نقلة {n}", "schRaceDone": "خلص السباق! 🏆", "schNMoves": "{n} نقلات", "schRaceIntro": "كل قطعة بتبدأ من مكانها في أول الماتش وبتجري لآخر صف. مين يوصل الأول؟", "schRaceNote": "الحساب ده على رقعة فاضية: كل قطعة لوحدها من غير ما حد يقف في طريقها."}, "en": {"schTitle": "Piece School 🎨", "schHomeSub": "Learn how every piece moves with cartoons and games", "schIntro": "Pick a piece, watch its story, then play with it and win stars!", "schRace": "Race to the last row 🏁", "schRaceSub": "Which piece reaches the end of the board first?", "schAgain": "Again", "schNext": "Next", "schPractice": "Let's play! 🎮", "schIn2": "Reach the star in 2 moves", "schIn3": "Reach the star in 3 moves", "schRounds": "{k} of {n} rounds", "schToEnd": "To the last row", "schToEndSub": "From its starting square to the last row in {n}", "schNotThere": "{p} cannot go there. Look at the blue squares!", "schAlmost": "So close! 💪", "schTryAgain": "Let's try again! Reach the star in {n}.", "schLeft": "{n} left", "schYay1": "Well done! 🌟", "schYay2": "You are a hero! 🏆", "schYay3": "Excellent! 🎉", "schYay4": "Great job! 👏", "schWin": "You reached the star in {n}!", "schAnother": "Another round", "schShow": "Show me the way", "schBack": "Back to the story", "schWatch": "Watch the way...", "schYourTurn": "Your turn! Try it.", "schGo": "Take the piece to the star ⭐ in exactly {n}. Touch the piece, then the square.", "schOwnNote": "Rocks 🪨 block the way.", "schOwnNoteN": "The knight jumps over rocks 🪨 but cannot land on them.", "schEatNote": "You may take the black pawns diagonally.", "schRaceGo": "{p} is on its starting square. Take it to any square on the last row ⭐ in {n}.", "schReady": "Ready... 🚦", "schMoveN": "Move {n}", "schRaceDone": "The race is over! 🏆", "schNMoves": "{n} moves", "schRaceIntro": "Each piece starts from its place at the start of the game and runs to the last row. Who gets there first?", "schRaceNote": "Counted on an empty board: each piece on its own, with nobody in the way."}, "fr": {"schTitle": "Piece School 🎨", "schHomeSub": "Learn how every piece moves with cartoons and games", "schIntro": "Pick a piece, watch its story, then play with it and win stars!", "schRace": "Race to the last row 🏁", "schRaceSub": "Which piece reaches the end of the board first?", "schAgain": "Again", "schNext": "Next", "schPractice": "Let's play! 🎮", "schIn2": "Reach the star in 2 moves", "schIn3": "Reach the star in 3 moves", "schRounds": "{k} of {n} rounds", "schToEnd": "To the last row", "schToEndSub": "From its starting square to the last row in {n}", "schNotThere": "{p} cannot go there. Look at the blue squares!", "schAlmost": "So close! 💪", "schTryAgain": "Let's try again! Reach the star in {n}.", "schLeft": "{n} left", "schYay1": "Well done! 🌟", "schYay2": "You are a hero! 🏆", "schYay3": "Excellent! 🎉", "schYay4": "Great job! 👏", "schWin": "You reached the star in {n}!", "schAnother": "Another round", "schShow": "Show me the way", "schBack": "Back to the story", "schWatch": "Watch the way...", "schYourTurn": "Your turn! Try it.", "schGo": "Take the piece to the star ⭐ in exactly {n}. Touch the piece, then the square.", "schOwnNote": "Rocks 🪨 block the way.", "schOwnNoteN": "The knight jumps over rocks 🪨 but cannot land on them.", "schEatNote": "You may take the black pawns diagonally.", "schRaceGo": "{p} is on its starting square. Take it to any square on the last row ⭐ in {n}.", "schReady": "Ready... 🚦", "schMoveN": "Move {n}", "schRaceDone": "The race is over! 🏆", "schNMoves": "{n} moves", "schRaceIntro": "Each piece starts from its place at the start of the game and runs to the last row. Who gets there first?", "schRaceNote": "Counted on an empty board: each piece on its own, with nobody in the way."}});
+  /*S361*/(function (X) { ['ar', 'en', 'fr'].forEach(function (l) { for (var k in X[l]) STR[l][k] = X[l][k]; }); })({"ar": {"cgAllTitle": "كل المجموعات", "roleAdminShort": "الإدارة", "msTitle": "حصص من غير حضور ({n})", "msSub": "معاد الحصص دي عدّى ولسه الحضور متسجّلش.", "msSubAdmin": "حصص في الأكاديمية معادها عدّى ولسه الحضور متسجّلش.", "msNote": "مسجّلتش حضور «{g}» يوم {d}", "msNoteAdmin": "الحضور متسجّلش في «{g}» ({c}) يوم {d}", "msShort": "الحضور متسجّلش", "lcAutoAtt": "اتسجّل حضور: {n}", "att_m": "تعويضية", "mkOwed": "ليه {n} تعويضية", "payT_class": "بالحصة", "payR_class": "سعر الحصة", "pay_class": "{r} للحصة", "finClass": "{n} حصة × {r}", "mpTitle": "حصصي في {m}", "mpClasses": "{n} حصة اتسجّل حضورها", "mpAmount": "مستحقاتك: {v}", "mpPct": "مستحقاتك {r}% من المصاريف اللي اتدفعت، والإدارة بتحسبها", "asTitle": "كشف الحضور", "asStudent": "الطالب", "asGroup": "المجموعة", "asCoach": "المدرب", "asPct": "نسبة الحضور", "asNone": "مفيش حضور متسجّل في الشهر ده.", "asHow": "نسبة الحضور = حضر (في معاده أو متأخر أو تعويضية) ÷ (حضر + غاب). الأحمر تحت 70%."}, "en": {"cgAllTitle": "All groups", "roleAdminShort": "Admin", "msTitle": "Classes without attendance ({n})", "msSub": "These classes are over and attendance was not taken.", "msSubAdmin": "Classes in the academy that are over with no attendance taken.", "msNote": "You did not take attendance for «{g}» on {d}", "msNoteAdmin": "No attendance for «{g}» ({c}) on {d}", "msShort": "Attendance not taken", "lcAutoAtt": "Marked present: {n}", "att_m": "Make-up", "mkOwed": "{n} make-up owed", "payT_class": "Per class", "payR_class": "Pay per class", "pay_class": "{r} per class", "finClass": "{n} classes × {r}", "mpTitle": "My classes in {m}", "mpClasses": "{n} classes with attendance", "mpAmount": "You are owed: {v}", "mpPct": "You get {r}% of the fees paid; the admin works it out", "asTitle": "Attendance sheet", "asStudent": "Student", "asGroup": "Group", "asCoach": "Coach", "asPct": "Attendance", "asNone": "No attendance recorded this month.", "asHow": "Attendance = came (on time, late or make-up) ÷ (came + absent). Red is under 70%."}, "fr": {"cgAllTitle": "Tous les groupes", "roleAdminShort": "Admin", "msTitle": "Cours sans appel ({n})", "msSub": "Ces cours sont passés et l’appel n’a pas été fait.", "msSubAdmin": "Cours de l’académie passés sans appel.", "msNote": "Appel non fait pour «{g}» le {d}", "msNoteAdmin": "Pas d’appel pour «{g}» ({c}) le {d}", "msShort": "Appel non fait", "lcAutoAtt": "Présents : {n}", "att_m": "Rattrapage", "mkOwed": "{n} rattrapage(s) dû(s)", "payT_class": "Par cours", "payR_class": "Prix du cours", "pay_class": "{r} par cours", "finClass": "{n} cours × {r}", "mpTitle": "Mes cours en {m}", "mpClasses": "{n} cours avec appel", "mpAmount": "À percevoir : {v}", "mpPct": "{r} % des frais payés ; l’admin fait le calcul", "asTitle": "Feuille de présence", "asStudent": "Élève", "asGroup": "Groupe", "asCoach": "Entraîneur", "asPct": "Présence", "asNone": "Aucune présence ce mois-ci.", "asHow": "Présence = venus (à l’heure, en retard ou rattrapage) ÷ (venus + absents). En rouge sous 70 %."}});
   /*S35*/(function (X) { ['ar', 'en', 'fr'].forEach(function (l) { for (var k in X[l]) STR[l][k] = X[l][k]; }); })({"ar": {"tcgBullet": "بوليت", "tcgBlitz": "بليتز", "tcgRapid": "رابيد", "tcgClassical": "كلاسيك", "tcgNone": "من غير ساعة", "duelLost": "فاز {n}", "watching": "بتتفرج", "watchGame": "اتفرج", "tourEdit": "تعديل البطولة", "tourSaved": "اتحفظت التعديلات", "tourGo": "ماتشك بدأ! يلا العب", "tourStartedN": "بطولة «{n}» بدأت، ادخل العب ماتشك", "koTable": "جدول خروج المغلوب", "koFinal": "النهائي", "koSemi": "نصف النهائي", "byNoShow": "ما لعبش أول نقلة في الوقت، فاتحسب انسحاب", "mbTitle": "بيانات المتدرب", "mbCoachTitle": "بيانات المدرب", "mbEdit": "تعديل", "mbLevel": "المستوى", "mbAge": "السن", "mbYears": "{n} سنة", "mbBirth": "تاريخ الميلاد", "mbParent": "رقم ولي الأمر", "mbParentHow": "رقم ولي الأمر بيظهر بس لو سن المتدرب أقل من 18 سنة.", "mbPhone": "رقم المتدرب", "mbNotes": "ملاحظات", "lvBeginner": "مبتدئ", "lvBasic": "أساسي", "lvInter": "متوسط", "lvAdvanced": "متقدم", "lvExpert": "محترف / بطولات", "mbPay": "أجر المدرب", "payT_pct": "نسبة من الاشتراكات", "payT_hour": "بالساعة", "payT_fixed": "مبلغ ثابت", "payR_pct": "النسبة % من اشتراكات طلابه المدفوعة", "payR_hour": "أجر الساعة", "payR_fixed": "المبلغ في الشهر", "pay_pct": "{r}% من الاشتراكات", "pay_hour": "{r} في الساعة", "pay_fixed": "{r} في الشهر", "mbLen": "مدة الحصة (ساعة)", "mbLib": "صلاحيات المكتبة", "mbLibHow": "من غير صلاحيات المدرب بيشوف بس الواجبات اللي اتبعتت لطلابه والملفات اللي هو رفعها. تقدر تفتحله فولدرات معينة أو المكتبة كلها.", "mbLibAll": "المكتبة كلها", "mbLibSome": "{n} فولدر", "mbLibSent": "اللي اتبعت لطلابه بس", "mbLibEdit": "تعديل الملفات", "mbLibEditLong": "يقدر يعدّل الملفات اللي بيشوفها (الاسم والفولدر والحلول)", "mbNoFolders": "مفيش فولدرات في المكتبة لسه.", "finTitle": "حسابات الشهر", "finIncome": "الاشتراكات المدفوعة", "finCoaches": "أجور المدربين", "finNoCoaches": "مفيش مدربين.", "finPct": "{r}% من {s}", "finHour": "{h} ساعة × {r} ({n} حصة)", "finFixed": "مبلغ ثابت", "finNoPay": "الأجر مش متحدد (افتح بياناته من المستخدمين)", "finAdmin": "الإدارة", "finCosts": "مصاريف تانية", "finAds": "الحملة الإعلانية", "finComms": "أجر مسؤول التواصل", "finOther": "مصاريف أخرى", "finNet": "صافي دخل الأكاديمية", "finHow": "الصافي = الاشتراكات المدفوعة − أجور المدربين − الإعلانات − مسؤول التواصل − المصاريف الأخرى. الأجر بالساعة محسوب من الحصص اللي المدرب سجّلها في الشهر.", "finCopy": "انسخ الحسابات", "adCoachMe": "الإدارة كمان مدرب", "adCoachMeSub": "فعّل أدوات المدرب لحسابك: مجموعات، حضور، وواجبات. وبعدها تقدر تحط نفسك مدرب لأي مجموعة.", "adCoachMeOn": "حسابك شغال كمدرب كمان. اختار نفسك مدرب للمجموعة من «المجموعات».", "adCoachMeTurn": "فعّل", "adCoachMeYes": "مفعّل", "bcNoSol": "مفيش حل مكتوب", "bcEngSuggest": "المحرك بيقترح:", "commTitle": "المجتمع", "commSub": "اللاعيبة والأصدقاء والرسائل", "commPlayers": "اللاعيبة", "commFriends": "الأصدقاء", "commSearch": "دوّر على اسم لاعب", "profTitle": "البروفايل", "profPrivateShort": "مقفول", "profPlaying": "بيلعب دلوقتي", "profOnline": "أونلاين", "profSeen": "آخر ظهور {d}", "profJoined": "عضو من {d}", "profFriendReq": "طلب صداقة", "profIsPublic": "بروفايلي مفتوح للكل", "profIsPrivate": "بروفايلي مقفول", "profPrivacy": "خصوصية البروفايل", "profPrivacyHow": "البروفايل المقفول بيظهر فيه اسمك وصورتك وزرار طلب الصداقة بس. نتايجك ومبارياتك وإحصائياتك مش بيشوفها غير إنت والإدارة والمدربين. وزرار «اتفرج» بيفضل يظهر وإنت بتلعب.", "profLocked": "البروفايل ده مقفول. صاحبه مش عايز يعرض نتايجه ومبارياته.", "profOnlineR": "تصنيف اللعب", "profKabuki": "تصنيف الكابوكي", "profStats": "الإحصائيات", "profGames": "آخر المباريات", "profNoGames": "مفيش مباريات أونلاين لسه.", "profVs": "ضد {n}", "profNoReplay": "المباراة دي مينفعش تتفتح على رقعة التحليل.", "inboxTitle": "الرسائل", "inboxSub": "رسائلك مع اللاعيبة والمدربين والإدارة.", "inboxSubShort": "ابعت واستقبل رسائل", "inboxUnreadN": "{n} رسالة جديدة", "inboxNone": "مفيش رسائل لسه. افتح بروفايل أي لاعب ودوس «رسالة».", "inboxSend": "رسالة", "inboxWrite": "اكتب رسالتك…", "inboxYou": "إنت", "inboxStart": "ابدأ الكلام مع {n}", "inboxNew": "رسالة جديدة من {n}", "repTitle": "إبلاغ", "repAbout": "إبلاغ عن {n}", "repHow": "البلاغ بيوصل للإدارة بس، والشخص مش بيعرف مين بلّغ.", "repHint": "احكي حصل إيه (اختياري)", "rep_abuse": "إساءة", "rep_cheat": "غش", "rep_spam": "إزعاج", "rep_other": "سبب تاني", "repSend": "ابعت البلاغ", "repSent": "البلاغ وصل للإدارة. شكرًا.", "repNone": "مفيش بلاغات.", "repFrom": "من {n}", "repDone": "اتعامل معاه", "adTab_flags": "البلاغات", "smTitle": "سيمولتانيه (Simul)", "smRule": "لاعب واحد (غالبًا المدرب) بيلعب ضد كذا لاعب في نفس الوقت، كل واحد على رقعة. المضيف بيتنقل بين الرقع ويلعب نقلته في كل واحدة.", "smOpen": "السيمولات", "smNew": "اعمل سيمول", "smCreate": "اعمل السيمول", "smHostColor": "لون المضيف", "smMax": "أقصى عدد لاعيبة", "smBy": "سيمول {n}", "smPlayersN": "{n} من {m} لاعب", "smOpenSt": "مفتوح للتسجيل", "smLive": "شغال", "smDone": "خلص", "smNobody": "محدش سجّل لسه.", "smStart": "ابدأ السيمول", "smCancel": "إلغاء السيمول", "cfSimul": "تلغي السيمول؟", "smJoin": "سجّلني", "smHostHow": "لما اللاعيبة يسجلوا دوس «ابدأ السيمول». هتشوف كل الرقع، والرقعة اللي مستنياك بتنوّر.", "smWaitHow": "أول ما المضيف يبدأ، ماتشك هيفتح لوحده.", "smYourDone": "ماتشك في السيمول خلص.", "smWaitingN": "{n} رقعة مستنياك", "smAllMoved": "لعبت في كل الرقع، استنى ردودهم", "smNone": "مفيش سيمولات دلوقتي.", "smGone": "السيمول ده اتلغى.", "histLangs": "لغة الفيلم", "clkTitle": "ساعة الشطرنج", "clkSub": "ساعة للماتشات على الرقعة", "clkPause": "إيقاف مؤقت", "clkReset": "من الأول", "clkResetQ": "ترجّع الساعة من الأول؟", "clkSettings": "إعدادات الساعة", "clkSound": "الصوت", "clkMoves": "{n} نقلة", "clkDelayS": "تأخير {s} ث", "clkInc": "زيادة بعد كل نقلة", "clkDelay": "تأخير (Delay)", "clkAfter": "الثواني الإضافية", "clkOdds": "وقت مختلف لكل لاعب", "clkBlackTime": "وقت الأسود", "clkApply": "تمام", "lfmBtn": "🎓 اتعلم من أخطائك ({n})", "lfmTitle": "اتعلم من أخطائك", "lfmN": "غلطة {i} من {n}", "lfmFind": "هنا لعبت {m}. لاقي نقلة أحسن لـ{c}!", "lfmShow": "وريني الحل", "lfmSkip": "تخطّي", "lfmNext": "اللي بعده", "lfmFinish": "خلصت", "lfmBestWas": "أحسن نقلة: {m}", "lfmChecking": "المحرك بيشوف نقلتك…", "lfmNo": "{m} مش أحسن حاجة. جرّب تاني!", "lfmYes": "برافو! {m} نقلة ممتازة.", "lfmDone": "خلصت! لقيت {k} من {n} من أول مرة.", "phTitle": "موقف من صورة", "phReading": "بقرا الصورة…", "phNoBoard": "ملقيتش رقعة في الصورة.", "phTips": "استخدم لقطة شاشة لرقعة من تطبيق أو موقع (زي Lichess أو chess.com)، ويُفضّل تقصّها على الرقعة بس.", "phPicture": "الصورة", "phRead": "اللي قريته", "phCheck": "قارن الرقعتين. لو فيه قطعة غلط، دوس «عدّل» وصلّحها.", "phWhiteMove": "الدور على الأبيض", "phBlackMove": "الدور على الأسود", "phFlip": "اقلب", "phEdit": "عدّل", "phAnalyse": "حلّل", "phIllegal": "الموقف ناقص (مثلًا ملك مش ظاهر). صلّحه في المحرر.", "phBad": "مقدرتش أفتح الصورة.", "mkTitle": "المتجر", "mkSub": "رقع، ساعات، كتب، ومنتجات الأكاديمية", "mkSearch": "دوّر على منتج", "mkAll": "الكل", "mkBoards": "رقع وقطع", "mkClocks": "ساعات", "mkBooks": "كتب", "mkClothes": "ملابس", "mkCourses": "كورسات", "mkOther": "حاجات تانية", "mkAdd": "أضف منتج", "mkOrders": "الطلبات", "mkSettings": "إعدادات المتجر", "mkNone": "مفيش منتجات هنا لسه.", "mkEGP": "ج.م", "mkSoldBy": "البائع: {n}", "mkOrder": "اطلب", "mkContact": "كلم البائع", "mkWaText": "السلام عليكم، عايز أسأل عن «{p}» من متجر Hashem Chess Puzzle.", "mkSpecs": "المواصفات", "mkDesc": "الوصف", "mkName": "اسم المنتج", "mkPrice": "السعر", "mkOld": "السعر قبل الخصم (اختياري)", "mkCat": "القسم", "mkAddSpec": "أضف مواصفة", "mkSpecK": "مثلًا: المقاس", "mkSpecV": "مثلًا: 50 × 50 سم", "mkPhone": "رقم واتساب للتواصل (اختياري)", "mkAddPhoto": "صورة", "mkNeed": "اكتب اسم المنتج وسعره.", "mkFeeNote": "الأكاديمية بتاخد {p}% من كل بيعة بتتم من المتجر.", "cfMkDel": "تمسح المنتج ده؟", "mkQty": "الكمية", "mkOrderHint": "ملاحظة للبائع (العنوان، المقاس…)", "mkOrderHow": "الطلب بيوصل للبائع ورسالة في الـ Inbox، وهو بيتواصل معاك للدفع والتوصيل.", "mkSendOrder": "ابعت الطلب", "mkOrderMsg": "طلب جديد: {p} × {q} = {s}", "mkOrdered": "الطلب وصل للبائع", "mkNoOrders": "مفيش طلبات.", "mkBuyer": "المشتري: {n}", "mkFee": "عمولة {a}", "mkFeeSum": "عمولة الأكاديمية: {a} من طلبات خلصت، و{b} من طلبات لسه.", "mkStNew": "جديد", "mkStDone": "اتباع ✓", "mkStCancel": "اتلغى", "mkCommission": "عمولة الأكاديمية من كل بيعة (%)", "mkCommissionHow": "بتتحسب على طلبات البائعين التانيين (مش منتجات الأكاديمية)، وبتظهرلك في «الطلبات».", "mkSellers": "مين يقدر يعرض منتجات", "mkSellersHow": "علّم على الحسابات اللي تسمحلها تعرض منتجاتها في المتجر.", "subTitle": "الاشتراك الشهري", "subSub": "ادفع بانستا باي أو محفظة، وحسابك يتفعل لوحده", "subActive": "مشترك لحد {d} ⭐", "subOff": "الاشتراك مش متاح دلوقتي.", "subStudentWhat": "اشتراك الأكاديمية الشهري: {p}", "subVisitorWhat": "اشتراك شهري ({p}) بيفتحلك مدرسة القطع وفيلم تاريخ الشطرنج ومميزات أكتر.", "subStart": "اشترك ({p})", "subSend": "حوّل المبلغ ده بالظبط", "subExact": "مهم: حوّل المبلغ بالقروش زي ما هو، علشان نعرف إن التحويل ده بتاعك.", "subWallet": "محفظة إلكترونية", "subAuto": "أول ما التحويل يوصل، حسابك بيتفعل لوحده خلال دقايق.", "subCheck": "اتأكد من التفعيل", "adTab_pay": "الاشتراكات", "payOn": "افتح الاشتراكات", "payPriceStudent": "سعر المتدرب (شهريًا)", "payPriceVisitor": "سعر الزائر (شهريًا)", "payHow": "كل طلب اشتراك بياخد مبلغ مميز بالقروش (زي 200.37). لما التحويل يوصل، موبايلك بيقرا الإشعار ويفعّل الحساب لوحده.", "payPhone": "موبايل الإدارة بيقرا إشعارات الدفع", "payPhoneHow": "دوس «اسمح» واختار Hashem Chess Puzzle في «الوصول للإشعارات». التطبيق بيقرا بس إشعارات استلام الفلوس من انستا باي والمحافظ والبنوك، ومش بيحفظ أي حاجة تانية.", "payPhoneNeedApp": "كل طلب ليه مبلغ مختلف بالقروش، فلما توصلك فلوس بنفس المبلغ دوس «تم الدفع» جنب الطلب والحساب يتفعّل على طول.", "payAllow": "اسمح", "payReqs": "طلبات الاشتراك", "payNone": "مفيش طلبات.", "payMark": "اتدفع ✓", "payDone": "اتفعل اشتراك {n}", "sub_student": "متدرب", "sub_visitor": "زائر", "payBy_auto": "أوتوماتيك", "payBy_hand": "يدوي"}, "en": {"tcgBullet": "Bullet", "tcgBlitz": "Blitz", "tcgRapid": "Rapid", "tcgClassical": "Classical", "tcgNone": "No clock", "duelLost": "{n} won", "watching": "Watching", "watchGame": "Watch", "tourEdit": "Edit tournament", "tourSaved": "Changes saved", "tourGo": "Your game has started!", "tourStartedN": "“{n}” has started: play your game", "koTable": "Knockout bracket", "koFinal": "Final", "koSemi": "Semi-final", "byNoShow": "did not make the first move in time (forfeit)", "mbTitle": "Trainee details", "mbCoachTitle": "Coach details", "mbEdit": "Edit", "mbLevel": "Level", "mbAge": "Age", "mbYears": "{n} years", "mbBirth": "Date of birth", "mbParent": "Parent’s phone", "mbParentHow": "The parent’s phone shows only when the trainee is under 18.", "mbPhone": "Trainee’s phone", "mbNotes": "Notes", "lvBeginner": "Beginner", "lvBasic": "Basic", "lvInter": "Intermediate", "lvAdvanced": "Advanced", "lvExpert": "Expert / tournaments", "mbPay": "Coach pay", "payT_pct": "Share of fees", "payT_hour": "Per hour", "payT_fixed": "Fixed amount", "payR_pct": "% of his students’ paid fees", "payR_hour": "Pay per hour", "payR_fixed": "Amount per month", "pay_pct": "{r}% of fees", "pay_hour": "{r} per hour", "pay_fixed": "{r} a month", "mbLen": "Class length (hours)", "mbLib": "Library access", "mbLibHow": "Without extra access a coach sees only the homework sent to his students and his own files. You can open certain folders or the whole library to him.", "mbLibAll": "The whole library", "mbLibSome": "{n} folders", "mbLibSent": "Only what was sent to his students", "mbLibEdit": "Edit files", "mbLibEditLong": "May edit the files he sees (name, folder, solutions)", "mbNoFolders": "No folders in the library yet.", "finTitle": "The month’s accounts", "finIncome": "Fees collected", "finCoaches": "Coaches’ pay", "finNoCoaches": "No coaches.", "finPct": "{r}% of {s}", "finHour": "{h} h × {r} ({n} classes)", "finFixed": "Fixed amount", "finNoPay": "Pay not set (open his details under Users)", "finAdmin": "The academy", "finCosts": "Other costs", "finAds": "Ad campaign", "finComms": "Communications officer", "finOther": "Other", "finNet": "Academy net income", "finHow": "Net = fees collected − coaches’ pay − ads − communications − other. Hourly pay counts the classes the coach recorded this month.", "finCopy": "Copy the accounts", "adCoachMe": "The academy also coaches", "adCoachMeSub": "Turn on the coach tools for your account: groups, attendance and homework. Then pick yourself as the coach of any group.", "adCoachMeOn": "Your account also works as a coach. Pick yourself as a group’s coach under Groups.", "adCoachMeTurn": "Turn on", "adCoachMeYes": "On", "bcNoSol": "no solution written", "bcEngSuggest": "The engine suggests:", "commTitle": "Community", "commSub": "Players, friends and messages", "commPlayers": "Players", "commFriends": "Friends", "commSearch": "Search a player’s name", "profTitle": "Profile", "profPrivateShort": "Private", "profPlaying": "Playing now", "profOnline": "Online", "profSeen": "Last seen {d}", "profJoined": "Joined {d}", "profFriendReq": "Friend request", "profIsPublic": "My profile is public", "profIsPrivate": "My profile is private", "profPrivacy": "Profile privacy", "profPrivacyHow": "A private profile shows only your name, photo and the friend-request button. Your results, games and stats are seen only by you, the academy and the coaches. The Watch button still shows while you play.", "profLocked": "This profile is private. Its owner does not show results and games.", "profOnlineR": "Play rating", "profKabuki": "Kabuki rating", "profStats": "Stats", "profGames": "Recent games", "profNoGames": "No online games yet.", "profVs": "vs {n}", "profNoReplay": "This game cannot be opened on the analysis board.", "inboxTitle": "Inbox", "inboxSub": "Your messages with players, coaches and the academy.", "inboxSubShort": "Send and receive messages", "inboxUnreadN": "{n} new messages", "inboxNone": "No messages yet. Open a player’s profile and tap Message.", "inboxSend": "Message", "inboxWrite": "Write a message…", "inboxYou": "You", "inboxStart": "Start a conversation with {n}", "inboxNew": "New message from {n}", "repTitle": "Report", "repAbout": "Report {n}", "repHow": "The report goes only to the academy; the person does not know who reported.", "repHint": "What happened? (optional)", "rep_abuse": "Abuse", "rep_cheat": "Cheating", "rep_spam": "Spam", "rep_other": "Other", "repSend": "Send report", "repSent": "The report reached the academy. Thank you.", "repNone": "No reports.", "repFrom": "from {n}", "repDone": "Handled", "adTab_flags": "Reports", "smTitle": "Simul", "smRule": "One player (usually the coach) plays several opponents at once, one board each. The host moves from board to board.", "smOpen": "Simuls", "smNew": "New simul", "smCreate": "Create simul", "smHostColor": "Host’s colour", "smMax": "Max players", "smBy": "{n}’s simul", "smPlayersN": "{n} of {m} players", "smOpenSt": "Open", "smLive": "Live", "smDone": "Finished", "smNobody": "Nobody has joined yet.", "smStart": "Start the simul", "smCancel": "Cancel the simul", "cfSimul": "Cancel this simul?", "smJoin": "Join", "smHostHow": "When players have joined, tap Start. You will see every board; the boards waiting for you light up.", "smWaitHow": "When the host starts, your game opens by itself.", "smYourDone": "Your simul game is over.", "smWaitingN": "{n} boards are waiting for you", "smAllMoved": "You moved on every board; wait for replies", "smNone": "No simuls right now.", "smGone": "This simul was cancelled.", "histLangs": "Film language", "clkTitle": "Chess clock", "clkSub": "A clock for over-the-board games", "clkPause": "Pause", "clkReset": "Reset", "clkResetQ": "Reset the clock?", "clkSettings": "Clock settings", "clkSound": "Sound", "clkMoves": "{n} moves", "clkDelayS": "delay {s}s", "clkInc": "Increment", "clkDelay": "Delay", "clkAfter": "Extra seconds", "clkOdds": "Different time for each player", "clkBlackTime": "Black’s time", "clkApply": "Done", "lfmBtn": "Learn from your mistakes ({n})", "lfmTitle": "Learn from your mistakes", "lfmN": "Mistake {i} of {n}", "lfmFind": "Here you played {m}. Find a better move for {c}!", "lfmShow": "Show me", "lfmSkip": "Skip", "lfmNext": "Next", "lfmFinish": "Finish", "lfmBestWas": "Best move: {m}", "lfmChecking": "The engine is checking your move…", "lfmNo": "{m} is not best. Try again!", "lfmYes": "Well done! {m} is a great move.", "lfmDone": "Done! You found {k} of {n} on the first try.", "phTitle": "Position from a picture", "phReading": "Reading the picture…", "phNoBoard": "No board found in the picture.", "phTips": "Use a screenshot of a board from an app or site (like Lichess or chess.com), ideally cropped to the board.", "phPicture": "Picture", "phRead": "What I read", "phCheck": "Compare both boards. If a piece is wrong, tap Edit and fix it.", "phWhiteMove": "White to move", "phBlackMove": "Black to move", "phFlip": "Flip", "phEdit": "Edit", "phAnalyse": "Analyse", "phIllegal": "The position is incomplete (e.g. a missing king). Fix it in the editor.", "phBad": "Could not open the picture.", "mkTitle": "Market", "mkSub": "Boards, clocks, books and academy products", "mkSearch": "Search products", "mkAll": "All", "mkBoards": "Boards & pieces", "mkClocks": "Clocks", "mkBooks": "Books", "mkClothes": "Clothes", "mkCourses": "Courses", "mkOther": "Other", "mkAdd": "Add product", "mkOrders": "Orders", "mkSettings": "Market settings", "mkNone": "No products here yet.", "mkEGP": "EGP", "mkSoldBy": "Sold by {n}", "mkOrder": "Order", "mkContact": "Contact seller", "mkWaText": "Hello, I’d like to ask about “{p}” from the Hashem Chess Puzzle market.", "mkSpecs": "Specifications", "mkDesc": "Description", "mkName": "Product name", "mkPrice": "Price", "mkOld": "Price before discount (optional)", "mkCat": "Category", "mkAddSpec": "Add a spec", "mkSpecK": "e.g. Size", "mkSpecV": "e.g. 50 × 50 cm", "mkPhone": "WhatsApp number (optional)", "mkAddPhoto": "Photo", "mkNeed": "Write the product’s name and price.", "mkFeeNote": "The academy takes {p}% of every sale made through the market.", "cfMkDel": "Delete this product?", "mkQty": "Quantity", "mkOrderHint": "A note for the seller (address, size…)", "mkOrderHow": "The order and a message reach the seller, who contacts you about payment and delivery.", "mkSendOrder": "Send order", "mkOrderMsg": "New order: {p} × {q} = {s}", "mkOrdered": "The order reached the seller", "mkNoOrders": "No orders.", "mkBuyer": "Buyer: {n}", "mkFee": "fee {a}", "mkFeeSum": "Academy commission: {a} from completed orders, {b} pending.", "mkStNew": "New", "mkStDone": "Sold ✓", "mkStCancel": "Cancelled", "mkCommission": "Academy commission per sale (%)", "mkCommissionHow": "Counted on other sellers’ orders (not the academy’s own products) and shown under Orders.", "mkSellers": "Who may sell", "mkSellersHow": "Tick the accounts allowed to show their products in the market.", "subTitle": "Monthly subscription", "subSub": "Pay by InstaPay or a wallet; your account switches on by itself", "subActive": "Subscribed until {d} ⭐", "subOff": "Subscriptions are not open right now.", "subStudentWhat": "The academy’s monthly fee: {p}", "subVisitorWhat": "A monthly subscription ({p}) opens Piece School, the chess-history film and more.", "subStart": "Subscribe ({p})", "subSend": "Send exactly this amount", "subExact": "Important: send the exact amount, piasters included, so we know the transfer is yours.", "subWallet": "Mobile wallet", "subAuto": "As soon as the transfer arrives, your account switches on within minutes.", "subCheck": "Check activation", "adTab_pay": "Subscriptions", "payOn": "Open subscriptions", "payPriceStudent": "Student price (monthly)", "payPriceVisitor": "Visitor price (monthly)", "payHow": "Each request gets its own amount with piasters (e.g. 200.37). When the money arrives, your phone reads the notification and switches the account on.", "payPhone": "The academy’s phone reads payment notifications", "payPhoneHow": "Tap Allow and pick Hashem Chess Puzzle under Notification access. The app only reads money-received notifications from InstaPay, wallets and banks, and keeps nothing else.", "payPhoneNeedApp": "Each request has its own amount down to the piaster, so when that exact amount arrives, tap “Paid” next to the request and the account is switched on at once.", "payAllow": "Allow", "payReqs": "Subscription requests", "payNone": "No requests.", "payMark": "Mark paid ✓", "payDone": "Subscription on for {n}", "sub_student": "Student", "sub_visitor": "Visitor", "payBy_auto": "automatic", "payBy_hand": "by hand"}, "fr": {"tcgBullet": "Bullet", "tcgBlitz": "Blitz", "tcgRapid": "Rapide", "tcgClassical": "Classique", "tcgNone": "Sans pendule", "duelLost": "{n} a gagné", "watching": "Tu regardes", "watchGame": "Regarder", "tourEdit": "Modifier le tournoi", "tourSaved": "Modifications enregistrées", "tourGo": "Ta partie commence !", "tourStartedN": "« {n} » a commencé : joue ta partie", "koTable": "Tableau à élimination", "koFinal": "Finale", "koSemi": "Demi-finale", "byNoShow": "n’a pas joué le premier coup à temps (forfait)", "mbTitle": "Fiche de l’élève", "mbCoachTitle": "Fiche de l’entraîneur", "mbEdit": "Modifier", "mbLevel": "Niveau", "mbAge": "Âge", "mbYears": "{n} ans", "mbBirth": "Date de naissance", "mbParent": "Téléphone du parent", "mbParentHow": "Le téléphone du parent n’apparaît que si l’élève a moins de 18 ans.", "mbPhone": "Téléphone de l’élève", "mbNotes": "Notes", "lvBeginner": "Débutant", "lvBasic": "Élémentaire", "lvInter": "Intermédiaire", "lvAdvanced": "Avancé", "lvExpert": "Expert / tournois", "mbPay": "Rémunération", "payT_pct": "Part des cotisations", "payT_hour": "À l’heure", "payT_fixed": "Montant fixe", "payR_pct": "% des cotisations payées de ses élèves", "payR_hour": "Tarif horaire", "payR_fixed": "Montant par mois", "pay_pct": "{r}% des cotisations", "pay_hour": "{r} de l’heure", "pay_fixed": "{r} par mois", "mbLen": "Durée du cours (heures)", "mbLib": "Accès à la bibliothèque", "mbLibHow": "Sans accès supplémentaire, l’entraîneur ne voit que les devoirs envoyés à ses élèves et ses propres fichiers. Tu peux lui ouvrir certains dossiers ou toute la bibliothèque.", "mbLibAll": "Toute la bibliothèque", "mbLibSome": "{n} dossiers", "mbLibSent": "Seulement ce qui a été envoyé à ses élèves", "mbLibEdit": "Modifier les fichiers", "mbLibEditLong": "Peut modifier les fichiers qu’il voit (nom, dossier, solutions)", "mbNoFolders": "Pas encore de dossiers dans la bibliothèque.", "finTitle": "Comptes du mois", "finIncome": "Cotisations encaissées", "finCoaches": "Rémunération des entraîneurs", "finNoCoaches": "Aucun entraîneur.", "finPct": "{r}% de {s}", "finHour": "{h} h × {r} ({n} cours)", "finFixed": "Montant fixe", "finNoPay": "Rémunération non définie (ouvre sa fiche dans Utilisateurs)", "finAdmin": "L’académie", "finCosts": "Autres frais", "finAds": "Campagne publicitaire", "finComms": "Chargé de communication", "finOther": "Autres", "finNet": "Revenu net de l’académie", "finHow": "Net = cotisations encaissées − entraîneurs − publicité − communication − autres. Le tarif horaire compte les cours enregistrés ce mois.", "finCopy": "Copier les comptes", "adCoachMe": "L’académie entraîne aussi", "adCoachMeSub": "Active les outils d’entraîneur pour ton compte : groupes, présences, devoirs. Puis choisis-toi comme entraîneur d’un groupe.", "adCoachMeOn": "Ton compte est aussi entraîneur. Choisis-toi comme entraîneur d’un groupe dans Groupes.", "adCoachMeTurn": "Activer", "adCoachMeYes": "Activé", "bcNoSol": "pas de solution écrite", "bcEngSuggest": "Le moteur propose :", "commTitle": "Communauté", "commSub": "Joueurs, amis et messages", "commPlayers": "Joueurs", "commFriends": "Amis", "commSearch": "Chercher un joueur", "profTitle": "Profil", "profPrivateShort": "Privé", "profPlaying": "En train de jouer", "profOnline": "En ligne", "profSeen": "Vu {d}", "profJoined": "Membre depuis {d}", "profFriendReq": "Demande d’ami", "profIsPublic": "Mon profil est public", "profIsPrivate": "Mon profil est privé", "profPrivacy": "Confidentialité du profil", "profPrivacyHow": "Un profil privé ne montre que ton nom, ta photo et le bouton d’ami. Tes résultats, parties et stats ne sont vus que par toi, l’académie et les entraîneurs. Le bouton Regarder reste visible quand tu joues.", "profLocked": "Ce profil est privé. Son propriétaire ne montre pas ses résultats ni ses parties.", "profOnlineR": "Classement de jeu", "profKabuki": "Classement Kabuki", "profStats": "Statistiques", "profGames": "Parties récentes", "profNoGames": "Pas encore de parties en ligne.", "profVs": "contre {n}", "profNoReplay": "Cette partie ne peut pas s’ouvrir sur l’échiquier d’analyse.", "inboxTitle": "Messages", "inboxSub": "Tes messages avec les joueurs, les entraîneurs et l’académie.", "inboxSubShort": "Envoyer et recevoir", "inboxUnreadN": "{n} nouveaux messages", "inboxNone": "Pas encore de messages. Ouvre le profil d’un joueur et appuie sur Message.", "inboxSend": "Message", "inboxWrite": "Écris un message…", "inboxYou": "Toi", "inboxStart": "Commence la conversation avec {n}", "inboxNew": "Nouveau message de {n}", "repTitle": "Signaler", "repAbout": "Signaler {n}", "repHow": "Le signalement va seulement à l’académie ; la personne ne sait pas qui l’a envoyé.", "repHint": "Que s’est-il passé ? (facultatif)", "rep_abuse": "Insultes", "rep_cheat": "Triche", "rep_spam": "Spam", "rep_other": "Autre", "repSend": "Envoyer", "repSent": "Le signalement est arrivé à l’académie. Merci.", "repNone": "Aucun signalement.", "repFrom": "de {n}", "repDone": "Traité", "adTab_flags": "Signalements", "smTitle": "Simultanée", "smRule": "Un joueur (souvent l’entraîneur) affronte plusieurs adversaires en même temps, un échiquier chacun. L’hôte passe d’un échiquier à l’autre.", "smOpen": "Simultanées", "smNew": "Nouvelle simultanée", "smCreate": "Créer", "smHostColor": "Couleur de l’hôte", "smMax": "Joueurs max", "smBy": "Simultanée de {n}", "smPlayersN": "{n} sur {m} joueurs", "smOpenSt": "Inscriptions ouvertes", "smLive": "En cours", "smDone": "Terminée", "smNobody": "Personne n’a encore rejoint.", "smStart": "Démarrer", "smCancel": "Annuler", "cfSimul": "Annuler cette simultanée ?", "smJoin": "Rejoindre", "smHostHow": "Quand les joueurs ont rejoint, appuie sur Démarrer. Tu verras tous les échiquiers ; ceux qui t’attendent s’allument.", "smWaitHow": "Quand l’hôte démarre, ta partie s’ouvre toute seule.", "smYourDone": "Ta partie est terminée.", "smWaitingN": "{n} échiquiers t’attendent", "smAllMoved": "Tu as joué partout ; attends les réponses", "smNone": "Pas de simultanée en ce moment.", "smGone": "Cette simultanée a été annulée.", "histLangs": "Langue du film", "clkTitle": "Pendule d’échecs", "clkSub": "Une pendule pour l’échiquier", "clkPause": "Pause", "clkReset": "Réinitialiser", "clkResetQ": "Réinitialiser la pendule ?", "clkSettings": "Réglages", "clkSound": "Son", "clkMoves": "{n} coups", "clkDelayS": "délai {s} s", "clkInc": "Incrément", "clkDelay": "Délai", "clkAfter": "Secondes en plus", "clkOdds": "Temps différent par joueur", "clkBlackTime": "Temps des Noirs", "clkApply": "OK", "lfmBtn": "Apprends de tes erreurs ({n})", "lfmTitle": "Apprends de tes erreurs", "lfmN": "Erreur {i} sur {n}", "lfmFind": "Ici tu as joué {m}. Trouve un meilleur coup pour les {c} !", "lfmShow": "Montre-moi", "lfmSkip": "Passer", "lfmNext": "Suivant", "lfmFinish": "Terminer", "lfmBestWas": "Meilleur coup : {m}", "lfmChecking": "Le moteur vérifie ton coup…", "lfmNo": "{m} n’est pas le meilleur. Réessaie !", "lfmYes": "Bravo ! {m} est un excellent coup.", "lfmDone": "Fini ! Tu en as trouvé {k} sur {n} du premier coup.", "phTitle": "Position depuis une image", "phReading": "Lecture de l’image…", "phNoBoard": "Aucun échiquier trouvé dans l’image.", "phTips": "Utilise une capture d’écran d’un échiquier (Lichess, chess.com…), de préférence recadrée.", "phPicture": "Image", "phRead": "Ce que j’ai lu", "phCheck": "Compare les deux. Si une pièce est fausse, touche Modifier.", "phWhiteMove": "Trait aux Blancs", "phBlackMove": "Trait aux Noirs", "phFlip": "Retourner", "phEdit": "Modifier", "phAnalyse": "Analyser", "phIllegal": "Position incomplète (roi manquant ?). Corrige-la dans l’éditeur.", "phBad": "Impossible d’ouvrir l’image.", "mkTitle": "Boutique", "mkSub": "Échiquiers, pendules, livres et produits", "mkSearch": "Chercher un produit", "mkAll": "Tout", "mkBoards": "Échiquiers & pièces", "mkClocks": "Pendules", "mkBooks": "Livres", "mkClothes": "Vêtements", "mkCourses": "Cours", "mkOther": "Autres", "mkAdd": "Ajouter un produit", "mkOrders": "Commandes", "mkSettings": "Réglages boutique", "mkNone": "Pas encore de produits.", "mkEGP": "EGP", "mkSoldBy": "Vendu par {n}", "mkOrder": "Commander", "mkContact": "Contacter le vendeur", "mkWaText": "Bonjour, je voudrais des infos sur « {p} ».", "mkSpecs": "Caractéristiques", "mkDesc": "Description", "mkName": "Nom du produit", "mkPrice": "Prix", "mkOld": "Prix avant remise (facultatif)", "mkCat": "Catégorie", "mkAddSpec": "Ajouter", "mkSpecK": "ex. Taille", "mkSpecV": "ex. 50 × 50 cm", "mkPhone": "Numéro WhatsApp (facultatif)", "mkAddPhoto": "Photo", "mkNeed": "Indique le nom et le prix.", "mkFeeNote": "L’académie prend {p} % de chaque vente.", "cfMkDel": "Supprimer ce produit ?", "mkQty": "Quantité", "mkOrderHint": "Note pour le vendeur (adresse, taille…)", "mkOrderHow": "La commande et un message arrivent au vendeur, qui te contacte pour le paiement et la livraison.", "mkSendOrder": "Envoyer", "mkOrderMsg": "Nouvelle commande : {p} × {q} = {s}", "mkOrdered": "Commande envoyée", "mkNoOrders": "Aucune commande.", "mkBuyer": "Acheteur : {n}", "mkFee": "commission {a}", "mkFeeSum": "Commission : {a} (terminées), {b} (en cours).", "mkStNew": "Nouvelle", "mkStDone": "Vendue ✓", "mkStCancel": "Annulée", "mkCommission": "Commission par vente (%)", "mkCommissionHow": "Calculée sur les commandes des autres vendeurs, visible dans Commandes.", "mkSellers": "Qui peut vendre", "mkSellersHow": "Coche les comptes autorisés à vendre.", "subTitle": "Abonnement mensuel", "subSub": "Paie par InstaPay ou portefeuille ; activation automatique", "subActive": "Abonné jusqu’au {d} ⭐", "subOff": "Abonnements fermés pour le moment.", "subStudentWhat": "Cotisation mensuelle : {p}", "subVisitorWhat": "Un abonnement mensuel ({p}) ouvre l’École des pièces, le film et plus.", "subStart": "S’abonner ({p})", "subSend": "Envoie exactement ce montant", "subExact": "Important : envoie le montant exact, centimes compris.", "subWallet": "Portefeuille mobile", "subAuto": "Dès réception, ton compte s’active en quelques minutes.", "subCheck": "Vérifier", "adTab_pay": "Abonnements", "payOn": "Ouvrir les abonnements", "payPriceStudent": "Prix élève (mensuel)", "payPriceVisitor": "Prix visiteur (mensuel)", "payHow": "Chaque demande a son propre montant (ex. 200,37). À réception, ton téléphone lit la notification et active le compte.", "payPhone": "Le téléphone de l’académie lit les notifications de paiement", "payPhoneHow": "Touche Autoriser et choisis Hashem Chess Puzzle dans « Accès aux notifications ». L’app ne lit que les notifications de réception d’argent.", "payPhoneNeedApp": "Chaque demande a son propre montant au centime près : quand ce montant arrive, touche « Payé » à côté de la demande et le compte s’active aussitôt.", "payAllow": "Autoriser", "payReqs": "Demandes", "payNone": "Aucune demande.", "payMark": "Marquer payé ✓", "payDone": "Abonnement activé pour {n}", "sub_student": "Élève", "sub_visitor": "Visiteur", "payBy_auto": "automatique", "payBy_hand": "manuel"}});/*S35END*/
   /*S352*/(function (X) { ['ar', 'en', 'fr'].forEach(function (l) { for (var k in X[l]) STR[l][k] = X[l][k]; }); })({"ar": {"adSearch": "دوّر بالاسم أو الإيميل في كل الحسابات", "adManage": "إدارة الحساب", "adTab_fees": "الحسابات", "adTab_pay": "اشتراكات التطبيق", "clkExit": "خروج", "mkBuyerSees": "ده منتجك. المشتري بيشوف الأزرار دي:", "mkOrderWa": "اطلب على واتساب", "mkWaOrder": "السلام عليكم، عايز أطلب: {p}\nالكمية: {q}\nالسعر: {s}\nالاسم: {n}\n(من متجر تطبيق Hashem Chess Puzzle)", "shelfTitle": "مدرسة القطع وتاريخ الشطرنج", "shelfFilm": "فيلم كرتون", "shelfAll": "الكل", "shelfLockedT": "لطلاب الأكاديمية", "shelfLocked": "الدروس دي لطلاب الأكاديمية بس 🔒", "shelfJoin": "انضم للأكاديمية", "shelfJoinText": "السلام عليكم، عايز أعرف تفاصيل الانضمام للأكاديمية"}, "en": {"adSearch": "Search every account by name or e-mail", "adManage": "Manage account", "adTab_fees": "Accounts", "adTab_pay": "App subscriptions", "clkExit": "Exit", "mkBuyerSees": "This is your product. Buyers see these buttons:", "mkOrderWa": "Order on WhatsApp", "mkWaOrder": "Hello, I'd like to order: {p}\nQuantity: {q}\nPrice: {s}\nName: {n}\n(from the Hashem Chess Puzzle app store)", "shelfTitle": "Piece School and the history of chess", "shelfFilm": "Cartoon film", "shelfAll": "All", "shelfLockedT": "For academy students", "shelfLocked": "These lessons are for academy students only 🔒", "shelfJoin": "Join the academy", "shelfJoinText": "Hello, I'd like to know how to join the academy"}, "fr": {"adSearch": "Chercher un compte par nom ou e-mail", "adManage": "Gérer le compte", "adTab_fees": "Comptes", "adTab_pay": "Abonnements à l’app", "clkExit": "Quitter", "mkBuyerSees": "C’est ton produit. Les acheteurs voient ces boutons :", "mkOrderWa": "Commander sur WhatsApp", "mkWaOrder": "Bonjour, je voudrais commander : {p}\nQuantité : {q}\nPrix : {s}\nNom : {n}\n(depuis la boutique de l’app Hashem Chess Puzzle)", "shelfTitle": "L’école des pièces et l’histoire des échecs", "shelfFilm": "Dessin animé", "shelfAll": "Tout", "shelfLockedT": "Pour les élèves de l’académie", "shelfLocked": "Ces leçons sont réservées aux élèves de l’académie 🔒", "shelfJoin": "Rejoindre l’académie", "shelfJoinText": "Bonjour, je voudrais savoir comment rejoindre l’académie"}});
   /*S353*/(function (X) { ['ar', 'en', 'fr'].forEach(function (l) { for (var k in X[l]) STR[l][k] = X[l][k]; }); })({"ar": {"histEpsSub": "خمس حلقات كرتون قصيرة. ابدأ من الأولى!", "histEpN": "الحلقة {n}", "histSeen": "اتفرجت عليها", "histPrev": "الحلقة اللي قبلها", "histNext": "الحلقة اللي بعدها", "histSub": "خمس حلقات كرتون: الشطرنج بدأ إزاي واتطوّر لحد النهارده"}, "en": {"histEpsSub": "Five short cartoon episodes. Start with the first!", "histEpN": "Episode {n}", "histSeen": "watched", "histPrev": "Previous episode", "histNext": "Next episode", "histSub": "Five cartoon episodes: how chess began and grew into today's game"}, "fr": {"histEpsSub": "Cinq petits épisodes animés. Commence par le premier !", "histEpN": "Épisode {n}", "histSeen": "vu", "histPrev": "Épisode précédent", "histNext": "Épisode suivant", "histSub": "Cinq épisodes animés : comment les échecs sont nés et ont évolué"}});
@@ -7598,6 +7619,7 @@ var qrcode = function() {
     else if (a.k === 'hw') go('lessons');
     else if (a.k === 'admin' && HCC.openRequests) HCC.openRequests();
     else if (a.k === 'update') updateSheet();
+    else if (a.k === 'att') { go('home'); HCC._openSession(a.gid, a.date); }   // 3.6.1: a class left without attendance
   }
   function renderTabs() {
     HCC.clear(tabsEl);
@@ -8082,10 +8104,13 @@ var qrcode = function() {
     openSheet(t('cgPaste'), [h('div', { class: 'list' }, h('p', { class: 'muted', text: t('cgPasteSub') }), ta, msg,
       btn(t('cgRead'), 'primary', function () { if (receiveResults(ta.value, msg) && after) setTimeout(function () { closeSheet(); after(); }, 900); }))]);
   }
+  /** 3.6.1: «coach name · » before a group's line when the admin looks at another coach's group. */
+  function coachOf(g) { return CL.isAdmin() && g.coachUid && g.coachUid !== CL.uid() ? '👨‍🏫 ' + (g.coachName || '') + ' · ' : CL.isAdmin() && g.server && !g.coachUid ? '👨‍🏫 ' + t('adNoCoach') + ' · ' : ''; }
   function coachGroups() {
     var d = coachData(), page = h('div', { class: 'page cg' }), nameIn = h('input', { type: 'text', id: 'cg-new', dir: 'auto', placeholder: t('cgGroupName') });
-    setTop({ title: t('cgTitle'), back: function () { state.cv = null; render(); } });
-    page.appendChild(h('h2', { text: t('cgTitle') }));
+    var cgT = t(CL.isAdmin() && state.cv && state.cv.asCoach ? 'cgAllTitle' : 'cgTitle');
+    setTop({ title: cgT, back: function () { state.cv = null; render(); } });
+    page.appendChild(h('h2', { text: cgT }));
     if (CL.signedIn() && CL.isAdmin() && !(state.cv && state.cv.asCoach)) {   // the academy: the real groups, their weekly times, and the timetable of all of them
       var a = adminData(), body = h('div', { class: 'cg' }); page.appendChild(body); mainEl.appendChild(page);
       if (!a.users) { body.appendChild(h('p', { class: 'muted', text: t('loading') })); adminLoad().then(function () { if (state.cv && state.cv.page === 'groups') render(); }, function (e) { HCC.clear(body); body.appendChild(h('div', { class: 'note bad', text: t(CL.errKey(e)) })); }); return; }
@@ -8099,13 +8124,16 @@ var qrcode = function() {
     var unassigned = d.results.filter(function (r) { return !groupOf(r.name); });
     if (unassigned.length) page.appendChild(h('button', { type: 'button', class: 'card tap cg-inbox', onclick: function () { state.cv = { page: 'inbox' }; render(); } },
       h('div', { class: 'grow' }, h('h3', { text: t('cgInbox') }), h('span', { class: 'muted', text: t('cgInboxSub', { n: unassigned.length }) })), chev()));
+    var missed = cloudCoach() ? missedClasses() : [];
+    if (cloudCoach() && !CL.isAdmin()) page.appendChild(myPayCard());
     d.groups.forEach(function (g) {
       var res = d.results.filter(function (r) { return groupOf(r.name) === g; });
       page.appendChild(h('button', { type: 'button', class: 'card tap', onclick: function () { state.cv = { page: 'group', gid: g.id }; render(); } },
-        h('span', { class: 'cg-ic', text: '👥' }),
-        h('div', { class: 'grow' }, h('h3', { dir: 'auto', text: g.name }), h('span', { class: 'muted', text: t('cgGroupSub', { s: g.students.length, r: res.length }) + (daysLine(g) ? ' · ' + daysLine(g) : '') })), chev()));
+        h('span', { class: 'cg-ic' + (g.priv ? ' priv-ic' : ''), text: g.priv ? PRIV_IC : '👥' }),
+        h('div', { class: 'grow' }, h('h3', { dir: 'auto', text: g.name }), h('span', { class: 'muted', dir: 'auto', text: coachOf(g) + t('cgGroupSub', { s: g.students.length, r: res.length }) + (daysLine(g) ? ' · ' + daysLine(g) : '') })),
+        missed.some(function (m) { return m.g === g; }) ? h('span', { class: 'red-dot', title: t('msShort'), text: '!' }) : null, chev()));
     });
-    if (cloudCoach()) page.appendChild(h('div', { class: 'note', text: t(d.groups.length ? 'cgByAdmin' : 'cgNoneYet') }));
+    if (cloudCoach() && !CL.isAdmin()) page.appendChild(h('div', { class: 'note', text: t(d.groups.length ? 'cgByAdmin' : 'cgNoneYet') }));
     else { var se0 = slotsEditor([]); page.appendChild(h('div', { class: 'card cg-add' }, h('label', { for: 'cg-new', text: t('cgNewGroup') }), nameIn, se0.el,
       h('div', { class: 'btns' }, btn(t('cgCreate'), 'primary', function () {
         var n = nameIn.value.trim(); if (!n) { nameIn.focus(); return; }
@@ -9338,8 +9366,8 @@ var qrcode = function() {
   // After each class the coach marks who came and rates each student 1-5 on four points. At the end of the month the app
   // sums it all up per student (with the homework results received in the app) into a report sent to the academy on WhatsApp.
   var CRIT = ['eng', 'beh', 'acc', 'hw'];                      // engagement, behaviour, accuracy, homework
-  var ATT = ['p', 'l', 'a', 'x'];                              // present, late, absent, excused
-  var ATT_IC = { p: '✅', l: '⏰', a: '❌', x: '📝' };
+  var ATT = ['p', 'l', 'a', 'x', 'm'];                         // present, late, absent, excused, 3.6.1: came to a make-up class
+  var ATT_IC = { p: '✅', l: '⏰', a: '❌', x: '📝', m: '🔁' };
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
   function todayIso() { var d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
   function monthOf(iso) { return String(iso || '').slice(0, 7); }
@@ -9355,6 +9383,82 @@ var qrcode = function() {
   function sessionsOf(g) {
     return coachData().sessions.filter(function (s) { return s.gid === g.id; }).sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
   }
+  /** 3.6.1: a class counts as taken once someone's attendance is marked. */
+  function hasAtt(s) { return !!s && Object.keys(s.att || {}).length > 0; }
+  /** 3.6.1: make-up classes this student is still owed in this group (excused − make-ups), not counting the class open now. */
+  function makeupsOwed(g, name, cur) {
+    var x = 0, m = 0;
+    coachData().sessions.forEach(function (s) { if (s.gid !== g.id || s === cur) return; var v = (s.att || {})[name]; if (v === 'x') x++; else if (v === 'm') m++; });
+    if (cur && (cur.att || {})[name] === 'x') x++;
+    return Math.max(0, x - m);
+  }
+  /** Opens (or starts) the class of this group on this day. */
+  function openSession(g, day) {
+    var d = coachData(); if (!g.students.length) { HCC.toast(t('ssNoStudents')); return; }
+    var s = sessionsOf(g).filter(function (x) { return x.date === day; })[0];
+    if (!s) { s = { id: 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 4), gid: g.id, date: day, topic: '', att: {}, rate: {}, note: {} }; d.sessions.push(s); store.save(); }
+    state.tab = 'home'; state.cv = { page: 'session', gid: g.id, sid: s.id }; render();
+  }
+  HCC._openSession = function (gid, day) { var g = coachData().groups.filter(function (x) { return x.id === gid; })[0]; if (g) openSession(g, day); };
+  /** 3.6.1: classes whose time passed (by an hour) with nobody's attendance marked, over the last week,
+   *  never before this version was installed (no flood of old alarms). */
+  function missedClasses() {
+    var d = coachData(), now = Date.now(), out = [];
+    if (!store.data.missFrom) { store.data.missFrom = todayIso(); store.save(); }
+    for (var k = 6; k >= 0; k--) {
+      var day = isoOf(now - k * 864e5); if (day < store.data.missFrom) continue;
+      var dow = new Date(day + 'T12:00:00').getDay();
+      d.groups.forEach(function (g) {
+        if (!g.server || !g.students.length) return;
+        slotsOf(g).forEach(function (x) {
+          if (x.d !== dow) return;
+          var hm = /^(\d\d?):(\d\d)/.exec(x.t || ''), end = new Date(day + 'T' + (hm ? pad2(+hm[1]) + ':' + hm[2] : '23:00') + ':00').getTime() + 3600e3;
+          if (now < end) return;
+          if (d.sessions.some(function (s) { return s.gid === g.id && s.date === day && hasAtt(s); })) return;
+          if (out.some(function (o) { return o.g === g && o.date === day; })) return;
+          out.push({ g: g, date: day, t: x.t || '' });
+        });
+      });
+    }
+    return out;
+  }
+  HCC._missedClasses = missedClasses;
+  var coachPulledAt = 0;
+  /** A notice once for each class left without attendance (the coach: his classes; the admin: every class). */
+  function missTick() {
+    if (!cloudCoach() || !coachPulledAt) return;
+    var seen = store.data.missSeen || (store.data.missSeen = {}), n = 0, me = CL.uid();
+    missedClasses().forEach(function (x) {
+      var k = x.g.id + '|' + x.date; if (seen[k]) return; seen[k] = Date.now(); n++;
+      var other = CL.isAdmin() && x.g.coachUid && x.g.coachUid !== me;
+      notify('🔴 ' + t(other ? 'msNoteAdmin' : 'msNote', { g: x.g.name, d: fmtDay(x.date), c: x.g.coachName || '' }), { k: 'att', gid: x.g.id, date: x.date });
+    });
+    Object.keys(seen).forEach(function (k) { if (Date.now() - seen[k] > 30 * 864e5) delete seen[k]; });
+    if (n) store.save();
+  }
+  HCC._missTick = missTick;
+  /** Home: the classes left without attendance, each with its button. */
+  function missedCard() {
+    var l = missedClasses(); if (!l.length) return null;
+    return h('div', { class: 'card miss-card' }, h('h3', { text: '🔴 ' + t('msTitle', { n: l.length }) }), h('p', { class: 'muted small', text: t(CL.isAdmin() ? 'msSubAdmin' : 'msSub') }),
+      l.map(function (x) {
+        return h('div', { class: 'unit ms-row', 'data-gid': x.g.id, 'data-date': x.date }, h('div', { class: 'grow' }, h('b', { dir: 'auto', text: grpLabel(x.g) }),
+          h('div', { class: 'muted small', dir: 'auto', text: coachOf(x.g) + fmtDay(x.date) + (x.t ? ' · ' + fmtTime(x.t) : '') })),
+          btn('✔ ' + t('tdTake'), 'small primary ms-take', function () { openSession(x.g, x.date); }));
+      }));
+  }
+  /** 3.6.1: the coach's own month: classes taken and what he is owed (from the pay the admin set). */
+  function myPayCard() {
+    var m = monthOf(todayIso()), n = coachData().sessions.filter(function (s) { return monthOf(s.date) === m && hasAtt(s); }).length;
+    var box = h('div', { class: 'card pay-card' }, h('h3', { text: '💵 ' + t('mpTitle', { m: fmtMonth(m) }) }), h('p', { class: 'mp-n', text: t('mpClasses', { n: n }) }));
+    memberGet(CL.uid()).then(function (mm) {
+      var p = (mm || {}).pay || {}, v = null;
+      if (p.type === 'class') v = n * (p.rate || 0); else if (p.type === 'hour') v = n * (p.len || 1) * (p.rate || 0); else if (p.type === 'fixed') v = p.rate || 0;
+      var line = v != null ? t('mpAmount', { v: Math.round(v).toLocaleString('en') }) : p.type === 'pct' ? t('mpPct', { r: p.rate || 0 }) : '';
+      if (line) box.appendChild(h('p', { class: 'mp-v', text: line }));
+    });
+    return box;
+  }
   /** 3.6: a student's classes, month by month: came (on time or late), absent, excused; and the classes that count
    *  (for the fees): came + absent + every excuse after the first one in the same month (one excuse a month is free). */
   function attTally(sessions, gids, nameOf) {
@@ -9364,6 +9468,7 @@ var qrcode = function() {
       var v = (s.att || {})[nameOf(s.gid)]; if (!v) return;
       var m = monthOf(s.date), b = byM[m] || (byM[m] = { x: 0 });
       if (v === 'p' || v === 'l') { o.came++; o.counted++; }
+      else if (v === 'm') { o.came++; o.mk = (o.mk || 0) + 1; }   // 3.6.1: a make-up class replaces an excused one: not paid twice
       else if (v === 'a') { o.abs++; o.counted++; }
       else if (v === 'x') { o.x++; b.x++; if (b.x > 1) o.counted++; else o.freeX++; }
     });
@@ -9372,9 +9477,9 @@ var qrcode = function() {
   HCC._attTally = attTally;
   function attLine(o) { return t('atLine', { c: o.came, a: o.abs, x: o.x, n: o.counted }); }
   function sessionCount(s) {
-    var c = { p: 0, l: 0, a: 0, x: 0 };
+    var c = { p: 0, l: 0, a: 0, x: 0, m: 0 };
     Object.keys(s.att || {}).forEach(function (k) { if (c[s.att[k]] !== undefined) c[s.att[k]]++; });
-    c.p += c.l; return c;    // p = came (on time or late)
+    c.p += c.l + c.m; return c;    // p = came (on time or late)
   }
   function coachSession() {
     var d = coachData(), cv = state.cv, g = d.groups.filter(function (x) { return x.id === cv.gid; })[0];
@@ -9398,11 +9503,12 @@ var qrcode = function() {
     }, 'check')));
     page.appendChild(sum);
     function studentCard(name) {
-      var a = s.att[name], r = s.rate[name] || {}, came = a === 'p' || a === 'l';
+      var a = s.att[name], r = s.rate[name] || {}, came = a === 'p' || a === 'l' || a === 'm', owed = makeupsOwed(g, name, s);
       var card = h('div', { class: 'card ss-st' + (a ? ' att-' + a : '') });
       function redraw() { store.save(); refreshSum(); card.parentNode.replaceChild(studentCard(name), card); }
       var seg = h('div', { class: 'seg ss-att', role: 'group', 'aria-label': t('ssAttendance') + ' ' + name });
       ATT.forEach(function (k) {
+        if (k === 'm' && !owed && a !== 'm') return;   // 3.6.1: «make-up» shows only for a student who is owed one
         seg.appendChild(h('button', { type: 'button', 'aria-pressed': String(a === k), 'data-att': k, onclick: function () {
           if (s.att[name] === k) delete s.att[name]; else s.att[name] = k; redraw();
           // 3.6: absent: the parents' account is told (once per class)
@@ -9411,7 +9517,7 @@ var qrcode = function() {
           if (k === 'a' && s.att[name] !== 'a' && su && su.uid && cloudCoach()) CL.del('pnotes/' + s.id + '_' + su.uid).catch(function () {});
         } }, ATT_IC[k] + ' ' + t('att_' + k)));
       });
-      card.appendChild(h('div', { class: 'row' }, h('h3', { class: 'grow', dir: 'auto', text: name }), a ? null : h('span', { class: 'pill', text: t('ssUnmarked') })));
+      card.appendChild(h('div', { class: 'row' }, h('h3', { class: 'grow', dir: 'auto', text: name }), owed ? h('span', { class: 'pill mk-owed', text: '🔁 ' + t('mkOwed', { n: owed }) }) : null, a ? null : h('span', { class: 'pill', text: t('ssUnmarked') })));
       card.appendChild(seg);
       if (came) {
         CRIT.forEach(function (c) {
@@ -9451,7 +9557,7 @@ var qrcode = function() {
   // ---------------------------------------------------------------- accounts and sync (Firebase, see cloud.js)
   var CL = HCC.cloud;
   function uname(u) { u = String(u || ''); return u.indexOf('@') > 0 ? u : '@' + u; }
-  function cloudCoach() { var p = CL.profile(); return CL.signedIn() && p && p.role === 'coach' && p.approved === true && role() === 'coach'; }
+  function cloudCoach() { var p = CL.profile(); return CL.signedIn() && p && ((p.role === 'coach' && p.approved === true) || CL.isAdmin()) && role() === 'coach'; }   // 3.6.1: the admin is always a coach too
   function cloudStudent() { var p = CL.profile(); return CL.signedIn() && p && p.role === 'student'; }
   /** Home card: sign in / account status. */
   function accountCard() {
@@ -9752,7 +9858,11 @@ var qrcode = function() {
     var now = coachSnap(), prev = lastPush || { main: '', sessions: {} }, uid = CL.uid(), jobs = [];
     if (now.main !== prev.main) jobs.push(CL.set('coachdata/' + uid, { json: now.main, at: Date.now() }));
     Object.keys(now.sessions).forEach(function (id) {
-      if (now.sessions[id] !== prev.sessions[id]) { var x = JSON.parse(now.sessions[id]); jobs.push(CL.set('sessions/' + id, { coachUid: uid, month: monthOf(x.date), json: now.sessions[id], at: Date.now() })); }
+      if (now.sessions[id] !== prev.sessions[id]) {
+        var x = JSON.parse(now.sessions[id]), gg = coachData().groups.filter(function (g) { return g.id === x.gid; })[0];
+        var owner = CL.isAdmin() && gg && gg.coachUid ? gg.coachUid : uid;   // 3.6.1: the admin marks a class in another coach's group: it stays that coach's class
+        jobs.push(CL.set('sessions/' + id, { coachUid: owner, month: monthOf(x.date), json: now.sessions[id], at: Date.now(), by: uid }));
+      }
     });
     Object.keys(prev.sessions).forEach(function (id) { if (!now.sessions[id]) jobs.push(CL.del('sessions/' + id)); });
     if (!jobs.length) return Promise.resolve();
@@ -9763,13 +9873,18 @@ var qrcode = function() {
   function coachPull() {
     if (!cloudCoach()) return Promise.resolve();
     var uid = CL.uid(), d = coachData(); pulling = true;
-    return Promise.all([CL.get('coachdata/' + uid), CL.query('sessions', [['coachUid', 'EQUAL', uid]]), CL.query('groups', [['coachUid', 'EQUAL', uid]])]).then(function (res) {
+    var adm = CL.isAdmin(), m0 = monthOf(todayIso());   // 3.6.1: the academy takes attendance in every group, not only its own
+    return Promise.all([CL.get('coachdata/' + uid),
+      adm ? CL.query('sessions', [['month', 'IN', [m0, addMonths(m0, -1)]]], 3000) : CL.query('sessions', [['coachUid', 'EQUAL', uid]]),
+      adm ? CL.query('groups', [], 500) : CL.query('groups', [['coachUid', 'EQUAL', uid]])]).then(function (res) {
       var main = res[0], ss = res[1];
       if (main && main.data) { d.groups = main.data.groups || []; d.notes = main.data.notes || {}; d.sent = main.data.sent || {}; }
       else if (d.groups.length) lastPush = null;   // first sign-in on this phone: upload what is here
       if (main || ss.length) d.sessions = ss.map(function (x) { return x.data; }).filter(Boolean);
-      d.groups = res[2].map(serverGroup).sort(function (a, b) { return a.name.localeCompare(b.name); });   // the academy admin decides the groups
-      store.save(); pulling = false;
+      d.groups = res[2].map(serverGroup).sort(function (a, b) {   // the academy admin decides the groups (the admin: own groups first, then by coach)
+        return (adm ? ((a.coachUid === uid ? 0 : 1) - (b.coachUid === uid ? 0 : 1) || String(a.coachName || '\uffff').localeCompare(String(b.coachName || '\uffff'))) : 0) || (a.priv ? 1 : 0) - (b.priv ? 1 : 0) || a.name.localeCompare(b.name);
+      });
+      store.save(); pulling = false; coachPulledAt = Date.now();
       if (main) lastPush = coachSnap();
       return fetchResults();
     }).then(function () { pulling = false; return coachPush(); }, function (e) { pulling = false; throw e; });
@@ -9880,7 +9995,7 @@ var qrcode = function() {
     go('lessons'); return true;
   }
   function serverGroup(x) {
-    var g = { id: x._id, name: x.name, students: [], uids: {}, server: true, days: x.days || [], time: x.time || '', slots: x.slots || [], priv: !!x.priv };
+    var g = { id: x._id, name: x.name, students: [], uids: {}, server: true, days: x.days || [], time: x.time || '', slots: x.slots || [], priv: !!x.priv, coachUid: x.coachUid || '', coachName: x.coachName || '' };
     (x.members || []).forEach(function (m) { g.students.push(m.name); g.uids[m.name] = { uid: m.uid, username: m.username }; });
     return g;
   }
@@ -9913,7 +10028,7 @@ var qrcode = function() {
       playWatchNative();
       if (onlineOn()) payLoad().then(function (c) { if (c && c.on && state.tab === 'home' && !state.onboard) render(); });
       if (CL.isAdmin() && store.data.adminCfg !== CL.uid()) CL.set('config/admin', { uid: CL.uid(), at: Date.now() }).then(function () { store.data.adminCfg = CL.uid(); store.save(); }).catch(function () {});
-      if (CL.isAdmin()) { adminWatchNative(); return cloudCoach() ? Promise.all([adminReqTick(), coachPull()]) : adminReqTick(); }
+      if (CL.isAdmin()) { adminWatchNative(); return adminBecomeCoach().catch(function () {}).then(function () { return cloudCoach() ? Promise.all([adminReqTick(), coachPull()]) : adminReqTick(); }); }
       if (cloudCoach()) return coachPull();
       if (cloudStudent()) return Promise.all([HCC._uploadHomework(), myGroupPull()]).then(function () { checkBadges(); return lbPush(); });
     }).then(function () { if (CL.blocked() || (store.data.user && store.data.user.role !== was) || (!state.onboard && state.tab === 'home')) render(); }, function () { /* offline: keep working locally */ });
@@ -9926,6 +10041,7 @@ var qrcode = function() {
   var liveN = 0, liveBusy = false;
   function liveSig(p) { return p ? [p.role, !!p.approved, !!p.blocked].join('|') : 'none'; }
   function liveTick() {
+    try { missTick(); } catch (e) { /* never blocks the tick */ }
     if (CL.signedIn() && CL.isAdmin()) {
       if (typeof document !== 'undefined' && document.hidden) return adminReqTick();
       liveN++;
@@ -10037,7 +10153,6 @@ var qrcode = function() {
     setTop({ title: t('adTitle'), back: function () { state.cv = null; render(); } });
     var a = adminData(), page = h('div', { class: 'page cg ad' });
     page.appendChild(h('h2', { text: t('adTitle') }));
-    if (a.tab === 'users' || !a.tab) page.appendChild(adminCoachToggle());
     page.appendChild(h('div', { class: 'seg ad-tabs', role: 'group' }, ['users', 'groups', 'reports', 'fees', 'pay', 'tours', 'flags'].map(function (k) {
       return h('button', { type: 'button', 'aria-pressed': String(a.tab === k), 'data-tab': k, text: t('adTab_' + k), onclick: function () { a.tab = k; render(); } });
     })));
@@ -10132,7 +10247,7 @@ var qrcode = function() {
     body.appendChild(h('div', { class: 'rd-sum' },
       h('div', { class: 'rd-stat' }, h('b', { text: paidN + ' · ' + paidSum.toLocaleString('en') }), h('span', { text: t('feePaid') })),
       h('div', { class: 'rd-stat bad' }, h('b', { text: dueN + ' · ' + dueSum.toLocaleString('en') }), h('span', { text: t('feeDue') }))));
-    var groupOfU = function (u) { return u.g ? (u.g.priv ? '🔒 ' : '') + u.g.name : t('adNoGroup'); };
+    var groupOfU = function (u) { return u.g ? (u.g.priv ? PRIV_IC + ' ' : '') + u.g.name : t('adNoGroup'); };
     // 3.6: classes attended this month, and the ones that count (one excuse a month does not count)
     if (!a.feeSess || a.feeSess.m !== month) {
       a.feeSess = { m: month, l: null };
@@ -10145,6 +10260,7 @@ var qrcode = function() {
       return attTally(a.feeSess.l, [u.g._id], function () { return (m && m.name) || u.name; });
     };
     body.appendChild(h('p', { class: 'muted small', text: t('atRule') }));
+    body.appendChild(h('div', { class: 'btns' }, btn('📊 ' + t('asTitle'), 'as-open', function () { attSheet(month); })));   // 3.6.1
     studs.sort(function (x, y) { return groupOfU(x).localeCompare(groupOfU(y)) || String(x.name).localeCompare(String(y.name)); });
     var lastG = null;
     studs.forEach(function (u) {
@@ -10227,7 +10343,7 @@ var qrcode = function() {
       var len = h('input', { type: 'number', id: 'mb-len', min: '0.5', step: '0.5', value: p.len || 1 }), lenF = field('mb-len', t('mbLen'), len);
       var drawTy = function () {
         HCC.clear(ty);
-        ['pct', 'hour', 'fixed'].forEach(function (k) { ty.appendChild(h('button', { type: 'button', 'aria-pressed': String(p.type === k), 'data-pay': k, text: t('payT_' + k), onclick: function () { p.type = k; drawTy(); } })); });
+        ['pct', 'hour', 'class', 'fixed'].forEach(function (k) { ty.appendChild(h('button', { type: 'button', 'aria-pressed': String(p.type === k), 'data-pay': k, text: t('payT_' + k), onclick: function () { p.type = k; drawTy(); } })); });
         rateL.textContent = t('payR_' + p.type); lenF.hidden = p.type !== 'hour';
       };
       drawTy();
@@ -10287,7 +10403,7 @@ var qrcode = function() {
     var exp = F.exp || (F.exp = { ads: 0, comms: 0, other: 0 });
     Promise.all([CL.query('members', [], 500).catch(function () { return []; }), CL.query('sessions', [['month', 'EQUAL', month]], 2000).catch(function () { return []; })]).then(function (r) {
       var mem = {}; r[0].forEach(function (m) { mem[m._id] = m; });
-      var sess = {}; r[1].forEach(function (x) { sess[x.coachUid] = (sess[x.coachUid] || 0) + 1; });
+      var sess = {}; r[1].forEach(function (x) { if (!x.data || hasAtt(x.data)) sess[x.coachUid] = (sess[x.coachUid] || 0) + 1; });   // 3.6.1: a class counts once attendance is marked
       var coaches = (a.users || []).filter(function (u) { return u.role === 'coach' && u.approved; });
       var paidBy = {}; studs.forEach(function (u) { if (F.paid[u._id]) { var g = u.g !== undefined ? u.g : adGroupOf(u._id), c = g ? g.coachUid || '' : ''; paidBy[c] = (paidBy[c] || 0) + amt(u); } });
       var income = 0; studs.forEach(function (u) { if (F.paid[u._id]) income += amt(u); });
@@ -10296,6 +10412,7 @@ var qrcode = function() {
         var p = (mem[c._id] || {}).pay || {}, n = sess[c._id] || 0, val = 0, how = '';
         if (p.type === 'pct') { val = Math.round((paidBy[c._id] || 0) * (p.rate || 0) / 100); how = t('finPct', { r: p.rate || 0, s: (paidBy[c._id] || 0).toLocaleString('en') }); }
         else if (p.type === 'hour') { var hrs = n * (p.len || 1); val = Math.round(hrs * (p.rate || 0)); how = t('finHour', { h: hrs, r: p.rate || 0, n: n }); }
+        else if (p.type === 'class') { val = Math.round(n * (p.rate || 0)); how = t('finClass', { n: n, r: p.rate || 0 }); }   // 3.6.1
         else if (p.type === 'fixed') { val = Math.round(p.rate || 0); how = t('finFixed'); }
         else how = t('finNoPay');
         if (c._id === CL.uid()) { val = 0; how = t('finAdmin'); }
@@ -10325,18 +10442,17 @@ var qrcode = function() {
     });
     return box;
   }
-  /** The admin also teaches: turns on the coach tools (groups, attendance, homework) for the admin's own account. */
-  function adminCoachToggle() {
-    var p = CL.profile() || {}, on = p.role === 'coach' && p.approved;
-    return h('div', { class: 'card admin-coach' }, h('div', { class: 'grow' }, h('h3', { text: '👨‍🏫 ' + t('adCoachMe') }), h('p', { class: 'muted small', text: t(on ? 'adCoachMeOn' : 'adCoachMeSub') })),
-      btn(on ? '✓ ' + t('adCoachMeYes') : t('adCoachMeTurn'), on ? 'small' : 'primary small', function () {
-        if (on) return;
-        var b = this, uid = CL.uid(); b.disabled = true;
-        var mk = CL.get('users/' + uid).then(function (d) { if (!d) return CL.set('users/' + uid, { name: p.name || 'Hashem Chess Castle', username: CL.email() || 'admin', role: 'visitor', requested: 'coach', approved: false, verified: false, at: Date.now() }); });
-        mk.then(function () { return CL.update('users/' + uid, { role: 'coach', approved: true, requested: 'coach' }); }).then(function () { return CL.refreshProfile(); })
-          .then(function () { store.data.user = store.data.user || { name: p.name || '' }; store.data.user.role = 'coach'; store.data.basicsOpen = true; store.save(); return coachPull(); })
-          .then(function () { HCC.toast('✅ ' + t('adCoachMeOn')); renderTabs(); render(); }, function (e) { b.disabled = false; HCC.toast(t(CL.errKey(e))); });
-      }));
+  /** 3.6.1: the admin always has the coach tools too (groups, attendance, homework), with no switch to turn on. */
+  function adminBecomeCoach() {
+    var uid = CL.uid(), local = function () { store.data.user = store.data.user || { name: 'Hashem Chess Castle' }; if (store.data.user.role !== 'coach') { store.data.user.role = 'coach'; store.data.basicsOpen = true; store.save(); renderTabs(); } };
+    local();   // the app shows the coach tools at once; the server account (the rules' isCoach) is made a coach once
+    if (store.data.adCoachOk === uid) return Promise.resolve(false);
+    return CL.get('users/' + uid).then(function (d) {
+      if (d && d.role === 'coach' && d.approved === true) return;
+      if (!d) return CL.set('users/' + uid, { name: 'Hashem Chess Castle', username: CL.email() || 'admin', role: 'visitor', requested: 'coach', approved: false, verified: false, at: Date.now() })
+        .then(function () { return CL.update('users/' + uid, { role: 'coach', approved: true, requested: 'coach' }); });
+      return CL.update('users/' + uid, { role: 'coach', approved: true, requested: 'coach' });
+    }).then(function () { store.data.adCoachOk = uid; store.save(); return true; });
   }
   /** Search text: lower case, Arabic marks and letter forms folded, so «rabab», «Rabab» and «رَباب» all match. */
   function normQ(x) { return String(x || '').toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/\s+/g, ' ').trim(); }
@@ -10354,7 +10470,8 @@ var qrcode = function() {
       return String(x.coachName || '\uffff').localeCompare(String(y.coachName || '\uffff')) || (x.priv ? 1 : 0) - (y.priv ? 1 : 0) || String(x.name).localeCompare(String(y.name));
     });
   }
-  function grpLabel(g) { return (g.priv ? '🔒 ' : '') + g.name; }
+  var PRIV_IC = '👤';   // 3.6.1: a private lesson (one student); class groups keep 👥
+  function grpLabel(g) { return (g.priv ? PRIV_IC + ' ' : '') + g.name; }
   function adErr(b) { return function (e) { if (b) b.disabled = false; HCC.toast(t(CL.errKey(e))); }; }
   function adDone(k) { return function () { if (state.cv) state.profile = null; return adminLoad().then(function () { if (k) HCC.toast(t(k)); render(); }); }; }
   function adSaveGroup(g) {
@@ -10514,7 +10631,7 @@ var qrcode = function() {
       var cn = g.coachName || t('adNoCoach');
       if (cn !== lastCoach) { lastCoach = cn; body.appendChild(h('div', { class: 'eyebrow ad-coach-head', text: '👨‍🏫 ' + cn + ' · ' + t('adGroupsN', { n: a.groups.filter(function (x) { return (x.coachName || t('adNoCoach')) === cn; }).length }) })); }
       body.appendChild(h('button', { type: 'button', class: 'card tap ad-group' + (g.priv ? ' priv' : ''), 'data-gid': g._id, onclick: function () { adGroupSheet(g); } },
-        h('span', { class: 'cg-ic', text: g.priv ? '🔒' : '👥' }),
+        h('span', { class: 'cg-ic' + (g.priv ? ' priv-ic' : ''), text: g.priv ? PRIV_IC : '👥' }),
         h('div', { class: 'grow' }, h('h3', { dir: 'auto', text: g.name }), h('span', { class: 'muted small', text: (g.priv ? t('adPrivate') + ' · ' + ((g.members || [])[0] || {}).name : t('adStudentsN', { n: (g.members || []).length })) + (daysLine(g) ? ' · ' + daysLine(g) : '') })), chev()));
     });
     var nameIn = h('input', { type: 'text', id: 'ad-gname', dir: 'auto', placeholder: t('cgGroupName') });
@@ -10522,7 +10639,7 @@ var qrcode = function() {
     var se = slotsEditor([]), privIn = h('input', { type: 'checkbox', id: 'ad-gpriv' });
     body.appendChild(h('div', { class: 'card cg-add' }, h('label', { for: 'ad-gname', text: t('cgNewGroup') }), nameIn,
       h('label', { for: 'ad-gcoach', text: t('adCoach') }), coachSel, se.el,
-      h('label', { class: 'row ad-privrow', for: 'ad-gpriv' }, privIn, h('span', { text: '🔒 ' + t('adPrivateMake') })),
+      h('label', { class: 'row ad-privrow', for: 'ad-gpriv' }, privIn, h('span', { text: PRIV_IC + ' ' + t('adPrivateMake') })),
       h('div', { class: 'btns' }, btn(t('cgCreate'), 'primary ad-gcreate', function () {
         var n = nameIn.value.replace(/\s+/g, ' ').trim(); if (!n) { nameIn.focus(); return; }
         var c = coaches.filter(function (x) { return x._id === coachSel.value; })[0], b = this; b.disabled = true;
@@ -10547,7 +10664,7 @@ var qrcode = function() {
     box.appendChild(h('div', { class: 'field' }, h('label', { for: 'adg-coach', text: t('adCoach') }), coachSel));
     var seE = slotsEditor(slotsOf(g)); box.appendChild(seE.el);
     var privG = h('input', { type: 'checkbox', id: 'adg-priv', checked: g.priv ? 'checked' : null });
-    box.appendChild(h('label', { class: 'row ad-privrow', for: 'adg-priv' }, privG, h('span', { text: '🔒 ' + t('adPrivateMake') })));
+    box.appendChild(h('label', { class: 'row ad-privrow', for: 'adg-priv' }, privG, h('span', { text: PRIV_IC + ' ' + t('adPrivateMake') })));
     box.appendChild(h('div', { class: 'btns' }, btn(t('save'), 'primary', function () { this.disabled = true; save(this); })));
     box.appendChild(h('div', { class: 'eyebrow', text: t('cgStudents') + ' (' + (g.members || []).length + ')' }));
     (g.members || []).forEach(function (m) {
@@ -10715,7 +10832,7 @@ var qrcode = function() {
             return h('td', { class: (d === today ? 'today' : '') + (l.length ? '' : ' free') }, l.map(function (x) {
               var cl = clashOf(x);
               return h('button', { type: 'button', class: 'tt-chip' + (x.g.priv ? ' priv' : '') + (cl ? ' clash' : ''), 'data-gid': x.g._id, onclick: function () { open(x.g); } },
-                h('b', { dir: 'auto', text: (x.g.priv ? '🔒 ' : '') + x.g.name }),
+                h('b', { dir: 'auto', text: (x.g.priv ? PRIV_IC + ' ' : '') + x.g.name }),
                 h('span', { dir: 'auto', text: (coachMode ? t('adStudentsN', { n: (x.g.members || []).length }) : (x.g.coachName || t('adNoCoach'))) + (cl ? ' ⚠️' : '') }));
             }));
           })));
@@ -10732,7 +10849,7 @@ var qrcode = function() {
         var clash = clashOf(x);
         card.appendChild(h('button', { type: 'button', class: 'unit tap tt-row' + (clash ? ' clash' : ''), onclick: function () { open(x.g); } },
           h('b', { class: 'tt-time', dir: 'auto', text: fmtTime(x.t) }),
-          h('div', { class: 'grow' }, h('b', { dir: 'auto', text: (x.g.priv ? '🔒 ' : '') + x.g.name }), h('div', { class: 'muted small', dir: 'auto', text: (x.g.coachName || (coachMode ? '' : t('adNoCoach'))) + (coachMode ? '' : ' · ') + t('adStudentsN', { n: (x.g.members || []).length }) + (clash ? ' · ⚠️ ' + t('ttClash') : '') }))));
+          h('div', { class: 'grow' }, h('b', { dir: 'auto', text: (x.g.priv ? PRIV_IC + ' ' : '') + x.g.name }), h('div', { class: 'muted small', dir: 'auto', text: (x.g.coachName || (coachMode ? '' : t('adNoCoach'))) + (coachMode ? '' : ' · ') + t('adStudentsN', { n: (x.g.members || []).length }) + (clash ? ' · ⚠️ ' + t('ttClash') : '') }))));
       });
       page.appendChild(card);
     });
@@ -10926,7 +11043,26 @@ var qrcode = function() {
       else if (CL.isAdmin()) { var ag = (adminData().groups || []).filter(function (x) { return x._id === L.gid; })[0]; members = ag ? (ag.members || []).map(function (m) { return { name: m.name, uid: m.uid }; }) : []; }
     }
     function myMove() { return D && D.on && (L.host ? !D.turn : D.turn === me); }
+    // 3.6.1: a student who opens the board is marked present in today's class (the coach can still change it)
+    var seenSent = false, autoDone = {};
+    function seenAndMark() {
+      if (!D || !D.on) return;
+      if (!L.host && !seenSent) { seenSent = true; var o = {}; o[me] = { n: (CL.profile() || {}).name || '', at: Date.now() }; CL.live.patch(path + '/seen', o).catch(function () { seenSent = false; }); }
+      if (L.host && D.seen) {
+        var g = (coachData().groups || []).filter(function (x) { return x.id === L.gid; })[0]; if (!g) return;
+        var day = todayIso(), added = [], s = sessionsOf(g).filter(function (x) { return x.date === day; })[0];
+        Object.keys(D.seen).forEach(function (uid) {
+          if (autoDone[uid]) return;
+          var name = Object.keys(g.uids || {}).filter(function (n) { return g.uids[n].uid === uid; })[0]; if (!name) return;
+          autoDone[uid] = 1;
+          if (!s) { s = { id: 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 4), gid: g.id, date: day, topic: '', att: {}, rate: {}, note: {} }; coachData().sessions.push(s); }
+          if (!s.att[name]) { s.att[name] = 'p'; added.push(name); }
+        });
+        if (added.length) { store.save(); HCC.toast('✅ ' + t('lcAutoAtt', { n: added.join('، ') }), 3500); }
+      }
+    }
     function paint() {
+      seenAndMark();
       if (!D || !D.on) { HCC.clear(statusEl); statusEl.appendChild(h('p', { class: 'muted', text: t(L.host ? 'lcReady' : 'lcWaiting') })); }
       var mv = String((D && D.moves) || '').split(' ').filter(Boolean), c = new C.Chess((D && D.fen) || C.START_FEN), last = 0;
       mv.forEach(function (u) { var m = c.parseMove(u); if (m) { c.make(m); last = m; } });
@@ -10944,7 +11080,7 @@ var qrcode = function() {
     function drawCtl() {
       HCC.clear(ctl); if (!L.host) return;
       if (!D || !D.on) { ctl.appendChild(h('div', { class: 'btns' }, btn('📡 ' + t('lcGo'), 'primary lc-go', function () {
-        var p = CL.profile() || {}; D = { fen: chess.fen(), moves: '', host: me, hostName: p.name || '', turn: '', turnName: '', flip: false, on: true }; write(D).then(paint); paint();
+        var p = CL.profile() || {}; D = { fen: chess.fen(), moves: '', host: me, hostName: p.name || '', turn: '', turnName: '', flip: false, on: true, seen: null }; write(D).then(paint); paint();   // a new class: who joined starts empty
       }), btn('📋 ' + t('lcFromFen'), '', fenSheet))); return; }
       ctl.appendChild(h('div', { class: 'btns lc-row' },
         btn('↶ ' + t('lcUndo'), '', function () { var mv = String(D.moves || '').split(' ').filter(Boolean); if (!mv.length) return; mv.pop(); D.moves = mv.join(' '); paint(); write({ moves: D.moves }); }),
@@ -11015,6 +11151,88 @@ var qrcode = function() {
     return new Blob([u], { type: 'application/pdf' });
   }
   HCC._jpegPdf = jpegPdf;
+  /** 3.6.1: a PDF of several JPEG pages (A4 portrait), e.g. the monthly attendance sheet. */
+  function jpegsPdf(pages) {
+    var W = 595, H = 842, parts = [], offs = [], len = 0, n = pages.length;
+    function add(str) { parts.push(str); len += str.length; }
+    function obj(k, body) { offs[k] = len; add(k + ' 0 obj\n' + body + '\nendobj\n'); }
+    add('%PDF-1.4\n%\xff\xff\xff\xff\n');
+    obj(1, '<< /Type /Catalog /Pages 2 0 R >>');
+    obj(2, '<< /Type /Pages /Kids [' + pages.map(function (x, i) { return (3 + i * 3) + ' 0 R'; }).join(' ') + '] /Count ' + n + ' >>');
+    pages.forEach(function (pg, i) {
+      var po = 3 + i * 3, io = po + 1, co = po + 2, bin = atob(pg.b64), cs = 'q ' + W + ' 0 0 ' + H + ' 0 0 cm /Im0 Do Q';
+      obj(po, '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + W + ' ' + H + '] /Resources << /XObject << /Im0 ' + io + ' 0 R >> >> /Contents ' + co + ' 0 R >>');
+      obj(io, '<< /Type /XObject /Subtype /Image /Width ' + pg.w + ' /Height ' + pg.h + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + bin.length + ' >>\nstream\n' + bin + '\nendstream');
+      obj(co, '<< /Length ' + cs.length + ' >>\nstream\n' + cs + '\nendstream');
+    });
+    var last = 2 + n * 3, xref = len; add('xref\n0 ' + (last + 1) + '\n0000000000 65535 f \n');
+    for (var i = 1; i <= last; i++) add(('000000000' + offs[i]).slice(-10) + ' 00000 n \n');
+    add('trailer\n<< /Size ' + (last + 1) + ' /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF');
+    var all = parts.join(''), u = new Uint8Array(all.length); for (i = 0; i < all.length; i++) u[i] = all.charCodeAt(i) & 255;
+    return new Blob([u], { type: 'application/pdf' });
+  }
+  HCC._jpegsPdf = jpegsPdf;
+  /** 3.6.1: the academy's attendance for one month: one line per student per group; Excel (CSV) and PDF. */
+  function attSheetRows(month, sessions) {
+    var rows = [];
+    adGroupsSorted().forEach(function (g) {
+      var ss = sessions.filter(function (s) { return s && s.gid === g._id && monthOf(s.date) === month; });
+      (g.members || []).forEach(function (m) {
+        var c = { p: 0, l: 0, a: 0, x: 0, m: 0 };
+        ss.forEach(function (s) { var v = (s.att || {})[m.name]; if (c[v] !== undefined) c[v]++; });
+        var came = c.p + c.l + c.m, tot = came + c.a;
+        rows.push({ name: m.name, group: grpLabel(g), coach: g.coachName || '—', p: c.p, l: c.l, a: c.a, x: c.x, m: c.m, classes: ss.filter(hasAtt).length, pct: tot ? Math.round(came * 100 / tot) : null });
+      });
+    });
+    return rows;
+  }
+  HCC._attSheetRows = attSheetRows;
+  function attSheet(month) {
+    var box = h('div', { class: 'list as-sheet' }, h('p', { class: 'muted', text: t('loading') }));
+    openSheet('📊 ' + t('asTitle') + ' · ' + fmtMonth(month) + ' ' + month.slice(0, 4), box);
+    var go1 = function (sessions) {
+      HCC.clear(box); var rows = attSheetRows(month, sessions), file = 'Attendance-' + month;
+      if (!rows.some(function (r) { return r.p + r.l + r.a + r.x + r.m; })) { box.appendChild(h('p', { class: 'muted', text: t('asNone') })); }
+      var head = [t('asStudent'), t('asGroup'), t('asCoach'), t('att_p'), t('att_l'), t('att_a'), t('att_x'), t('att_m'), t('asPct')];
+      var vals = function (r) { return [r.name, r.group, r.coach, r.p, r.l, r.a, r.x, r.m, r.pct == null ? '—' : r.pct + '%']; };
+      var q = function (v) { v = String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+      var csv = '\ufeff' + [head].concat(rows.map(vals)).map(function (r) { return r.map(q).join(','); }).join('\r\n');
+      var csvBlob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+      var pdfBlob = attPdf(month, head, rows.map(vals));
+      box.appendChild(h('div', { class: 'btns as-acts' },
+        h('a', { class: 'btn primary as-xls', href: URL.createObjectURL(csvBlob), download: file + '.csv', text: '⬇️ Excel' }),
+        h('a', { class: 'btn as-pdf', href: URL.createObjectURL(pdfBlob), download: file + '.pdf', text: '⬇️ PDF' })));
+      var tb = h('table', { class: 'as-table' }, h('thead', {}, h('tr', {}, head.map(function (x) { return h('th', { text: x }); }))),
+        h('tbody', {}, rows.map(function (r) { return h('tr', { class: r.pct != null && r.pct < 70 ? 'low' : '' }, vals(r).map(function (v) { return h('td', { dir: 'auto', text: String(v) }); })); })));
+      box.appendChild(h('div', { class: 'as-scroll' }, tb));
+      box.appendChild(h('p', { class: 'muted small', text: t('asHow') }));
+    };
+    CL.query('sessions', [['month', 'EQUAL', month]], 3000).then(function (l) { go1(l.map(function (x) { return x.data; }).filter(Boolean)); }, function (e) { HCC.clear(box); box.appendChild(h('div', { class: 'note bad', text: t(CL.errKey(e)) })); });
+  }
+  HCC._attSheet = attSheet;
+  /** The sheet drawn as A4 pages (36 lines each) for the PDF. */
+  function attPdf(month, head, rows) {
+    var W = 1190, H = 1684, per = 36, pages = [], np = Math.max(1, Math.ceil(rows.length / per));
+    var colW = [200, 170, 190, 64, 64, 64, 64, 110, 174], rtl = store.data.lang === 'ar';
+    for (var pi = 0; pi < np; pi++) {
+      var c = document.createElement('canvas'); c.width = W; c.height = H; var x = c.getContext('2d');
+      x.fillStyle = '#ffffff'; x.fillRect(0, 0, W, H);
+      x.fillStyle = '#061A47'; x.fillRect(0, 0, W, 130);
+      x.fillStyle = '#FFC62B'; x.font = '900 46px Cairo, sans-serif'; x.textAlign = 'center'; x.direction = rtl ? 'rtl' : 'ltr';
+      x.fillText(t('asTitle') + ' · ' + fmtMonth(month) + ' ' + month.slice(0, 4), W / 2, 66);
+      x.fillStyle = '#dfe6f7'; x.font = '600 24px Cairo, sans-serif'; x.fillText('Hashem Chess Castle' + (np > 1 ? '  ·  ' + (pi + 1) + '/' + np : ''), W / 2, 108);
+      var y = 190, cols = rtl ? colW.slice() : colW.slice(), x0 = rtl ? W - 50 : 50;
+      var drawRow = function (vals, yy, bold, shade) {
+        if (shade) { x.fillStyle = '#eef2fa'; x.fillRect(40, yy - 30, W - 80, 42); }
+        x.fillStyle = bold ? '#061A47' : '#1b2540'; x.font = (bold ? '800 20px' : '500 22px') + ' Cairo, sans-serif'; x.textAlign = 'center';
+        var cx = x0; vals.forEach(function (v, i) { var w = cols[i] * (W - 100) / 1100, mid = rtl ? cx - w / 2 : cx + w / 2; var s0 = String(v); while (x.measureText(s0).width > w - 10 && s0.length > 2) s0 = s0.slice(0, -2) + '…'; x.fillText(s0, mid, yy); cx = rtl ? cx - w : cx + w; });
+      };
+      drawRow(head, y, true, false); x.fillStyle = '#FFC62B'; x.fillRect(40, y + 14, W - 80, 4); y += 52;
+      rows.slice(pi * per, pi * per + per).forEach(function (r, i) { drawRow(r, y, false, i % 2 === 0); y += 40; });
+      var url = c.toDataURL('image/jpeg', 0.9); pages.push({ b64: url.slice(url.indexOf(',') + 1), w: W, h: H });
+    }
+    return jpegsPdf(pages);
+  }
   function certCanvas(o) {
     var W = 1684, H = 1190, c = document.createElement('canvas'); c.width = W; c.height = H; var x = c.getContext('2d');
     var g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#0d2a70'); g.addColorStop(1, '#061A47'); x.fillStyle = g; x.fillRect(0, 0, W, H);
@@ -11278,7 +11496,7 @@ var qrcode = function() {
     var unfinished = due.filter(function (h) { return !res.some(function (x) { return (x.hid === h._id || x.title === h.title || x.title + '.pgn' === h.title) && resFinished(x); }); });
     var came = 0, abs = 0, rt = { eng: [], beh: [], acc: [], hw: [] };
     R.sessions.filter(function (s) { return s.gid === g._id && s.date >= sinceIso; }).forEach(function (s) {
-      var v = (s.att || {})[m.name]; if (v === 'p' || v === 'l') came++; else if (v === 'a') abs++;
+      var v = (s.att || {})[m.name]; if (v === 'p' || v === 'l' || v === 'm') came++; else if (v === 'a') abs++;
       var r = (s.rate || {})[m.name] || {}; CRIT.forEach(function (c) { if (r[c]) rt[c].push(r[c] * 20); });
     });
     var ra = {}; CRIT.forEach(function (c) { ra[c] = rt[c].length ? avg(rt[c]) : null; });
@@ -11526,14 +11744,10 @@ var qrcode = function() {
     rows.sort(function (a, b) { return String(a.t).localeCompare(String(b.t)); });
     return h('div', { class: 'card today-card' }, h('h3', { text: '📅 ' + t('tdTitle') }),
       rows.map(function (x) {
-        var s = sessionsOf(x.g).filter(function (y) { return y.date === day; })[0], n = s ? Object.keys(s.att || {}).length : 0;
-        return h('div', { class: 'unit td-row', 'data-gid': x.g.id }, h('b', { class: 'td-time', dir: 'auto', text: x.t ? fmtTime(x.t) : '—' }),
-          h('div', { class: 'grow' }, h('b', { dir: 'auto', text: x.g.name }), h('div', { class: 'muted small', text: t('adStudentsN', { n: x.g.students.length }) + (s ? ' · ✔ ' + t('tdTaken', { n: n }) : '') })),
-          btn(s ? t('tdOpen') : '✔ ' + t('tdTake'), s ? 'small' : 'primary small td-take', function () {
-            if (!x.g.students.length) { HCC.toast(t('ssNoStudents')); return; }
-            var ss = s; if (!ss) { ss = { id: 's' + Date.now().toString(36), gid: x.g.id, date: day, topic: '', att: {}, rate: {}, note: {} }; d.sessions.push(ss); store.save(); }
-            state.cv = { page: 'session', gid: x.g.id, sid: ss.id }; render();
-          }));
+        var s = sessionsOf(x.g).filter(function (y) { return y.date === day; })[0], n = s ? Object.keys(s.att || {}).length : 0, miss = missedClasses().some(function (m) { return m.g === x.g && m.date === day; });
+        return h('div', { class: 'unit td-row' + (miss ? ' td-miss' : ''), 'data-gid': x.g.id }, h('b', { class: 'td-time', dir: 'auto', text: x.t ? fmtTime(x.t) : '—' }),
+          h('div', { class: 'grow' }, h('b', { dir: 'auto', text: x.g.name }), h('div', { class: 'muted small', dir: 'auto', text: coachOf(x.g) + t('adStudentsN', { n: x.g.students.length }) + (s && n ? ' · ✔ ' + t('tdTaken', { n: n }) : '') + (miss ? ' · 🔴 ' + t('msShort') : '') })),
+          btn(s && n ? t('tdOpen') : '✔ ' + t('tdTake'), s && n ? 'small' : 'primary small td-take', function () { openSession(x.g, day); }));
       }));
   }
   /** A short weekly message for the student's parents (WhatsApp, or copy): homework, score, time, attendance. */
@@ -11541,7 +11755,7 @@ var qrcode = function() {
     var since = Date.now() - 7 * 864e5, res = list.filter(function (r) { return (r.at || 0) >= since; });
     var got = 0, max = 0, sec = 0, done = 0; res.forEach(function (r) { got += r.got || 0; max += r.max || 0; (r.ex || []).forEach(function (e) { if (e.solved) done++; sec += (e.solveSec != null ? e.solveSec : e.sec) || 0; }); });
     var came = 0, abs = 0;
-    if (role() === 'coach') coachData().sessions.forEach(function (s) { if (s.date < isoOf(since)) return; var v = (s.att || {})[name]; if (v === 'p' || v === 'l') came++; else if (v === 'a') abs++; });
+    if (role() === 'coach') coachData().sessions.forEach(function (s) { if (s.date < isoOf(since)) return; var v = (s.att || {})[name]; if (v === 'p' || v === 'l' || v === 'm') came++; else if (v === 'a') abs++; });
     var L = ['♟️ ' + HCC.APP.academy, t('prTitle', { n: name }) + ' (' + fmtDay(isoOf(since)) + ' – ' + fmtDay(todayIso()) + ')', ''];
     L.push('📚 ' + t('prHw', { n: res.length, d: done }));
     if (max) L.push('⭐ ' + t('prScore', { p: Math.round(100 * got / max) }));
@@ -11635,7 +11849,7 @@ var qrcode = function() {
     var started = Object.keys(store.data.progress).length > 0, r = role();
     var uc = updCard(); if (uc) page.appendChild(uc);
     if (store.data.user) page.appendChild(h('div', { class: 'row hello' }, avatar('md', function () { if (CL.signedIn()) accountSheet(); else pickPhoto(render); }), h('h2', { class: 'grow', dir: 'auto', text: t('hello', { n: store.data.user.name }) }),
-      h('span', { class: 'pill role-pill', text: t('role' + r.charAt(0).toUpperCase() + r.slice(1)) })));
+      h('span', { class: 'pill role-pill', text: CL.isAdmin() ? '🏰 ' + t('roleAdminShort') : t('role' + r.charAt(0).toUpperCase() + r.slice(1)) })));
     if (r === 'visitor' || r === 'parent') next = null;
     if (CL.quotaHit && Date.now() - CL.quotaHit < 3 * 3600e3) page.appendChild(h('div', { class: 'note bad', text: t('acErrQuota') }));
     var cp = CL.signedIn() ? CL.profile() : null;
@@ -11648,14 +11862,23 @@ var qrcode = function() {
     if (r === 'student' && liveClassOn) page.appendChild(h('button', { type: 'button', class: 'card tap lc-card', onclick: function () { HCC.openLiveClass(liveClassOn.gid, liveClassOn.name, false); } },
       h('span', { class: 'rush-ic', text: '📡' }), h('div', { class: 'grow' }, h('h3', { text: t('lcNow') }), h('span', { class: 'muted small', dir: 'auto', text: liveClassOn.name + (liveClassOn.host ? ' · ' + liveClassOn.host : '') })), chev()));
     if (r === 'student' && store.data.myGroup) page.appendChild(classCard());
-    if (r === 'coach') { var tc = todayClassesCard(); if (tc) page.appendChild(tc); }
+    // 3.6.1: the academy's admin page comes first on the admin's home, then the coach tools
+    if (HCC.cloud.isAdmin()) {
+      var nReq = (state.adReq || []).length;
+      page.appendChild(h('button', { type: 'button', class: 'card tap rp-card admin-card', onclick: function () { if (nReq) HCC.openRequests(); else { state.cv = { page: 'admin' }; state.ad = null; render(); } } },
+        h('span', { class: 'cg-ic', text: '🏰' }), h('div', { class: 'grow' }, h('h3', { text: t('adTitle') }), h('span', { class: 'muted', text: t('adSub') })),
+        nReq ? h('span', { class: 'req-badge', text: '🔔 ' + t('adReqN', { n: nReq }) }) : null, chev()));
+      adminWatchNative();
+    }
+    if (r === 'coach') { var tc = todayClassesCard(); if (tc) page.appendChild(tc); var mc = cloudCoach() ? missedCard() : null; if (mc) page.appendChild(mc); missTick(); }
     if (r === 'coach' && cloudCoach()) page.appendChild(h('button', { type: 'button', class: 'card tap hf-card', onclick: function () { hwFollowSheet(); } },
       h('span', { class: 'rush-ic', text: '📋' }), h('div', { class: 'grow' }, h('h3', { text: t('hfTitle') }), h('span', { class: 'muted small', text: t('hfSub') })), chev()));
     if (r === 'coach') {
       var cd = coachData();
       page.appendChild(h('button', { type: 'button', class: 'card tap coach-card', onclick: function () { state.cv = { page: 'groups', asCoach: CL.isAdmin() }; render(); } },
         h('span', { class: 'cg-ic', text: '👥' }),
-        h('div', { class: 'grow' }, h('h3', { text: t('cgTitle') }), h('span', { class: 'muted', text: t('cgCardSub', { g: cd.groups.length, r: cd.results.length }) })), chev()));
+        h('div', { class: 'grow' }, h('h3', { text: t(CL.isAdmin() ? 'cgAllTitle' : 'cgTitle') }), h('span', { class: 'muted', text: t('cgCardSub', { g: cd.groups.length, r: cd.results.length }) })),
+        cloudCoach() && missedClasses().length ? h('span', { class: 'red-dot', title: t('msShort'), text: String(missedClasses().length) }) : null, chev()));
     }
     if (next) {
       var pr = content.progressOf(next.course.units);
@@ -11671,14 +11894,6 @@ var qrcode = function() {
         h('div', { class: 'btns' }, btn(t('start'), 'primary', function () { go('puzzles'); }))));
     }
     page.appendChild(lessonsShelf());
-    page.appendChild(journeyCard(pz));
-    if (HCC.cloud.isAdmin()) {
-      var nReq = (state.adReq || []).length;
-      page.appendChild(h('button', { type: 'button', class: 'card tap rp-card admin-card', onclick: function () { if (nReq) HCC.openRequests(); else { state.cv = { page: 'admin' }; state.ad = null; render(); } } },
-        h('span', { class: 'cg-ic', text: '🏰' }), h('div', { class: 'grow' }, h('h3', { text: t('adTitle') }), h('span', { class: 'muted', text: t('adSub') })),
-        nReq ? h('span', { class: 'req-badge', text: '🔔 ' + t('adReqN', { n: nReq }) }) : null, chev()));
-      adminWatchNative();
-    }
     var hm = store.data.hwMini || {}, mids = Object.keys(hm).map(function (k) { return hm[k].id; }).filter(function (v, i, a) { return miniOf(v) && a.indexOf(v) === i; });
     if (r === 'student' && mids.length) page.appendChild(h('button', { type: 'button', class: 'card tap mini-card', onclick: function () { HCC.openMini(); } },
       h('span', { class: 'rush-ic', text: '🎲' }), h('div', { class: 'grow' }, h('h3', { text: t('mgHomeTitle') }), h('span', { class: 'muted small', text: mids.map(function (id) { return miniOf(id).ic + ' ' + t('mg_' + id); }).join(' · ') })), chev()));
