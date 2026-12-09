@@ -1737,6 +1737,9 @@ body.app-night .ghead .more-btn { background: rgba(255, 255, 255, .1) !important
 .as-table th { position: sticky; top: 0; background: var(--card, #fff); }
 .as-table tr.low td:last-child { color: #e5484d; font-weight: 800; }
 .as-acts a { text-decoration: none; }
+/* 3.6.2: an update is waiting */
+.set-btn { position: relative; }
+.upd-dot { position: absolute; top: 6px; inset-inline-end: 6px; width: 10px; height: 10px; border-radius: 50%; background: #e5484d; box-shadow: 0 0 0 2px var(--top-bg, #061A47); }
 
 </style>
 </head>
@@ -2737,7 +2740,7 @@ window.HCC_LOGO = { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAboAAAFo
   HCC.APP = {
     name: 'Hashem Chess Puzzle',
     academy: 'Hashem Chess Castle',      // the academy behind the app, shown on the About sheet
-    version: '3.6.1',
+    version: '3.6.2',
     // Academy contact details shown on the About sheet. Leave a field empty to hide it.
     facebook: 'https://www.facebook.com/profile.php?id=61569383516230',
     phone: '',
@@ -7543,7 +7546,8 @@ var qrcode = function() {
     var unread = (store.data.notifs || []).filter(function (x) { return !x.read; }).length + (inboxUnread || 0);   // 3.6: messages are counted on the bell too
     topEl.appendChild(h('button', { type: 'button', class: 'icon-btn bell-btn', 'aria-label': t('notifs'), title: t('notifs'), onclick: notifSheet }, icon('bell'), unread ? h('span', { class: 'bell-n', text: unread > 9 ? '9+' : String(unread) }) : null));
     topEl.appendChild(iconBtn('search', t('srTitle'), searchSheet, 'search-btn'));   // 3.6: one search for players, lessons and the app's pages
-    topEl.appendChild(iconBtn('sliders', t('settings'), settingsSheet));
+    var setB = iconBtn('sliders', t('settings'), settingsSheet); setB.classList.add('set-btn'); topEl.appendChild(setB);
+    if (state.update) setB.appendChild(h('span', { class: 'upd-dot', 'aria-label': t('updNew', { v: state.update.version }) }));
   }
   /** Notifications: challenges, accepted challenges, tournament games, homework and requests, kept on the phone. */
   function notify(text, act) {
@@ -7718,7 +7722,7 @@ var qrcode = function() {
       if (pull < 60) { set(0); pull = 0; return; }
       busy = true; set(60, true); HCC.sfx('tick');
       var done = function () { busy = false; pull = 0; set(0); };
-      Promise.all([liveTick(), onlineOn() ? duelsPull() : null, onlineOn() ? seeksPull() : null]).catch(function () {}).then(function () {
+      Promise.all([liveTick(), onlineOn() ? duelsPull() : null, onlineOn() ? seeksPull() : null, checkUpdate(false)]).catch(function () {}).then(function () {   // 3.6.2: pulling also looks for a new version
         if (!document.querySelector('.sheet-bg') && !state.duel && !(store.data.play && !store.data.play.result && state.tab === 'play' && !state.playMenu)) { var top = mainEl.scrollTop; render(); mainEl.scrollTop = top; }
         setTimeout(done, 250);
       });
@@ -11785,10 +11789,12 @@ var qrcode = function() {
     updBusy = fetch(updUrl() + (updUrl().indexOf('?') < 0 ? '?' : '&') + 't=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
         updBusy = null; store.data.updAt = Date.now();
-        if (!j || !j.version || verCmp(j.version, HCC.APP.version) <= 0) { var had = !!state.update; state.update = null; store.save(); if (had) render(); if (manual) HCC.toast(t('updNone', { v: HCC.APP.version })); return null; }
+        if (!j || !j.version || verCmp(j.version, HCC.APP.version) <= 0) { var had = !!state.update; state.update = null; store.save(); markUpdDot(); if (had) render(); if (manual) HCC.toast(t('updNone', { v: HCC.APP.version })); return null; }
         var fresh = !state.update || state.update.version !== j.version;
         state.update = j;
-        if (store.data.updSeen !== j.version) { store.data.updSeen = j.version; var m = '🆕 ' + t('updNew', { v: j.version }); notify(m, { k: 'update' }); HCC.toast(m); }
+        // 3.6.2: told again once a day until the app is updated (not only once per version)
+        if (store.data.updSeen !== j.version || Date.now() - (store.data.updSeenAt || 0) > 864e5) { store.data.updSeen = j.version; store.data.updSeenAt = Date.now(); var m = '🆕 ' + t('updNew', { v: j.version }); notify(m, { k: 'update' }); HCC.toast(m, 6000); }
+        markUpdDot();
         store.save();
         if (fresh && !state.onboard && state.tab === 'home' && !state.cv && !sheetEl) render();
         return j;
@@ -11830,6 +11836,17 @@ var qrcode = function() {
   }
   HCC.openUpdate = function () { closeSheet(); updateSheet(); return true; };
   HCC._checkUpdate = checkUpdate; HCC._verCmp = verCmp;
+  /** 3.6.2: a red dot on the settings button while an update waits (the update button is in the settings). */
+  function markUpdDot() {
+    var b = topEl && topEl.querySelector('.set-btn'); if (!b) return;
+    var d = b.querySelector('.upd-dot');
+    if (state.update && !d) b.appendChild(h('span', { class: 'upd-dot', 'aria-label': t('updNew', { v: state.update.version }) }));
+    else if (!state.update && d) d.remove();
+  }
+  // 3.6.2: the app stays in memory on phones: look again whenever it comes back to the front (at most every 15 minutes)
+  if (typeof document !== 'undefined') document.addEventListener('visibilitychange', function () {
+    if (!document.hidden && Date.now() - (store.data.updAt || 0) > 15 * 60000) checkUpdate(false);
+  });
   function updCard() {
     var j = state.update; if (!j) return null;
     return h('div', { class: 'card upd-card' }, h('span', { class: 'upd-ic', text: '🆕' }),
@@ -19422,7 +19439,7 @@ var qrcode = function() {
     }
     content.load().then(function () {
       render(); cloudStart();
-      setTimeout(function () { checkUpdate(false); }, 3000); setInterval(function () { checkUpdate(false); }, 3 * 3600 * 1000);
+      setTimeout(function () { checkUpdate(false); }, 3000); setInterval(function () { checkUpdate(false); }, 3600 * 1000);   // 3.6.2: every hour
       if (splash) setTimeout(function () { splash.classList.add('out'); setTimeout(function () { if (splash.parentNode) splash.parentNode.removeChild(splash); }, 450); }, Math.max(0, 1150 - (Date.now() - t0s)));
     });
     HCC.lichess.finishSignIn().then(function (ok) { if (ok) { store.data.exSource = store.data.exSource && store.data.exSource !== 'local' ? store.data.exSource : 'masters'; store.save(); if (state.tab === 'analysis' && !sheetEl) render(); } });
