@@ -1,21 +1,9 @@
 {
- "version": "3.6.8",
- "code": 72,
+ "version": "3.7.0",
+ "code": 74,
  "apk": "https://github.com/thewayto2300-lgtm/hashem-chess-puzzle/releases/latest/download/HashemChessPuzzle.apk",
  "notes": {
-  "ar": [
-   "🎓 الشهادات بشكل جديد خالص: إطار دهبي، ختم للمستوى أو المركز (دهبي، فضي، برونزي)، رقم للشهادة، وشكلين: كحلي أو فاتح للطباعة",
-   "👧 تقدر تختار ولد أو بنت عشان الكلام يتكتب صح، واسم المدرب بيتكتب على الشهادة",
-   "⬇️ زرار PDF والصورة بقوا شغالين على الأندرويد: الملف بيتحفظ في التنزيلات ← Hashem Chess Puzzle، وفيه زرار «افتح»",
-   "📤 زرار «مشاركة» يبعت الشهادة على واتساب أو أي تطبيق علطول",
-   "📊 كشف الحضور الشهري (Excel وPDF) بقى بيتحفظ ويتشارك بنفس الطريقة"
-  ],
-  "en": [
-   "🎓 Brand-new certificates: a gold frame, a seal for the level or the place (gold, silver, bronze), a certificate number, and two looks: navy or light for printing",
-   "👧 Choose boy or girl so the wording is right; the coach's name is written on the certificate",
-   "⬇️ The PDF and picture buttons now work on Android: the file is saved in Downloads › Hashem Chess Puzzle, with an «Open» button",
-   "📤 A «Share» button sends the certificate to WhatsApp or any app at once",
-   "📊 The monthly attendance sheet (Excel and PDF) is saved and shared the same way"
-  ]
+  "ar": "• بياناتي: اسمك الحقيقي كما يعرفه المدرب أو الإدارة (وبيتكتب على الشهادات)، والبلد، وتاريخ الميلاد، ورقم ولي الأمر لو المتدرب أقل من ١٦ سنة.\n• كل حساب بياخد اسم مستخدم إنجليزي (@) لوحده من اسمه، والأسماء المتشابهة اللي فيها علامات مخفية بقت تتعرف.\n• الباقات والمدفوعات لكل مجموعة: سعر الحصة والعملة وعدد الحصص والدفع، والحصص بتتحسب لوحدها من الحضور. واستيراد السجلات القديمة من Excel.\n• مواعيد الحصص بتظهر لكل واحد بتوقيت بلده.\n• إرسال واجب من المكتبة: الفولدرات الأول، وتقدر تغيّر ترتيب الفولدرات.\n• الإدارة تقدر ترتّب أزرار الواجهة وتخفيها وتغيّر حجمها وشكلها وأيقونتها واسمها للكل.\n• تكبير وتصغير في الكتب.\n• إصلاح: الرجوع لصفحات قبل اللي وقفت عندها في الكتاب.\n• سياسة خصوصية وصفحة لمسح الحساب، وحماية حقوق التطبيق.",
+  "en": "• My details: your real name as the coach or academy knows it (written on certificates), country, date of birth, and a parent's phone for students under 16.\n• Every account gets an English @username by itself; look-alike names with hidden marks are caught.\n• Packages & payments per group: fee, currency, classes and payment; classes count from attendance. Old records import from Excel.\n• Class times show in each person's own time zone.\n• Sending homework from the library: folders first, and folders can be reordered.\n• The academy can order, hide, resize and restyle the home buttons for everyone.\n• Zoom in books.\n• Fix: going back to earlier pages in a book.\n• Privacy policy, account-deletion page, and copyright protection."
  }
 }
