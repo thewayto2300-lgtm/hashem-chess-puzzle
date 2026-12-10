@@ -1,9 +1,9 @@
 {
- "version": "3.7.0",
- "code": 74,
+ "version": "3.7.1",
+ "code": 75,
  "apk": "https://github.com/thewayto2300-lgtm/hashem-chess-puzzle/releases/latest/download/HashemChessPuzzle.apk",
  "notes": {
-  "ar": "• بياناتي: اسمك الحقيقي كما يعرفه المدرب أو الإدارة (وبيتكتب على الشهادات)، والبلد، وتاريخ الميلاد، ورقم ولي الأمر لو المتدرب أقل من ١٦ سنة.\n• كل حساب بياخد اسم مستخدم إنجليزي (@) لوحده من اسمه، والأسماء المتشابهة اللي فيها علامات مخفية بقت تتعرف.\n• الباقات والمدفوعات لكل مجموعة: سعر الحصة والعملة وعدد الحصص والدفع، والحصص بتتحسب لوحدها من الحضور. واستيراد السجلات القديمة من Excel.\n• مواعيد الحصص بتظهر لكل واحد بتوقيت بلده.\n• إرسال واجب من المكتبة: الفولدرات الأول، وتقدر تغيّر ترتيب الفولدرات.\n• الإدارة تقدر ترتّب أزرار الواجهة وتخفيها وتغيّر حجمها وشكلها وأيقونتها واسمها للكل.\n• تكبير وتصغير في الكتب.\n• إصلاح: الرجوع لصفحات قبل اللي وقفت عندها في الكتاب.\n• سياسة خصوصية وصفحة لمسح الحساب، وحماية حقوق التطبيق.",
-  "en": "• My details: your real name as the coach or academy knows it (written on certificates), country, date of birth, and a parent's phone for students under 16.\n• Every account gets an English @username by itself; look-alike names with hidden marks are caught.\n• Packages & payments per group: fee, currency, classes and payment; classes count from attendance. Old records import from Excel.\n• Class times show in each person's own time zone.\n• Sending homework from the library: folders first, and folders can be reordered.\n• The academy can order, hide, resize and restyle the home buttons for everyone.\n• Zoom in books.\n• Fix: going back to earlier pages in a book.\n• Privacy policy, account-deletion page, and copyright protection."
+  "ar": "• تنبيهات الباقات في الصفحة الرئيسية للمدرب: الباقات اللي قربت تخلص أو لسه ما اتدفعتش، وزرار «فكّر ولي الأمر» بيفتح واتساب برسالة جاهزة على رقم ولي الأمر.\n• ملخص الباقات الشهري: الحصص والمدفوع واللي لسه، كل عملة لوحدها، ويتحفظ Excel.\n• المجموعات الجديدة اللي بتتعمل من استيراد Excel بقت تتحفظ على السيرفر.\n• إصلاح: اسم العملة في الباقات كان بيظهر «ج.م» دايماً.",
+  "en": "• Package alerts on the coach's home: packages nearly finished or not paid, with «Remind the parent» opening WhatsApp with a ready message to the parent's number.\n• Monthly packages summary: classes, paid and due, each currency apart, saved as Excel.\n• New groups made by the Excel import are now saved on the server.\n• Fix: package currencies always showed EGP."
  }
 }
