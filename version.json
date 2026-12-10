@@ -1,15 +1,15 @@
 {
- "version": "3.6.5",
- "code": 69,
+ "version": "3.6.6",
+ "code": 70,
  "apk": "https://github.com/thewayto2300-lgtm/hashem-chess-puzzle/releases/latest/download/HashemChessPuzzle.apk",
  "notes": {
   "ar": [
-   "🛠️ تحسين في تقارير الأعطال: لو حصلت مشكلة والتطبيق اتعامل معاها وكمّل، بيعرض عليك مرة واحدة تبعت تقرير للأكاديمية عشان نصلّح سببها من جذره",
-   "🧯 لو صفحة التطبيق وقفت بتتفتح تاني لوحدها بدل ما التطبيق يتقفل"
+   "🛠️ إصلاح سبب قفل التطبيق على Android 17: إشعارات التحديث والطلبات في الخلفية بقت شغالة تاني على الموبايلات الجديدة",
+   "🧯 لو صفحة التطبيق وقفت بتتفتح تاني لوحدها، ولو حصلت مشكلة بيعرض عليك تبعت تقرير للأكاديمية"
   ],
   "en": [
-   "🛠️ Better problem reports: if the app catches a problem and keeps working, it offers once to send a report to the academy so we can fix the cause",
-   "🧯 If the app's page stops, it opens again by itself instead of closing the app"
+   "🛠️ Fixed what closed the app on Android 17: background update and request notifications work again on newer phones",
+   "🧯 If the app's page stops it opens again by itself, and if a problem happens it offers to send a report to the academy"
   ]
  }
 }
