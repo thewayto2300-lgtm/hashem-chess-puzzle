@@ -1778,6 +1778,17 @@ body.app-night .ghead .more-btn { background: rgba(255, 255, 255, .1) !important
 .play-hub .play-tile:not([data-kind="online"]) { min-height: 104px; }
 .play-hub .hero h2 { margin-bottom: 12px; line-height: 1.25; }
 .play-hub { min-height: 0; }
+/* 3.6.7: read & analyse — every diagram is a tap target; a small label sits inside its bottom edge so it never covers the next diagram */
+.pdfv-dg { pointer-events: auto; cursor: pointer; background: rgba(255,198,43,.06); }
+.pdfv-go { transform: translate(-50%, -50%); padding: 2px 8px; font-size: 13px; line-height: 1.4; opacity: .95; min-width: 30px; }
+.pdfv-go.busy::after { content: ' …'; }
+.pdfv-crop { font-size: 18px; }
+.crop-wrap { position: relative; align-self: center; touch-action: none; line-height: 0; overflow: hidden; border-radius: 6px; }
+.crop-wrap canvas { border-radius: 6px; }
+.crop-sq { position: absolute; border: 3px solid #FFC62B; box-shadow: 0 0 0 9999px rgba(6,26,71,.45); border-radius: 3px; touch-action: none; cursor: move; }
+.crop-h { position: absolute; right: -14px; bottom: -14px; width: 28px; height: 28px; border-radius: 50%; background: #FFC62B; border: 3px solid #061A47; cursor: nwse-resize; touch-action: none; }
+.rd-book .unit { min-width: 0; }
+.rd-book b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; }
 
 </style>
 </head>
@@ -2778,7 +2789,7 @@ window.HCC_LOGO = { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAboAAAFo
   HCC.APP = {
     name: 'Hashem Chess Puzzle',
     academy: 'Hashem Chess Castle',      // the academy behind the app, shown on the About sheet
-    version: '3.6.6',
+    version: '3.6.7',
     // Academy contact details shown on the About sheet. Leave a field empty to hide it.
     facebook: 'https://www.facebook.com/profile.php?id=61569383516230',
     phone: '',
@@ -3058,7 +3069,7 @@ window.HCC_LOGO = { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAboAAAFo
       pdfOpening: "بنفتح الملف…",
       pdfBad: "مقدرناش نفتح الملف ده. اتأكد إنه PDF.",
       pdfGoTo: "روح لصفحة",
-      pdfHint: "لما يظهر دياجرام، دوس «حلّل الموقف» تحته",
+      pdfHint: "دوس على أي دياجرام عشان يتقري. لو دياجرام مش متعلّم عليه، دوس ✂️ وحدّده بإيدك",
       pdfAnalyse: "حلّل الموقف",
       close: "قفل",
       tagline: 'الشطرنج.. أكثر من مجرد لعبة',
@@ -3340,7 +3351,7 @@ window.HCC_LOGO = { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAboAAAFo
       pdfOpening: "Opening the file…",
       pdfBad: "This file could not be opened. Make sure it is a PDF.",
       pdfGoTo: "Go to page",
-      pdfHint: "When a diagram appears, tap «Analyse this position» under it",
+      pdfHint: "Tap any diagram to read it. If a diagram is not marked, tap ✂️ and mark it by hand",
       pdfAnalyse: "Analyse this position",
       close: "Close",
       tagline: 'Chess… more than just a game',
@@ -3504,6 +3515,7 @@ window.HCC_LOGO = { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAboAAAFo
   (function (X) { ['ar', 'en', 'fr'].forEach(function (l) { for (var k in X[l]) STR[l][k] = X[l][k]; }); })({"ar": {"acPieces": "حركة القطع (للمبتدئين خطوة بخطوة)"}, "en": {"acPieces": "Moving the pieces (step by step for beginners)"}, "fr": {"acPieces": "Déplacer les pièces (pas à pas pour débutants)"}});
   (function (X) { ['ar', 'en', 'fr'].forEach(function (l) { for (var k in X[l]) STR[l][k] = X[l][k]; }); })({"ar": {"schTitle": "مدرسة القطع 🎨", "schHomeSub": "اتعلّم حركة كل قطعة بالرسوم والألعاب", "schIntro": "اختار قطعة، اتفرّج على حكايتها، وبعدين العب معاها وكسّب نجوم!", "schRace": "سباق لآخر صف 🏁", "schRaceSub": "مين أسرع قطعة توصل لآخر الرقعة؟", "schAgain": "تاني", "schNext": "التالي", "schPractice": "يلا نلعب! 🎮", "schIn2": "وصّل للنجمة في نقلتين", "schIn3": "وصّل للنجمة في 3 نقلات", "schRounds": "{k} من {n} جولات", "schToEnd": "لآخر صف", "schToEndSub": "من مكانها في أول الماتش لآخر صف في {n}", "schNotThere": "{p} مبيقدرش يروح هنا. شوف المربعات الزرقا!", "schAlmost": "قربت! 💪", "schTryAgain": "يلا نجرب تاني! لازم توصل للنجمة في {n}.", "schLeft": "فاضل {n}", "schYay1": "برافو عليك! 🌟", "schYay2": "انت بطل! 🏆", "schYay3": "ممتاز جدًا! 🎉", "schYay4": "شاطر شاطر! 👏", "schWin": "وصلت للنجمة في {n}!", "schAnother": "جولة تانية", "schShow": "وريني الطريق", "schBack": "رجوع للحكاية", "schWatch": "اتفرّج على الطريق...", "schYourTurn": "دورك! جرّب انت.", "schGo": "وصّل القطعة للنجمة ⭐ في {n} بالظبط. المس القطعة وبعدين المربع.", "schOwnNote": "الصخور 🪨 بتقفل الطريق.", "schOwnNoteN": "الحصان بينطّ فوق الصخور 🪨 بس مايقفش عليها.", "schEatNote": "العساكر السودا تقدر تاكلها مايل.", "schRaceGo": "{p} في مكانه في أول الماتش. وصّله لأي مربع في آخر صف ⭐ في {n}.", "schReady": "استعد... 🚦", "schMoveN": "نقلة {n}", "schRaceDone": "خلص السباق! 🏆", "schNMoves": "{n} نقلات", "schRaceIntro": "كل قطعة بتبدأ من مكانها في أول الماتش وبتجري لآخر صف. مين يوصل الأول؟", "schRaceNote": "الحساب ده على رقعة فاضية: كل قطعة لوحدها من غير ما حد يقف في طريقها."}, "en": {"schTitle": "Piece School 🎨", "schHomeSub": "Learn how every piece moves with cartoons and games", "schIntro": "Pick a piece, watch its story, then play with it and win stars!", "schRace": "Race to the last row 🏁", "schRaceSub": "Which piece reaches the end of the board first?", "schAgain": "Again", "schNext": "Next", "schPractice": "Let's play! 🎮", "schIn2": "Reach the star in 2 moves", "schIn3": "Reach the star in 3 moves", "schRounds": "{k} of {n} rounds", "schToEnd": "To the last row", "schToEndSub": "From its starting square to the last row in {n}", "schNotThere": "{p} cannot go there. Look at the blue squares!", "schAlmost": "So close! 💪", "schTryAgain": "Let's try again! Reach the star in {n}.", "schLeft": "{n} left", "schYay1": "Well done! 🌟", "schYay2": "You are a hero! 🏆", "schYay3": "Excellent! 🎉", "schYay4": "Great job! 👏", "schWin": "You reached the star in {n}!", "schAnother": "Another round", "schShow": "Show me the way", "schBack": "Back to the story", "schWatch": "Watch the way...", "schYourTurn": "Your turn! Try it.", "schGo": "Take the piece to the star ⭐ in exactly {n}. Touch the piece, then the square.", "schOwnNote": "Rocks 🪨 block the way.", "schOwnNoteN": "The knight jumps over rocks 🪨 but cannot land on them.", "schEatNote": "You may take the black pawns diagonally.", "schRaceGo": "{p} is on its starting square. Take it to any square on the last row ⭐ in {n}.", "schReady": "Ready... 🚦", "schMoveN": "Move {n}", "schRaceDone": "The race is over! 🏆", "schNMoves": "{n} moves", "schRaceIntro": "Each piece starts from its place at the start of the game and runs to the last row. Who gets there first?", "schRaceNote": "Counted on an empty board: each piece on its own, with nobody in the way."}, "fr": {"schTitle": "Piece School 🎨", "schHomeSub": "Learn how every piece moves with cartoons and games", "schIntro": "Pick a piece, watch its story, then play with it and win stars!", "schRace": "Race to the last row 🏁", "schRaceSub": "Which piece reaches the end of the board first?", "schAgain": "Again", "schNext": "Next", "schPractice": "Let's play! 🎮", "schIn2": "Reach the star in 2 moves", "schIn3": "Reach the star in 3 moves", "schRounds": "{k} of {n} rounds", "schToEnd": "To the last row", "schToEndSub": "From its starting square to the last row in {n}", "schNotThere": "{p} cannot go there. Look at the blue squares!", "schAlmost": "So close! 💪", "schTryAgain": "Let's try again! Reach the star in {n}.", "schLeft": "{n} left", "schYay1": "Well done! 🌟", "schYay2": "You are a hero! 🏆", "schYay3": "Excellent! 🎉", "schYay4": "Great job! 👏", "schWin": "You reached the star in {n}!", "schAnother": "Another round", "schShow": "Show me the way", "schBack": "Back to the story", "schWatch": "Watch the way...", "schYourTurn": "Your turn! Try it.", "schGo": "Take the piece to the star ⭐ in exactly {n}. Touch the piece, then the square.", "schOwnNote": "Rocks 🪨 block the way.", "schOwnNoteN": "The knight jumps over rocks 🪨 but cannot land on them.", "schEatNote": "You may take the black pawns diagonally.", "schRaceGo": "{p} is on its starting square. Take it to any square on the last row ⭐ in {n}.", "schReady": "Ready... 🚦", "schMoveN": "Move {n}", "schRaceDone": "The race is over! 🏆", "schNMoves": "{n} moves", "schRaceIntro": "Each piece starts from its place at the start of the game and runs to the last row. Who gets there first?", "schRaceNote": "Counted on an empty board: each piece on its own, with nobody in the way."}});
   /*S361*/(function (X) { ['ar', 'en', 'fr'].forEach(function (l) { for (var k in X[l]) STR[l][k] = X[l][k]; }); })({"ar": {"cgAllTitle": "كل المجموعات", "roleAdminShort": "الإدارة", "provRating": "تقييم مبدئي لحد ما تلعب 10 ماتشات", "msTitle": "حصص من غير حضور ({n})", "msSub": "معاد الحصص دي عدّى ولسه الحضور متسجّلش.", "msSubAdmin": "حصص في الأكاديمية معادها عدّى ولسه الحضور متسجّلش.", "msNote": "مسجّلتش حضور «{g}» يوم {d}", "msNoteAdmin": "الحضور متسجّلش في «{g}» ({c}) يوم {d}", "msShort": "الحضور متسجّلش", "lcAutoAtt": "اتسجّل حضور: {n}", "att_m": "تعويضية", "mkOwed": "ليه {n} تعويضية", "payT_class": "بالحصة", "payR_class": "سعر الحصة", "pay_class": "{r} للحصة", "finClass": "{n} حصة × {r}", "mpTitle": "حصصي في {m}", "mpClasses": "{n} حصة اتسجّل حضورها", "mpAmount": "مستحقاتك: {v}", "mpPct": "مستحقاتك {r}% من المصاريف اللي اتدفعت، والإدارة بتحسبها", "asTitle": "كشف الحضور", "asStudent": "الطالب", "asGroup": "المجموعة", "asCoach": "المدرب", "asPct": "نسبة الحضور", "asNone": "مفيش حضور متسجّل في الشهر ده.", "asHow": "نسبة الحضور = حضر (في معاده أو متأخر أو تعويضية) ÷ (حضر + غاب). الأحمر تحت 70%."}, "en": {"cgAllTitle": "All groups", "roleAdminShort": "Admin", "provRating": "Provisional until you play 10 games", "msTitle": "Classes without attendance ({n})", "msSub": "These classes are over and attendance was not taken.", "msSubAdmin": "Classes in the academy that are over with no attendance taken.", "msNote": "You did not take attendance for «{g}» on {d}", "msNoteAdmin": "No attendance for «{g}» ({c}) on {d}", "msShort": "Attendance not taken", "lcAutoAtt": "Marked present: {n}", "att_m": "Make-up", "mkOwed": "{n} make-up owed", "payT_class": "Per class", "payR_class": "Pay per class", "pay_class": "{r} per class", "finClass": "{n} classes × {r}", "mpTitle": "My classes in {m}", "mpClasses": "{n} classes with attendance", "mpAmount": "You are owed: {v}", "mpPct": "You get {r}% of the fees paid; the admin works it out", "asTitle": "Attendance sheet", "asStudent": "Student", "asGroup": "Group", "asCoach": "Coach", "asPct": "Attendance", "asNone": "No attendance recorded this month.", "asHow": "Attendance = came (on time, late or make-up) ÷ (came + absent). Red is under 70%."}, "fr": {"cgAllTitle": "Tous les groupes", "roleAdminShort": "Admin", "provRating": "Provisoire jusqu’à 10 parties", "msTitle": "Cours sans appel ({n})", "msSub": "Ces cours sont passés et l’appel n’a pas été fait.", "msSubAdmin": "Cours de l’académie passés sans appel.", "msNote": "Appel non fait pour «{g}» le {d}", "msNoteAdmin": "Pas d’appel pour «{g}» ({c}) le {d}", "msShort": "Appel non fait", "lcAutoAtt": "Présents : {n}", "att_m": "Rattrapage", "mkOwed": "{n} rattrapage(s) dû(s)", "payT_class": "Par cours", "payR_class": "Prix du cours", "pay_class": "{r} par cours", "finClass": "{n} cours × {r}", "mpTitle": "Mes cours en {m}", "mpClasses": "{n} cours avec appel", "mpAmount": "À percevoir : {v}", "mpPct": "{r} % des frais payés ; l’admin fait le calcul", "asTitle": "Feuille de présence", "asStudent": "Élève", "asGroup": "Groupe", "asCoach": "Entraîneur", "asPct": "Présence", "asNone": "Aucune présence ce mois-ci.", "asHow": "Présence = venus (à l’heure, en retard ou rattrapage) ÷ (venus + absents). En rouge sous 70 %."}});
+  /*S367*/(function (X) { ['ar', 'en', 'fr'].forEach(function (l) { for (var k in X[l]) STR[l][k] = X[l][k]; }); })({"ar": {"rdTitle": "اقرا وحلّل", "rdSub": "موقف من صورة، من الكاميرا، أو من كتاب PDF", "rdHow": "اختار منين هتجيب الموقف، وبعد ما أقراه تقدر تصلّح أي قطعة أو تحلّله علطول.", "rdPhoto": "صورة أو سكرين شوت", "rdPhotoSub": "من معرض الصور", "rdCamera": "صوّر بالكاميرا", "rdCameraSub": "صوّر دياجرام من كتاب أو رقعة على شاشة", "rdBook": "كتاب PDF", "rdBookSub": "بيعلّم على كل الدياجرامات، ودوس على أي واحد يتقري", "rdRecent": "آخر الكتب", "rdPageN": "وقفت عند صفحة {p}", "rdGone": "الكتاب ده مبقاش محفوظ على الموبايل، افتحه تاني من الملفات.", "rdDelete": "امسح من آخر الكتب", "rdPickBox": "حدّد الرقعة بإيدك", "rdPickHow": "حرّك المربع لحد ما يغطي الرقعة بالظبط من غير الإطار، واسحب الركن اللي تحت عشان تكبّره أو تصغّره.", "rdReadIt": "اقرا الرقعة دي", "rdMarkB": "العلامة اللي جنب الدياجرام بتقول إن الدور على الأسود.", "rdMarkW": "العلامة اللي جنب الدياجرام بتقول إن الدور على الأبيض."}, "en": {"rdTitle": "Read & analyse", "rdSub": "A position from a picture, the camera or a PDF book", "rdHow": "Choose where the position comes from. Once it is read you can fix any piece or analyse it at once.", "rdPhoto": "Picture or screenshot", "rdPhotoSub": "From your gallery", "rdCamera": "Take a photo", "rdCameraSub": "Photograph a book diagram or a board on a screen", "rdBook": "PDF book", "rdBookSub": "Every diagram is marked; tap one to read it", "rdRecent": "Recent books", "rdPageN": "Stopped at page {p}", "rdGone": "This book is no longer kept on the phone; open it again from your files.", "rdDelete": "Remove from recent books", "rdPickBox": "Mark the board by hand", "rdPickHow": "Move the square until it covers the board exactly (without the frame); drag the bottom corner to resize it.", "rdReadIt": "Read this board", "rdMarkB": "The mark beside the diagram says Black is to move.", "rdMarkW": "The mark beside the diagram says White is to move."}, "fr": {"rdTitle": "Lire et analyser", "rdSub": "Une position depuis une image, l’appareil photo ou un livre PDF", "rdHow": "Choisis d’où vient la position. Une fois lue, tu peux corriger une pièce ou l’analyser tout de suite.", "rdPhoto": "Image ou capture d’écran", "rdPhotoSub": "Depuis ta galerie", "rdCamera": "Prendre une photo", "rdCameraSub": "Photographie un diagramme de livre ou un échiquier à l’écran", "rdBook": "Livre PDF", "rdBookSub": "Chaque diagramme est repéré ; touche-en un pour le lire", "rdRecent": "Livres récents", "rdPageN": "Arrêté à la page {p}", "rdGone": "Ce livre n’est plus gardé sur le téléphone ; rouvre-le depuis tes fichiers.", "rdDelete": "Retirer des livres récents", "rdPickBox": "Délimiter l’échiquier à la main", "rdPickHow": "Déplace le carré pour couvrir exactement l’échiquier (sans le cadre) ; tire le coin du bas pour l’agrandir ou le réduire.", "rdReadIt": "Lire cet échiquier", "rdMarkB": "La marque à côté du diagramme indique que les Noirs jouent.", "rdMarkW": "La marque à côté du diagramme indique que les Blancs jouent."}});
   /*S35*/(function (X) { ['ar', 'en', 'fr'].forEach(function (l) { for (var k in X[l]) STR[l][k] = X[l][k]; }); })({"ar": {"tcgBullet": "بوليت", "tcgBlitz": "بليتز", "tcgRapid": "رابيد", "tcgClassical": "كلاسيك", "tcgNone": "من غير ساعة", "duelLost": "فاز {n}", "watching": "بتتفرج", "watchGame": "اتفرج", "tourEdit": "تعديل البطولة", "tourSaved": "اتحفظت التعديلات", "tourGo": "ماتشك بدأ! يلا العب", "tourStartedN": "بطولة «{n}» بدأت، ادخل العب ماتشك", "koTable": "جدول خروج المغلوب", "koFinal": "النهائي", "koSemi": "نصف النهائي", "byNoShow": "ما لعبش أول نقلة في الوقت، فاتحسب انسحاب", "mbTitle": "بيانات المتدرب", "mbCoachTitle": "بيانات المدرب", "mbEdit": "تعديل", "mbLevel": "المستوى", "mbAge": "السن", "mbYears": "{n} سنة", "mbBirth": "تاريخ الميلاد", "mbParent": "رقم ولي الأمر", "mbParentHow": "رقم ولي الأمر بيظهر بس لو سن المتدرب أقل من 18 سنة.", "mbPhone": "رقم المتدرب", "mbNotes": "ملاحظات", "lvBeginner": "مبتدئ", "lvBasic": "أساسي", "lvInter": "متوسط", "lvAdvanced": "متقدم", "lvExpert": "محترف / بطولات", "mbPay": "أجر المدرب", "payT_pct": "نسبة من الاشتراكات", "payT_hour": "بالساعة", "payT_fixed": "مبلغ ثابت", "payR_pct": "النسبة % من اشتراكات طلابه المدفوعة", "payR_hour": "أجر الساعة", "payR_fixed": "المبلغ في الشهر", "pay_pct": "{r}% من الاشتراكات", "pay_hour": "{r} في الساعة", "pay_fixed": "{r} في الشهر", "mbLen": "مدة الحصة (ساعة)", "mbLib": "صلاحيات المكتبة", "mbLibHow": "من غير صلاحيات المدرب بيشوف بس الواجبات اللي اتبعتت لطلابه والملفات اللي هو رفعها. تقدر تفتحله فولدرات معينة أو المكتبة كلها.", "mbLibAll": "المكتبة كلها", "mbLibSome": "{n} فولدر", "mbLibSent": "اللي اتبعت لطلابه بس", "mbLibEdit": "تعديل الملفات", "mbLibEditLong": "يقدر يعدّل الملفات اللي بيشوفها (الاسم والفولدر والحلول)", "mbNoFolders": "مفيش فولدرات في المكتبة لسه.", "finTitle": "حسابات الشهر", "finIncome": "الاشتراكات المدفوعة", "finCoaches": "أجور المدربين", "finNoCoaches": "مفيش مدربين.", "finPct": "{r}% من {s}", "finHour": "{h} ساعة × {r} ({n} حصة)", "finFixed": "مبلغ ثابت", "finNoPay": "الأجر مش متحدد (افتح بياناته من المستخدمين)", "finAdmin": "الإدارة", "finCosts": "مصاريف تانية", "finAds": "الحملة الإعلانية", "finComms": "أجر مسؤول التواصل", "finOther": "مصاريف أخرى", "finNet": "صافي دخل الأكاديمية", "finHow": "الصافي = الاشتراكات المدفوعة − أجور المدربين − الإعلانات − مسؤول التواصل − المصاريف الأخرى. الأجر بالساعة محسوب من الحصص اللي المدرب سجّلها في الشهر.", "finCopy": "انسخ الحسابات", "adCoachMe": "الإدارة كمان مدرب", "adCoachMeSub": "فعّل أدوات المدرب لحسابك: مجموعات، حضور، وواجبات. وبعدها تقدر تحط نفسك مدرب لأي مجموعة.", "adCoachMeOn": "حسابك شغال كمدرب كمان. اختار نفسك مدرب للمجموعة من «المجموعات».", "adCoachMeTurn": "فعّل", "adCoachMeYes": "مفعّل", "bcNoSol": "مفيش حل مكتوب", "bcEngSuggest": "المحرك بيقترح:", "commTitle": "المجتمع", "commSub": "اللاعيبة والأصدقاء والرسائل", "commPlayers": "اللاعيبة", "commFriends": "الأصدقاء", "commSearch": "دوّر على اسم لاعب", "profTitle": "البروفايل", "profPrivateShort": "مقفول", "profPlaying": "بيلعب دلوقتي", "profOnline": "أونلاين", "profSeen": "آخر ظهور {d}", "profJoined": "عضو من {d}", "profFriendReq": "طلب صداقة", "profIsPublic": "بروفايلي مفتوح للكل", "profIsPrivate": "بروفايلي مقفول", "profPrivacy": "خصوصية البروفايل", "profPrivacyHow": "البروفايل المقفول بيظهر فيه اسمك وصورتك وزرار طلب الصداقة بس. نتايجك ومبارياتك وإحصائياتك مش بيشوفها غير إنت والإدارة والمدربين. وزرار «اتفرج» بيفضل يظهر وإنت بتلعب.", "profLocked": "البروفايل ده مقفول. صاحبه مش عايز يعرض نتايجه ومبارياته.", "profOnlineR": "تصنيف اللعب", "profKabuki": "تصنيف الكابوكي", "profStats": "الإحصائيات", "profGames": "آخر المباريات", "profNoGames": "مفيش مباريات أونلاين لسه.", "profVs": "ضد {n}", "profNoReplay": "المباراة دي مينفعش تتفتح على رقعة التحليل.", "inboxTitle": "الرسائل", "inboxSub": "رسائلك مع اللاعيبة والمدربين والإدارة.", "inboxSubShort": "ابعت واستقبل رسائل", "inboxUnreadN": "{n} رسالة جديدة", "inboxNone": "مفيش رسائل لسه. افتح بروفايل أي لاعب ودوس «رسالة».", "inboxSend": "رسالة", "inboxWrite": "اكتب رسالتك…", "inboxYou": "إنت", "inboxStart": "ابدأ الكلام مع {n}", "inboxNew": "رسالة جديدة من {n}", "repTitle": "إبلاغ", "repAbout": "إبلاغ عن {n}", "repHow": "البلاغ بيوصل للإدارة بس، والشخص مش بيعرف مين بلّغ.", "repHint": "احكي حصل إيه (اختياري)", "rep_abuse": "إساءة", "rep_cheat": "غش", "rep_spam": "إزعاج", "rep_other": "سبب تاني", "repSend": "ابعت البلاغ", "repSent": "البلاغ وصل للإدارة. شكرًا.", "repNone": "مفيش بلاغات.", "repFrom": "من {n}", "repDone": "اتعامل معاه", "adTab_flags": "البلاغات", "smTitle": "سيمولتانيه (Simul)", "smRule": "لاعب واحد (غالبًا المدرب) بيلعب ضد كذا لاعب في نفس الوقت، كل واحد على رقعة. المضيف بيتنقل بين الرقع ويلعب نقلته في كل واحدة.", "smOpen": "السيمولات", "smNew": "اعمل سيمول", "smCreate": "اعمل السيمول", "smHostColor": "لون المضيف", "smMax": "أقصى عدد لاعيبة", "smBy": "سيمول {n}", "smPlayersN": "{n} من {m} لاعب", "smOpenSt": "مفتوح للتسجيل", "smLive": "شغال", "smDone": "خلص", "smNobody": "محدش سجّل لسه.", "smStart": "ابدأ السيمول", "smCancel": "إلغاء السيمول", "cfSimul": "تلغي السيمول؟", "smJoin": "سجّلني", "smHostHow": "لما اللاعيبة يسجلوا دوس «ابدأ السيمول». هتشوف كل الرقع، والرقعة اللي مستنياك بتنوّر.", "smWaitHow": "أول ما المضيف يبدأ، ماتشك هيفتح لوحده.", "smYourDone": "ماتشك في السيمول خلص.", "smWaitingN": "{n} رقعة مستنياك", "smAllMoved": "لعبت في كل الرقع، استنى ردودهم", "smNone": "مفيش سيمولات دلوقتي.", "smGone": "السيمول ده اتلغى.", "histLangs": "لغة الفيلم", "clkTitle": "ساعة الشطرنج", "clkSub": "ساعة للماتشات على الرقعة", "clkPause": "إيقاف مؤقت", "clkReset": "من الأول", "clkResetQ": "ترجّع الساعة من الأول؟", "clkSettings": "إعدادات الساعة", "clkSound": "الصوت", "clkMoves": "{n} نقلة", "clkDelayS": "تأخير {s} ث", "clkInc": "زيادة بعد كل نقلة", "clkDelay": "تأخير (Delay)", "clkAfter": "الثواني الإضافية", "clkOdds": "وقت مختلف لكل لاعب", "clkBlackTime": "وقت الأسود", "clkApply": "تمام", "lfmBtn": "🎓 اتعلم من أخطائك ({n})", "lfmTitle": "اتعلم من أخطائك", "lfmN": "غلطة {i} من {n}", "lfmFind": "هنا لعبت {m}. لاقي نقلة أحسن لـ{c}!", "lfmShow": "وريني الحل", "lfmSkip": "تخطّي", "lfmNext": "اللي بعده", "lfmFinish": "خلصت", "lfmBestWas": "أحسن نقلة: {m}", "lfmChecking": "المحرك بيشوف نقلتك…", "lfmNo": "{m} مش أحسن حاجة. جرّب تاني!", "lfmYes": "برافو! {m} نقلة ممتازة.", "lfmDone": "خلصت! لقيت {k} من {n} من أول مرة.", "phTitle": "موقف من صورة", "phReading": "بقرا الصورة…", "phNoBoard": "ملقيتش رقعة في الصورة.", "phTips": "استخدم لقطة شاشة لرقعة من تطبيق أو موقع (زي Lichess أو chess.com)، ويُفضّل تقصّها على الرقعة بس.", "phPicture": "الصورة", "phRead": "اللي قريته", "phCheck": "قارن الرقعتين. لو فيه قطعة غلط، دوس «عدّل» وصلّحها.", "phWhiteMove": "الدور على الأبيض", "phBlackMove": "الدور على الأسود", "phFlip": "اقلب", "phEdit": "عدّل", "phAnalyse": "حلّل", "phIllegal": "الموقف ناقص (مثلًا ملك مش ظاهر). صلّحه في المحرر.", "phBad": "مقدرتش أفتح الصورة.", "mkTitle": "المتجر", "mkSub": "رقع، ساعات، كتب، ومنتجات الأكاديمية", "mkSearch": "دوّر على منتج", "mkAll": "الكل", "mkBoards": "رقع وقطع", "mkClocks": "ساعات", "mkBooks": "كتب", "mkClothes": "ملابس", "mkCourses": "كورسات", "mkOther": "حاجات تانية", "mkAdd": "أضف منتج", "mkOrders": "الطلبات", "mkSettings": "إعدادات المتجر", "mkNone": "مفيش منتجات هنا لسه.", "mkEGP": "ج.م", "mkSoldBy": "البائع: {n}", "mkOrder": "اطلب", "mkContact": "كلم البائع", "mkWaText": "السلام عليكم، عايز أسأل عن «{p}» من متجر Hashem Chess Puzzle.", "mkSpecs": "المواصفات", "mkDesc": "الوصف", "mkName": "اسم المنتج", "mkPrice": "السعر", "mkOld": "السعر قبل الخصم (اختياري)", "mkCat": "القسم", "mkAddSpec": "أضف مواصفة", "mkSpecK": "مثلًا: المقاس", "mkSpecV": "مثلًا: 50 × 50 سم", "mkPhone": "رقم واتساب للتواصل (اختياري)", "mkAddPhoto": "صورة", "mkNeed": "اكتب اسم المنتج وسعره.", "mkFeeNote": "الأكاديمية بتاخد {p}% من كل بيعة بتتم من المتجر.", "cfMkDel": "تمسح المنتج ده؟", "mkQty": "الكمية", "mkOrderHint": "ملاحظة للبائع (العنوان، المقاس…)", "mkOrderHow": "الطلب بيوصل للبائع ورسالة في الـ Inbox، وهو بيتواصل معاك للدفع والتوصيل.", "mkSendOrder": "ابعت الطلب", "mkOrderMsg": "طلب جديد: {p} × {q} = {s}", "mkOrdered": "الطلب وصل للبائع", "mkNoOrders": "مفيش طلبات.", "mkBuyer": "المشتري: {n}", "mkFee": "عمولة {a}", "mkFeeSum": "عمولة الأكاديمية: {a} من طلبات خلصت، و{b} من طلبات لسه.", "mkStNew": "جديد", "mkStDone": "اتباع ✓", "mkStCancel": "اتلغى", "mkCommission": "عمولة الأكاديمية من كل بيعة (%)", "mkCommissionHow": "بتتحسب على طلبات البائعين التانيين (مش منتجات الأكاديمية)، وبتظهرلك في «الطلبات».", "mkSellers": "مين يقدر يعرض منتجات", "mkSellersHow": "علّم على الحسابات اللي تسمحلها تعرض منتجاتها في المتجر.", "subTitle": "الاشتراك الشهري", "subSub": "ادفع بانستا باي أو محفظة، وحسابك يتفعل لوحده", "subActive": "مشترك لحد {d} ⭐", "subOff": "الاشتراك مش متاح دلوقتي.", "subStudentWhat": "اشتراك الأكاديمية الشهري: {p}", "subVisitorWhat": "اشتراك شهري ({p}) بيفتحلك مدرسة القطع وفيلم تاريخ الشطرنج ومميزات أكتر.", "subStart": "اشترك ({p})", "subSend": "حوّل المبلغ ده بالظبط", "subExact": "مهم: حوّل المبلغ بالقروش زي ما هو، علشان نعرف إن التحويل ده بتاعك.", "subWallet": "محفظة إلكترونية", "subAuto": "أول ما التحويل يوصل، حسابك بيتفعل لوحده خلال دقايق.", "subCheck": "اتأكد من التفعيل", "adTab_pay": "الاشتراكات", "payOn": "افتح الاشتراكات", "payPriceStudent": "سعر المتدرب (شهريًا)", "payPriceVisitor": "سعر الزائر (شهريًا)", "payHow": "كل طلب اشتراك بياخد مبلغ مميز بالقروش (زي 200.37). لما التحويل يوصل، موبايلك بيقرا الإشعار ويفعّل الحساب لوحده.", "payPhone": "موبايل الإدارة بيقرا إشعارات الدفع", "payPhoneHow": "دوس «اسمح» واختار Hashem Chess Puzzle في «الوصول للإشعارات». التطبيق بيقرا بس إشعارات استلام الفلوس من انستا باي والمحافظ والبنوك، ومش بيحفظ أي حاجة تانية.", "payPhoneNeedApp": "كل طلب ليه مبلغ مختلف بالقروش، فلما توصلك فلوس بنفس المبلغ دوس «تم الدفع» جنب الطلب والحساب يتفعّل على طول.", "payAllow": "اسمح", "payReqs": "طلبات الاشتراك", "payNone": "مفيش طلبات.", "payMark": "اتدفع ✓", "payDone": "اتفعل اشتراك {n}", "sub_student": "متدرب", "sub_visitor": "زائر", "payBy_auto": "أوتوماتيك", "payBy_hand": "يدوي"}, "en": {"tcgBullet": "Bullet", "tcgBlitz": "Blitz", "tcgRapid": "Rapid", "tcgClassical": "Classical", "tcgNone": "No clock", "duelLost": "{n} won", "watching": "Watching", "watchGame": "Watch", "tourEdit": "Edit tournament", "tourSaved": "Changes saved", "tourGo": "Your game has started!", "tourStartedN": "“{n}” has started: play your game", "koTable": "Knockout bracket", "koFinal": "Final", "koSemi": "Semi-final", "byNoShow": "did not make the first move in time (forfeit)", "mbTitle": "Trainee details", "mbCoachTitle": "Coach details", "mbEdit": "Edit", "mbLevel": "Level", "mbAge": "Age", "mbYears": "{n} years", "mbBirth": "Date of birth", "mbParent": "Parent’s phone", "mbParentHow": "The parent’s phone shows only when the trainee is under 18.", "mbPhone": "Trainee’s phone", "mbNotes": "Notes", "lvBeginner": "Beginner", "lvBasic": "Basic", "lvInter": "Intermediate", "lvAdvanced": "Advanced", "lvExpert": "Expert / tournaments", "mbPay": "Coach pay", "payT_pct": "Share of fees", "payT_hour": "Per hour", "payT_fixed": "Fixed amount", "payR_pct": "% of his students’ paid fees", "payR_hour": "Pay per hour", "payR_fixed": "Amount per month", "pay_pct": "{r}% of fees", "pay_hour": "{r} per hour", "pay_fixed": "{r} a month", "mbLen": "Class length (hours)", "mbLib": "Library access", "mbLibHow": "Without extra access a coach sees only the homework sent to his students and his own files. You can open certain folders or the whole library to him.", "mbLibAll": "The whole library", "mbLibSome": "{n} folders", "mbLibSent": "Only what was sent to his students", "mbLibEdit": "Edit files", "mbLibEditLong": "May edit the files he sees (name, folder, solutions)", "mbNoFolders": "No folders in the library yet.", "finTitle": "The month’s accounts", "finIncome": "Fees collected", "finCoaches": "Coaches’ pay", "finNoCoaches": "No coaches.", "finPct": "{r}% of {s}", "finHour": "{h} h × {r} ({n} classes)", "finFixed": "Fixed amount", "finNoPay": "Pay not set (open his details under Users)", "finAdmin": "The academy", "finCosts": "Other costs", "finAds": "Ad campaign", "finComms": "Communications officer", "finOther": "Other", "finNet": "Academy net income", "finHow": "Net = fees collected − coaches’ pay − ads − communications − other. Hourly pay counts the classes the coach recorded this month.", "finCopy": "Copy the accounts", "adCoachMe": "The academy also coaches", "adCoachMeSub": "Turn on the coach tools for your account: groups, attendance and homework. Then pick yourself as the coach of any group.", "adCoachMeOn": "Your account also works as a coach. Pick yourself as a group’s coach under Groups.", "adCoachMeTurn": "Turn on", "adCoachMeYes": "On", "bcNoSol": "no solution written", "bcEngSuggest": "The engine suggests:", "commTitle": "Community", "commSub": "Players, friends and messages", "commPlayers": "Players", "commFriends": "Friends", "commSearch": "Search a player’s name", "profTitle": "Profile", "profPrivateShort": "Private", "profPlaying": "Playing now", "profOnline": "Online", "profSeen": "Last seen {d}", "profJoined": "Joined {d}", "profFriendReq": "Friend request", "profIsPublic": "My profile is public", "profIsPrivate": "My profile is private", "profPrivacy": "Profile privacy", "profPrivacyHow": "A private profile shows only your name, photo and the friend-request button. Your results, games and stats are seen only by you, the academy and the coaches. The Watch button still shows while you play.", "profLocked": "This profile is private. Its owner does not show results and games.", "profOnlineR": "Play rating", "profKabuki": "Kabuki rating", "profStats": "Stats", "profGames": "Recent games", "profNoGames": "No online games yet.", "profVs": "vs {n}", "profNoReplay": "This game cannot be opened on the analysis board.", "inboxTitle": "Inbox", "inboxSub": "Your messages with players, coaches and the academy.", "inboxSubShort": "Send and receive messages", "inboxUnreadN": "{n} new messages", "inboxNone": "No messages yet. Open a player’s profile and tap Message.", "inboxSend": "Message", "inboxWrite": "Write a message…", "inboxYou": "You", "inboxStart": "Start a conversation with {n}", "inboxNew": "New message from {n}", "repTitle": "Report", "repAbout": "Report {n}", "repHow": "The report goes only to the academy; the person does not know who reported.", "repHint": "What happened? (optional)", "rep_abuse": "Abuse", "rep_cheat": "Cheating", "rep_spam": "Spam", "rep_other": "Other", "repSend": "Send report", "repSent": "The report reached the academy. Thank you.", "repNone": "No reports.", "repFrom": "from {n}", "repDone": "Handled", "adTab_flags": "Reports", "smTitle": "Simul", "smRule": "One player (usually the coach) plays several opponents at once, one board each. The host moves from board to board.", "smOpen": "Simuls", "smNew": "New simul", "smCreate": "Create simul", "smHostColor": "Host’s colour", "smMax": "Max players", "smBy": "{n}’s simul", "smPlayersN": "{n} of {m} players", "smOpenSt": "Open", "smLive": "Live", "smDone": "Finished", "smNobody": "Nobody has joined yet.", "smStart": "Start the simul", "smCancel": "Cancel the simul", "cfSimul": "Cancel this simul?", "smJoin": "Join", "smHostHow": "When players have joined, tap Start. You will see every board; the boards waiting for you light up.", "smWaitHow": "When the host starts, your game opens by itself.", "smYourDone": "Your simul game is over.", "smWaitingN": "{n} boards are waiting for you", "smAllMoved": "You moved on every board; wait for replies", "smNone": "No simuls right now.", "smGone": "This simul was cancelled.", "histLangs": "Film language", "clkTitle": "Chess clock", "clkSub": "A clock for over-the-board games", "clkPause": "Pause", "clkReset": "Reset", "clkResetQ": "Reset the clock?", "clkSettings": "Clock settings", "clkSound": "Sound", "clkMoves": "{n} moves", "clkDelayS": "delay {s}s", "clkInc": "Increment", "clkDelay": "Delay", "clkAfter": "Extra seconds", "clkOdds": "Different time for each player", "clkBlackTime": "Black’s time", "clkApply": "Done", "lfmBtn": "Learn from your mistakes ({n})", "lfmTitle": "Learn from your mistakes", "lfmN": "Mistake {i} of {n}", "lfmFind": "Here you played {m}. Find a better move for {c}!", "lfmShow": "Show me", "lfmSkip": "Skip", "lfmNext": "Next", "lfmFinish": "Finish", "lfmBestWas": "Best move: {m}", "lfmChecking": "The engine is checking your move…", "lfmNo": "{m} is not best. Try again!", "lfmYes": "Well done! {m} is a great move.", "lfmDone": "Done! You found {k} of {n} on the first try.", "phTitle": "Position from a picture", "phReading": "Reading the picture…", "phNoBoard": "No board found in the picture.", "phTips": "Use a screenshot of a board from an app or site (like Lichess or chess.com), ideally cropped to the board.", "phPicture": "Picture", "phRead": "What I read", "phCheck": "Compare both boards. If a piece is wrong, tap Edit and fix it.", "phWhiteMove": "White to move", "phBlackMove": "Black to move", "phFlip": "Flip", "phEdit": "Edit", "phAnalyse": "Analyse", "phIllegal": "The position is incomplete (e.g. a missing king). Fix it in the editor.", "phBad": "Could not open the picture.", "mkTitle": "Market", "mkSub": "Boards, clocks, books and academy products", "mkSearch": "Search products", "mkAll": "All", "mkBoards": "Boards & pieces", "mkClocks": "Clocks", "mkBooks": "Books", "mkClothes": "Clothes", "mkCourses": "Courses", "mkOther": "Other", "mkAdd": "Add product", "mkOrders": "Orders", "mkSettings": "Market settings", "mkNone": "No products here yet.", "mkEGP": "EGP", "mkSoldBy": "Sold by {n}", "mkOrder": "Order", "mkContact": "Contact seller", "mkWaText": "Hello, I’d like to ask about “{p}” from the Hashem Chess Puzzle market.", "mkSpecs": "Specifications", "mkDesc": "Description", "mkName": "Product name", "mkPrice": "Price", "mkOld": "Price before discount (optional)", "mkCat": "Category", "mkAddSpec": "Add a spec", "mkSpecK": "e.g. Size", "mkSpecV": "e.g. 50 × 50 cm", "mkPhone": "WhatsApp number (optional)", "mkAddPhoto": "Photo", "mkNeed": "Write the product’s name and price.", "mkFeeNote": "The academy takes {p}% of every sale made through the market.", "cfMkDel": "Delete this product?", "mkQty": "Quantity", "mkOrderHint": "A note for the seller (address, size…)", "mkOrderHow": "The order and a message reach the seller, who contacts you about payment and delivery.", "mkSendOrder": "Send order", "mkOrderMsg": "New order: {p} × {q} = {s}", "mkOrdered": "The order reached the seller", "mkNoOrders": "No orders.", "mkBuyer": "Buyer: {n}", "mkFee": "fee {a}", "mkFeeSum": "Academy commission: {a} from completed orders, {b} pending.", "mkStNew": "New", "mkStDone": "Sold ✓", "mkStCancel": "Cancelled", "mkCommission": "Academy commission per sale (%)", "mkCommissionHow": "Counted on other sellers’ orders (not the academy’s own products) and shown under Orders.", "mkSellers": "Who may sell", "mkSellersHow": "Tick the accounts allowed to show their products in the market.", "subTitle": "Monthly subscription", "subSub": "Pay by InstaPay or a wallet; your account switches on by itself", "subActive": "Subscribed until {d} ⭐", "subOff": "Subscriptions are not open right now.", "subStudentWhat": "The academy’s monthly fee: {p}", "subVisitorWhat": "A monthly subscription ({p}) opens Piece School, the chess-history film and more.", "subStart": "Subscribe ({p})", "subSend": "Send exactly this amount", "subExact": "Important: send the exact amount, piasters included, so we know the transfer is yours.", "subWallet": "Mobile wallet", "subAuto": "As soon as the transfer arrives, your account switches on within minutes.", "subCheck": "Check activation", "adTab_pay": "Subscriptions", "payOn": "Open subscriptions", "payPriceStudent": "Student price (monthly)", "payPriceVisitor": "Visitor price (monthly)", "payHow": "Each request gets its own amount with piasters (e.g. 200.37). When the money arrives, your phone reads the notification and switches the account on.", "payPhone": "The academy’s phone reads payment notifications", "payPhoneHow": "Tap Allow and pick Hashem Chess Puzzle under Notification access. The app only reads money-received notifications from InstaPay, wallets and banks, and keeps nothing else.", "payPhoneNeedApp": "Each request has its own amount down to the piaster, so when that exact amount arrives, tap “Paid” next to the request and the account is switched on at once.", "payAllow": "Allow", "payReqs": "Subscription requests", "payNone": "No requests.", "payMark": "Mark paid ✓", "payDone": "Subscription on for {n}", "sub_student": "Student", "sub_visitor": "Visitor", "payBy_auto": "automatic", "payBy_hand": "by hand"}, "fr": {"tcgBullet": "Bullet", "tcgBlitz": "Blitz", "tcgRapid": "Rapide", "tcgClassical": "Classique", "tcgNone": "Sans pendule", "duelLost": "{n} a gagné", "watching": "Tu regardes", "watchGame": "Regarder", "tourEdit": "Modifier le tournoi", "tourSaved": "Modifications enregistrées", "tourGo": "Ta partie commence !", "tourStartedN": "« {n} » a commencé : joue ta partie", "koTable": "Tableau à élimination", "koFinal": "Finale", "koSemi": "Demi-finale", "byNoShow": "n’a pas joué le premier coup à temps (forfait)", "mbTitle": "Fiche de l’élève", "mbCoachTitle": "Fiche de l’entraîneur", "mbEdit": "Modifier", "mbLevel": "Niveau", "mbAge": "Âge", "mbYears": "{n} ans", "mbBirth": "Date de naissance", "mbParent": "Téléphone du parent", "mbParentHow": "Le téléphone du parent n’apparaît que si l’élève a moins de 18 ans.", "mbPhone": "Téléphone de l’élève", "mbNotes": "Notes", "lvBeginner": "Débutant", "lvBasic": "Élémentaire", "lvInter": "Intermédiaire", "lvAdvanced": "Avancé", "lvExpert": "Expert / tournois", "mbPay": "Rémunération", "payT_pct": "Part des cotisations", "payT_hour": "À l’heure", "payT_fixed": "Montant fixe", "payR_pct": "% des cotisations payées de ses élèves", "payR_hour": "Tarif horaire", "payR_fixed": "Montant par mois", "pay_pct": "{r}% des cotisations", "pay_hour": "{r} de l’heure", "pay_fixed": "{r} par mois", "mbLen": "Durée du cours (heures)", "mbLib": "Accès à la bibliothèque", "mbLibHow": "Sans accès supplémentaire, l’entraîneur ne voit que les devoirs envoyés à ses élèves et ses propres fichiers. Tu peux lui ouvrir certains dossiers ou toute la bibliothèque.", "mbLibAll": "Toute la bibliothèque", "mbLibSome": "{n} dossiers", "mbLibSent": "Seulement ce qui a été envoyé à ses élèves", "mbLibEdit": "Modifier les fichiers", "mbLibEditLong": "Peut modifier les fichiers qu’il voit (nom, dossier, solutions)", "mbNoFolders": "Pas encore de dossiers dans la bibliothèque.", "finTitle": "Comptes du mois", "finIncome": "Cotisations encaissées", "finCoaches": "Rémunération des entraîneurs", "finNoCoaches": "Aucun entraîneur.", "finPct": "{r}% de {s}", "finHour": "{h} h × {r} ({n} cours)", "finFixed": "Montant fixe", "finNoPay": "Rémunération non définie (ouvre sa fiche dans Utilisateurs)", "finAdmin": "L’académie", "finCosts": "Autres frais", "finAds": "Campagne publicitaire", "finComms": "Chargé de communication", "finOther": "Autres", "finNet": "Revenu net de l’académie", "finHow": "Net = cotisations encaissées − entraîneurs − publicité − communication − autres. Le tarif horaire compte les cours enregistrés ce mois.", "finCopy": "Copier les comptes", "adCoachMe": "L’académie entraîne aussi", "adCoachMeSub": "Active les outils d’entraîneur pour ton compte : groupes, présences, devoirs. Puis choisis-toi comme entraîneur d’un groupe.", "adCoachMeOn": "Ton compte est aussi entraîneur. Choisis-toi comme entraîneur d’un groupe dans Groupes.", "adCoachMeTurn": "Activer", "adCoachMeYes": "Activé", "bcNoSol": "pas de solution écrite", "bcEngSuggest": "Le moteur propose :", "commTitle": "Communauté", "commSub": "Joueurs, amis et messages", "commPlayers": "Joueurs", "commFriends": "Amis", "commSearch": "Chercher un joueur", "profTitle": "Profil", "profPrivateShort": "Privé", "profPlaying": "En train de jouer", "profOnline": "En ligne", "profSeen": "Vu {d}", "profJoined": "Membre depuis {d}", "profFriendReq": "Demande d’ami", "profIsPublic": "Mon profil est public", "profIsPrivate": "Mon profil est privé", "profPrivacy": "Confidentialité du profil", "profPrivacyHow": "Un profil privé ne montre que ton nom, ta photo et le bouton d’ami. Tes résultats, parties et stats ne sont vus que par toi, l’académie et les entraîneurs. Le bouton Regarder reste visible quand tu joues.", "profLocked": "Ce profil est privé. Son propriétaire ne montre pas ses résultats ni ses parties.", "profOnlineR": "Classement de jeu", "profKabuki": "Classement Kabuki", "profStats": "Statistiques", "profGames": "Parties récentes", "profNoGames": "Pas encore de parties en ligne.", "profVs": "contre {n}", "profNoReplay": "Cette partie ne peut pas s’ouvrir sur l’échiquier d’analyse.", "inboxTitle": "Messages", "inboxSub": "Tes messages avec les joueurs, les entraîneurs et l’académie.", "inboxSubShort": "Envoyer et recevoir", "inboxUnreadN": "{n} nouveaux messages", "inboxNone": "Pas encore de messages. Ouvre le profil d’un joueur et appuie sur Message.", "inboxSend": "Message", "inboxWrite": "Écris un message…", "inboxYou": "Toi", "inboxStart": "Commence la conversation avec {n}", "inboxNew": "Nouveau message de {n}", "repTitle": "Signaler", "repAbout": "Signaler {n}", "repHow": "Le signalement va seulement à l’académie ; la personne ne sait pas qui l’a envoyé.", "repHint": "Que s’est-il passé ? (facultatif)", "rep_abuse": "Insultes", "rep_cheat": "Triche", "rep_spam": "Spam", "rep_other": "Autre", "repSend": "Envoyer", "repSent": "Le signalement est arrivé à l’académie. Merci.", "repNone": "Aucun signalement.", "repFrom": "de {n}", "repDone": "Traité", "adTab_flags": "Signalements", "smTitle": "Simultanée", "smRule": "Un joueur (souvent l’entraîneur) affronte plusieurs adversaires en même temps, un échiquier chacun. L’hôte passe d’un échiquier à l’autre.", "smOpen": "Simultanées", "smNew": "Nouvelle simultanée", "smCreate": "Créer", "smHostColor": "Couleur de l’hôte", "smMax": "Joueurs max", "smBy": "Simultanée de {n}", "smPlayersN": "{n} sur {m} joueurs", "smOpenSt": "Inscriptions ouvertes", "smLive": "En cours", "smDone": "Terminée", "smNobody": "Personne n’a encore rejoint.", "smStart": "Démarrer", "smCancel": "Annuler", "cfSimul": "Annuler cette simultanée ?", "smJoin": "Rejoindre", "smHostHow": "Quand les joueurs ont rejoint, appuie sur Démarrer. Tu verras tous les échiquiers ; ceux qui t’attendent s’allument.", "smWaitHow": "Quand l’hôte démarre, ta partie s’ouvre toute seule.", "smYourDone": "Ta partie est terminée.", "smWaitingN": "{n} échiquiers t’attendent", "smAllMoved": "Tu as joué partout ; attends les réponses", "smNone": "Pas de simultanée en ce moment.", "smGone": "Cette simultanée a été annulée.", "histLangs": "Langue du film", "clkTitle": "Pendule d’échecs", "clkSub": "Une pendule pour l’échiquier", "clkPause": "Pause", "clkReset": "Réinitialiser", "clkResetQ": "Réinitialiser la pendule ?", "clkSettings": "Réglages", "clkSound": "Son", "clkMoves": "{n} coups", "clkDelayS": "délai {s} s", "clkInc": "Incrément", "clkDelay": "Délai", "clkAfter": "Secondes en plus", "clkOdds": "Temps différent par joueur", "clkBlackTime": "Temps des Noirs", "clkApply": "OK", "lfmBtn": "Apprends de tes erreurs ({n})", "lfmTitle": "Apprends de tes erreurs", "lfmN": "Erreur {i} sur {n}", "lfmFind": "Ici tu as joué {m}. Trouve un meilleur coup pour les {c} !", "lfmShow": "Montre-moi", "lfmSkip": "Passer", "lfmNext": "Suivant", "lfmFinish": "Terminer", "lfmBestWas": "Meilleur coup : {m}", "lfmChecking": "Le moteur vérifie ton coup…", "lfmNo": "{m} n’est pas le meilleur. Réessaie !", "lfmYes": "Bravo ! {m} est un excellent coup.", "lfmDone": "Fini ! Tu en as trouvé {k} sur {n} du premier coup.", "phTitle": "Position depuis une image", "phReading": "Lecture de l’image…", "phNoBoard": "Aucun échiquier trouvé dans l’image.", "phTips": "Utilise une capture d’écran d’un échiquier (Lichess, chess.com…), de préférence recadrée.", "phPicture": "Image", "phRead": "Ce que j’ai lu", "phCheck": "Compare les deux. Si une pièce est fausse, touche Modifier.", "phWhiteMove": "Trait aux Blancs", "phBlackMove": "Trait aux Noirs", "phFlip": "Retourner", "phEdit": "Modifier", "phAnalyse": "Analyser", "phIllegal": "Position incomplète (roi manquant ?). Corrige-la dans l’éditeur.", "phBad": "Impossible d’ouvrir l’image.", "mkTitle": "Boutique", "mkSub": "Échiquiers, pendules, livres et produits", "mkSearch": "Chercher un produit", "mkAll": "Tout", "mkBoards": "Échiquiers & pièces", "mkClocks": "Pendules", "mkBooks": "Livres", "mkClothes": "Vêtements", "mkCourses": "Cours", "mkOther": "Autres", "mkAdd": "Ajouter un produit", "mkOrders": "Commandes", "mkSettings": "Réglages boutique", "mkNone": "Pas encore de produits.", "mkEGP": "EGP", "mkSoldBy": "Vendu par {n}", "mkOrder": "Commander", "mkContact": "Contacter le vendeur", "mkWaText": "Bonjour, je voudrais des infos sur « {p} ».", "mkSpecs": "Caractéristiques", "mkDesc": "Description", "mkName": "Nom du produit", "mkPrice": "Prix", "mkOld": "Prix avant remise (facultatif)", "mkCat": "Catégorie", "mkAddSpec": "Ajouter", "mkSpecK": "ex. Taille", "mkSpecV": "ex. 50 × 50 cm", "mkPhone": "Numéro WhatsApp (facultatif)", "mkAddPhoto": "Photo", "mkNeed": "Indique le nom et le prix.", "mkFeeNote": "L’académie prend {p} % de chaque vente.", "cfMkDel": "Supprimer ce produit ?", "mkQty": "Quantité", "mkOrderHint": "Note pour le vendeur (adresse, taille…)", "mkOrderHow": "La commande et un message arrivent au vendeur, qui te contacte pour le paiement et la livraison.", "mkSendOrder": "Envoyer", "mkOrderMsg": "Nouvelle commande : {p} × {q} = {s}", "mkOrdered": "Commande envoyée", "mkNoOrders": "Aucune commande.", "mkBuyer": "Acheteur : {n}", "mkFee": "commission {a}", "mkFeeSum": "Commission : {a} (terminées), {b} (en cours).", "mkStNew": "Nouvelle", "mkStDone": "Vendue ✓", "mkStCancel": "Annulée", "mkCommission": "Commission par vente (%)", "mkCommissionHow": "Calculée sur les commandes des autres vendeurs, visible dans Commandes.", "mkSellers": "Qui peut vendre", "mkSellersHow": "Coche les comptes autorisés à vendre.", "subTitle": "Abonnement mensuel", "subSub": "Paie par InstaPay ou portefeuille ; activation automatique", "subActive": "Abonné jusqu’au {d} ⭐", "subOff": "Abonnements fermés pour le moment.", "subStudentWhat": "Cotisation mensuelle : {p}", "subVisitorWhat": "Un abonnement mensuel ({p}) ouvre l’École des pièces, le film et plus.", "subStart": "S’abonner ({p})", "subSend": "Envoie exactement ce montant", "subExact": "Important : envoie le montant exact, centimes compris.", "subWallet": "Portefeuille mobile", "subAuto": "Dès réception, ton compte s’active en quelques minutes.", "subCheck": "Vérifier", "adTab_pay": "Abonnements", "payOn": "Ouvrir les abonnements", "payPriceStudent": "Prix élève (mensuel)", "payPriceVisitor": "Prix visiteur (mensuel)", "payHow": "Chaque demande a son propre montant (ex. 200,37). À réception, ton téléphone lit la notification et active le compte.", "payPhone": "Le téléphone de l’académie lit les notifications de paiement", "payPhoneHow": "Touche Autoriser et choisis Hashem Chess Puzzle dans « Accès aux notifications ». L’app ne lit que les notifications de réception d’argent.", "payPhoneNeedApp": "Chaque demande a son propre montant au centime près : quand ce montant arrive, touche « Payé » à côté de la demande et le compte s’active aussitôt.", "payAllow": "Autoriser", "payReqs": "Demandes", "payNone": "Aucune demande.", "payMark": "Marquer payé ✓", "payDone": "Abonnement activé pour {n}", "sub_student": "Élève", "sub_visitor": "Visiteur", "payBy_auto": "automatique", "payBy_hand": "manuel"}});/*S35END*/
   /*S352*/(function (X) { ['ar', 'en', 'fr'].forEach(function (l) { for (var k in X[l]) STR[l][k] = X[l][k]; }); })({"ar": {"adSearch": "دوّر بالاسم أو الإيميل في كل الحسابات", "adManage": "إدارة الحساب", "adTab_fees": "الحسابات", "adTab_pay": "اشتراكات التطبيق", "clkExit": "خروج", "mkBuyerSees": "ده منتجك. المشتري بيشوف الأزرار دي:", "mkOrderWa": "اطلب على واتساب", "mkWaOrder": "السلام عليكم، عايز أطلب: {p}\nالكمية: {q}\nالسعر: {s}\nالاسم: {n}\n(من متجر تطبيق Hashem Chess Puzzle)", "shelfTitle": "مدرسة القطع وتاريخ الشطرنج", "shelfFilm": "فيلم كرتون", "shelfAll": "الكل", "shelfLockedT": "لطلاب الأكاديمية", "shelfLocked": "الدروس دي لطلاب الأكاديمية بس 🔒", "shelfJoin": "انضم للأكاديمية", "shelfJoinText": "السلام عليكم، عايز أعرف تفاصيل الانضمام للأكاديمية"}, "en": {"adSearch": "Search every account by name or e-mail", "adManage": "Manage account", "adTab_fees": "Accounts", "adTab_pay": "App subscriptions", "clkExit": "Exit", "mkBuyerSees": "This is your product. Buyers see these buttons:", "mkOrderWa": "Order on WhatsApp", "mkWaOrder": "Hello, I'd like to order: {p}\nQuantity: {q}\nPrice: {s}\nName: {n}\n(from the Hashem Chess Puzzle app store)", "shelfTitle": "Piece School and the history of chess", "shelfFilm": "Cartoon film", "shelfAll": "All", "shelfLockedT": "For academy students", "shelfLocked": "These lessons are for academy students only 🔒", "shelfJoin": "Join the academy", "shelfJoinText": "Hello, I'd like to know how to join the academy"}, "fr": {"adSearch": "Chercher un compte par nom ou e-mail", "adManage": "Gérer le compte", "adTab_fees": "Comptes", "adTab_pay": "Abonnements à l’app", "clkExit": "Quitter", "mkBuyerSees": "C’est ton produit. Les acheteurs voient ces boutons :", "mkOrderWa": "Commander sur WhatsApp", "mkWaOrder": "Bonjour, je voudrais commander : {p}\nQuantité : {q}\nPrix : {s}\nNom : {n}\n(depuis la boutique de l’app Hashem Chess Puzzle)", "shelfTitle": "L’école des pièces et l’histoire des échecs", "shelfFilm": "Dessin animé", "shelfAll": "Tout", "shelfLockedT": "Pour les élèves de l’académie", "shelfLocked": "Ces leçons sont réservées aux élèves de l’académie 🔒", "shelfJoin": "Rejoindre l’académie", "shelfJoinText": "Bonjour, je voudrais savoir comment rejoindre l’académie"}});
   /*S353*/(function (X) { ['ar', 'en', 'fr'].forEach(function (l) { for (var k in X[l]) STR[l][k] = X[l][k]; }); })({"ar": {"histEpsSub": "خمس حلقات كرتون قصيرة. ابدأ من الأولى!", "histEpN": "الحلقة {n}", "histSeen": "اتفرجت عليها", "histPrev": "الحلقة اللي قبلها", "histNext": "الحلقة اللي بعدها", "histSub": "خمس حلقات كرتون: الشطرنج بدأ إزاي واتطوّر لحد النهارده"}, "en": {"histEpsSub": "Five short cartoon episodes. Start with the first!", "histEpN": "Episode {n}", "histSeen": "watched", "histPrev": "Previous episode", "histNext": "Next episode", "histSub": "Five cartoon episodes: how chess began and grew into today's game"}, "fr": {"histEpsSub": "Cinq petits épisodes animés. Commence par le premier !", "histEpN": "Épisode {n}", "histSeen": "vu", "histPrev": "Épisode précédent", "histNext": "Épisode suivant", "histSub": "Cinq épisodes animés : comment les échecs sont nés et ont évolué"}});
@@ -7626,6 +7638,7 @@ var qrcode = function() {
       ['🔬', t('analysisBoard'), function () { go('analysis'); }], ['📚', t('gamesDb'), function () { state.openGames = true; go('analysis'); }],
       ['🔴', t('liveGames'), function () { liveBrowser(); }], ['🛒', t('mkTitle'), function () { HCC.openMarket(); }],
       ['📥', t('inTitle'), function () { go('analysis'); setTimeout(function () { if (HCC._inputSheet) HCC._inputSheet(); }, 300); }],
+      ['🔍', t('rdTitle'), function () { HCC.openReadTool(); }],
       ['📖', t('homework'), function () { go('lessons'); }], ['🏫', t('schTitle'), function () { HCC.openSchool(); }], ['📜', t('histTitle'), function () { HCC.openHistory(); }],
       ['⚙️', t('settings'), function () { settingsSheet(); }]
     ];
@@ -11949,6 +11962,9 @@ var qrcode = function() {
         h('div', { class: 'btns' }, btn(t('start'), 'primary', function () { go('puzzles'); }))));
     }
     page.appendChild(lessonsShelf());
+    // 3.6.7: «Read & analyse»: a position from a picture, the camera or a PDF book
+    page.appendChild(h('button', { type: 'button', class: 'card tap rd-card', onclick: function () { HCC.openReadTool(); } },
+      h('span', { class: 'rush-ic', text: '🔍' }), h('div', { class: 'grow' }, h('h3', { text: t('rdTitle') }), h('span', { class: 'muted small', text: t('rdSub') })), chev()));
     var hm = store.data.hwMini || {}, mids = Object.keys(hm).map(function (k) { return hm[k].id; }).filter(function (v, i, a) { return miniOf(v) && a.indexOf(v) === i; });
     if (r === 'student' && mids.length) page.appendChild(h('button', { type: 'button', class: 'card tap mini-card', onclick: function () { HCC.openMini(); } },
       h('span', { class: 'rush-ic', text: '🎲' }), h('div', { class: 'grow' }, h('h3', { text: t('mgHomeTitle') }), h('span', { class: 'muted small', text: mids.map(function (id) { return miniOf(id).ic + ' ' + t('mg_' + id); }).join(' · ') })), chev()));
@@ -17588,6 +17604,7 @@ var qrcode = function() {
         btn('✏️ ' + t('boardEditor'), 'in-editor', go2(function () { HCC.stopAnalysis(); boardEditor(A, chess.fen(), board.orient); })))]);
     }
     HCC._inputSheet = inputSheet;
+    HCC._editFen = function (fen) { HCC.stopAnalysis(); boardEditor(A, fen, 'w'); };
     function setupSheet() {
       var area = h('textarea', { id: 'setup-text', dir: 'ltr', spellcheck: 'false' }), msg = h('div');
       openSheet(t('setup'), [
@@ -17954,40 +17971,93 @@ var qrcode = function() {
   }
   HCC._readBoard = function (cv) { var b = findBoard(cv); return b ? { box: b, grid: readSquares(cv, b) } : null; };
   HCC._gridFen = gridFen;
-  /** Analysis menu: pick a picture, check what was read, then edit or analyse it. */
-  function photoPosition(A, done) {
+  /** 3.6.7: a problem while reading a picture or a book: kept on the phone for the next problem report (once per kind). */
+  function readProblem(what, e) {
+    try { if (root.HCCNative && root.HCCNative.problem) root.HCCNative.problem(String(what), String((e && (e.stack || e.message)) || e || '')); } catch (x) { /* */ }
+  }
+  /** Analysis menu: pick a picture (or take one with the camera), check what was read, then edit or analyse it. */
+  function photoPosition(A, done, camera) {
     var inp = h('input', { type: 'file', accept: 'image/*', hidden: 'hidden' });
+    if (camera) inp.setAttribute('capture', 'environment');
     document.body.appendChild(inp);
     inp.onchange = function () {
       var f = inp.files && inp.files[0]; inp.remove(); if (!f) return;
-      openSheet('📷 ' + t('phTitle'), h('p', { class: 'muted', text: '🔍 ' + t('phReading') }));
+      openSheet('📷 ' + t('phTitle'), h('p', { class: 'muted ph-reading', text: '🔍 ' + t('phReading') }));
+      // 3.6.7: never wait for ever: a picture that does not open in 20 seconds is reported
+      var over = false, timer = setTimeout(function () { over = true; readProblem('picture did not open', f.type + ' ' + f.size); phFail(t('phBad')); }, 20000);
       imgRead(f).then(function (cv) {
+        if (over) return; clearTimeout(timer);
         setTimeout(function () {
-          var r = HCC._readBoard(cv);
-          if (!r) { openSheet('📷 ' + t('phTitle'), h('div', { class: 'list' }, h('div', { class: 'note bad', text: t('phNoBoard') }), h('p', { class: 'muted small', text: t('phTips') }))); return; }
+          var r = null;
+          try { r = readPicture(cv); } catch (e) { readProblem('picture read', e); }
+          if (!r) { phFail(t('phNoBoard'), cv, done); return; }
           readResultSheet(cv, r, done);
         }, 30);
-      }, function () { HCC.toast(t('phBad')); closeSheet(); });
+      }, function (e) { if (over) return; clearTimeout(timer); readProblem('picture open', e); phFail(t('phBad')); });
     };
     inp.click();
   }
-  /** What was read from a picture: the picture and the board side by side, whose move, turn the board, then edit or analyse. */
-  function readResultSheet(cv, r, done, title) {
-          var flip = orientFlip(r.grid), turn = 'w';
-          var prev = h('div', { class: 'ph-prev' }), crop = document.createElement('canvas'); crop.width = crop.height = 220;
-          crop.getContext('2d').drawImage(cv, r.box[0], r.box[1], r.box[2], r.box[2], 0, 0, 220, 220);
-          var tseg = h('div', { class: 'seg', role: 'group' });
-          function draw() {
-            HCC.clear(prev); var fen = gridFen(r.grid, flip, turn);
-            prev.appendChild(h('div', { class: 'row ph-pair' }, h('div', { class: 'ph-col' }, crop, h('small', { class: 'muted', text: t('phPicture') })), h('div', { class: 'ph-col' }, fenThumb(fen, 220, false), h('small', { class: 'muted', text: t('phRead') }))));
-            HCC.clear(tseg); [['w', 'phWhiteMove'], ['b', 'phBlackMove']].forEach(function (x) { tseg.appendChild(h('button', { type: 'button', 'aria-pressed': String(turn === x[0]), text: t(x[1]), onclick: function () { turn = x[0]; draw(); } })); });
-          }
-          draw();
-          openSheet('📷 ' + t('phTitle'), h('div', { class: 'list' }, prev, h('p', { class: 'muted small', text: t('phCheck') }), tseg,
-            h('div', { class: 'btns' }, btn('🔄 ' + t('phFlip'), 'small', function () { flip = !flip; draw(); }),
-              btn('✏️ ' + t('phEdit'), 'primary', function () { closeSheet(); done(gridFen(r.grid, flip, turn), true); }),
-              btn('🔬 ' + t('phAnalyse'), '', function () { var fen = gridFen(r.grid, flip, turn), c = new C.Chess(), err = c.load(fen); if (err) { HCC.toast(t('phIllegal')); closeSheet(); done(fen, true); return; } closeSheet(); done(fen, false); }))));
+  /** The board in a picture: a framed book diagram first (fast and exact), otherwise the most checkered square. */
+  function readPicture(cv) {
+    var fr = findFramed(cv), box = null, turn = null;
+    if (fr.length) { var big = fr.slice().sort(function (a, b) { return b[2] - a[2]; })[0]; if (big[2] > Math.min(cv.width, cv.height) * .3) { box = big; turn = turnMark(cv, big); } }
+    if (!box) box = findBoard(cv);
+    if (!box) return null;
+    return { box: box, grid: readSquares(cv, box), turn: turn };
   }
+  function phFail(msg, cv, done) {
+    openSheet('📷 ' + t('phTitle'), h('div', { class: 'list' }, h('div', { class: 'note bad', text: msg }), h('p', { class: 'muted small', text: t('phTips') }),
+      cv ? h('div', { class: 'btns' }, btn('✂️ ' + t('rdPickBox'), 'primary rd-pick', function () { cropSheet(cv, null, done); })) : null));
+  }
+  HCC._readPicture = readPicture;
+  /** What was read from a picture: the picture and the board side by side, whose move, turn the board, then edit or analyse. */
+  function readResultSheet(cv, r, done) {
+    var flip = orientFlip(r.grid), turn = r.turn || 'w';
+    var prev = h('div', { class: 'ph-prev' }), crop = document.createElement('canvas'); crop.width = crop.height = 220;
+    crop.getContext('2d').drawImage(cv, r.box[0], r.box[1], r.box[2], r.box[2], 0, 0, 220, 220);
+    var tseg = h('div', { class: 'seg', role: 'group' });
+    function draw() {
+      HCC.clear(prev); var fen = gridFen(r.grid, flip, turn);
+      prev.appendChild(h('div', { class: 'row ph-pair' }, h('div', { class: 'ph-col' }, crop, h('small', { class: 'muted', text: t('phPicture') })), h('div', { class: 'ph-col' }, fenThumb(fen, 220, false), h('small', { class: 'muted', text: t('phRead') }))));
+      HCC.clear(tseg); [['w', 'phWhiteMove'], ['b', 'phBlackMove']].forEach(function (x) { tseg.appendChild(h('button', { type: 'button', 'aria-pressed': String(turn === x[0]), text: t(x[1]), onclick: function () { turn = x[0]; draw(); } })); });
+    }
+    draw();
+    openSheet('📷 ' + t('phTitle'), h('div', { class: 'list' }, prev, r.turn ? h('p', { class: 'muted small rd-turn', text: t(r.turn === 'b' ? 'rdMarkB' : 'rdMarkW') }) : null,
+      h('p', { class: 'muted small', text: t('phCheck') }), tseg,
+      h('div', { class: 'btns' }, btn('🔄 ' + t('phFlip'), 'small', function () { flip = !flip; draw(); }),
+        btn('✂️ ' + t('rdPickBox'), 'small rd-pick', function () { cropSheet(cv, r.box, done); }),
+        btn('✏️ ' + t('phEdit'), 'primary', function () { closeSheet(); done(gridFen(r.grid, flip, turn), true); }),
+        btn('🔬 ' + t('phAnalyse'), 'ph-go', function () { var fen = gridFen(r.grid, flip, turn), c = new C.Chess(), err = c.load(fen); if (err) { HCC.toast(t('phIllegal')); closeSheet(); done(fen, true); return; } closeSheet(); done(fen, false); }))));
+  }
+  /** 3.6.7: the board by hand: drag the square over the diagram (and its corner to resize), then read it. */
+  function cropSheet(cv, box0, done) {
+    var W = cv.width, H = cv.height, s0 = box0 ? box0[2] : Math.min(W, H) * .5;
+    var bx = box0 ? box0.slice(0, 3) : [(W - s0) / 2, (H - s0) / 2, s0];
+    var wrap = h('div', { class: 'crop-wrap' }), view = document.createElement('canvas'), sq = h('div', { class: 'crop-sq' }, h('span', { class: 'crop-h' }));
+    var vw = Math.min(360, (root.innerWidth || 360) - 48), sc = vw / W; view.width = Math.round(W * sc); view.height = Math.round(H * sc);
+    view.getContext('2d').drawImage(cv, 0, 0, view.width, view.height);
+    wrap.appendChild(view); wrap.appendChild(sq);
+    function place() { sq.style.left = bx[0] * sc + 'px'; sq.style.top = bx[1] * sc + 'px'; sq.style.width = sq.style.height = bx[2] * sc + 'px'; }
+    place();
+    var drag = null;
+    sq.addEventListener('pointerdown', function (e) {
+      e.preventDefault(); try { sq.setPointerCapture(e.pointerId); } catch (x) { /* */ }
+      drag = { x: e.clientX, y: e.clientY, b: bx.slice(), resize: e.target.classList.contains('crop-h') };
+    });
+    sq.addEventListener('pointermove', function (e) {
+      if (!drag) return; var dx = (e.clientX - drag.x) / sc, dy = (e.clientY - drag.y) / sc;
+      if (drag.resize) { var s = Math.max(40, Math.min(drag.b[2] + Math.max(dx, dy), W - drag.b[0], H - drag.b[1])); bx[2] = s; }
+      else { bx[0] = Math.max(0, Math.min(W - bx[2], drag.b[0] + dx)); bx[1] = Math.max(0, Math.min(H - bx[2], drag.b[1] + dy)); }
+      place();
+    });
+    ['pointerup', 'pointercancel'].forEach(function (ev) { sq.addEventListener(ev, function () { drag = null; }); });
+    openSheet('✂️ ' + t('rdPickBox'), h('div', { class: 'list' }, h('p', { class: 'muted small', text: t('rdPickHow') }), wrap,
+      h('div', { class: 'btns' }, btn('🔍 ' + t('rdReadIt'), 'primary rd-read', function () {
+        var b = bx.map(Math.round), r = { box: b, grid: readSquares(cv, b), turn: turnMark(cv, b) };
+        readResultSheet(cv, r, done);
+      }))));
+  }
+  HCC._cropSheet = cropSheet;
   HCC._findBoard = findBoard;
   // ---------------------------------------------------------------- 3.6: a PDF book: its pages, and on every diagram a button «analyse this position»
   var pdfLibP = null;
@@ -18002,18 +18072,119 @@ var qrcode = function() {
     });
     return pdfLibP;
   }
-  /** Every diagram on a page: the most checkered square, blanked out, then the next one (up to 8). */
-  function findBoards(cv) {
+  /** 3.6.7: the diagrams of a book page, found by their frames (two long lines the width of the board apart, the side lines,
+   *  alternating squares, and white page around): fast, as many as the page holds, and exact even on tilted scans. [x, y, size] each. */
+  function findFramed(cv) {
+    var W0 = cv.width, H0 = cv.height, k = Math.max(1, W0 / 1400), W = Math.round(W0 / k), H = Math.round(H0 / k);
+    var c = document.createElement('canvas'); c.width = W; c.height = H; var cx = c.getContext('2d'); cx.imageSmoothingQuality = 'high'; cx.drawImage(cv, 0, 0, W, H);
+    var d = cx.getImageData(0, 0, W, H).data, L = new Uint8Array(W * H);
+    for (var i = 0; i < W * H; i++) L[i] = (.299 * d[i * 4] + .587 * d[i * 4 + 1] + .114 * d[i * 4 + 2]) | 0;
+    var minSz = Math.round(W * .11), minL = Math.max(40, Math.round(Math.min(W, H) * .09));
+    function dark(x, y) { var v = L[y * W + x]; if (v < 120) return true; if (v > 215 || y < 2 || y >= H - 2) return false; return L[(y - 2) * W + x] - v > 22 || L[(y + 2) * W + x] - v > 22; }
+    function darkV(x, y) { var v = L[y * W + x]; if (v < 120) return true; if (v > 225 || x < 2 || x >= W - 2) return false; return L[y * W + x - 2] - v > 15 || L[y * W + x + 2] - v > 15; }
+    // horizontal runs (gaps up to 2 px)
+    var hs = [];
+    for (var y = 0; y < H; y++) {
+      var s = -1, gap = 0;
+      for (var x = 0; x <= W; x++) {
+        var on = x < W && (dark(x, y) || (y > 0 && dark(x, y - 1)) || (y < H - 1 && dark(x, y + 1)));
+        if (on) { if (s < 0) s = x; gap = 0; }
+        else if (s >= 0) { gap++; if (gap > 3 || x === W) { var e = x - gap; if (e - s + 1 >= 20) hs.push({ y: y, a: s, b: e }); s = -1; gap = 0; } }
+      }
+    }
+    // merge runs on neighbouring rows (thick lines) -> lines
+    var lines = [];
+    hs.forEach(function (r) {
+      // pieces of the same (maybe slightly tilted) line: rows next to each other, touching or overlapping
+      for (var j = lines.length - 1; j >= 0 && j >= lines.length - 80; j--) { var l = lines[j]; if (r.y - l.y1 <= 2 && r.y >= l.y1 && r.y - l.y0 <= 12 && r.a <= l.b + 6 && r.b >= l.a - 6) { l.y1 = r.y; l.a = Math.min(l.a, r.a); l.b = Math.max(l.b, r.b); return; } }
+      lines.push({ y0: r.y, y1: r.y, a: r.a, b: r.b });
+    });
+    lines = lines.filter(function (l) { return l.b - l.a + 1 >= minL && l.y1 - l.y0 <= 40; });
+    // where the line really is: the row with the most dark pixels (edges of grey squares next to it merge in too)
+    lines.forEach(function (l) { var best = -1; for (var y = l.y0; y <= l.y1; y++) { var n = 0; for (var x = l.a; x <= l.b; x += 2) if (L[y * W + x] < 170) n++; if (n > best) { best = n; l.yc = y; } } });
+    function vcov(x, y0, y1) { var n = 0, t = 0; for (var y = y0; y <= y1; y++) { t++; var hit = false; for (var dx = -2; dx <= 2; dx++) { var xx = x + dx; if (xx >= 0 && xx < W && darkV(xx, y)) { hit = true; break; } } if (hit) n++; } return t ? n / t : 0; }
+    // the squares alternate: corners of light and dark squares differ (pieces cover the middle)
+    function checker(x, y, sz) {
+      var cs = sz / 8, A = [], B = [];
+      for (var r = 0; r < 8; r++) for (var f = 0; f < 8; f++) { var v = 0; [[.15, .15], [.85, .15], [.15, .85], [.85, .85]].forEach(function (q) { v += L[Math.min(H - 1, Math.round(y + (r + q[1]) * cs)) * W + Math.min(W - 1, Math.round(x + (f + q[0]) * cs))]; }); ((r + f) & 1 ? B : A).push(v / 4); }
+      var med = function (a) { a = a.slice().sort(function (p, q) { return p - q; }); return a[a.length >> 1]; };
+      return Math.abs(med(A) - med(B)) > 12;
+    }
+    function lineDark(l) { var s = 0, n = 0; for (var x = l.a; x <= l.b; x += 2) { var m = 255; for (var y = l.y0 - 1; y <= l.y1 + 1; y++) if (y >= 0 && y < H) m = Math.min(m, L[y * W + x]); s += 255 - m; n++; } return n ? s / n / 128 : 0; }
+    // a diagram's frame has the page (white) just outside it on most of its length; a line between two ranks has squares on both sides
+    function outside(x0, y0, x1, y1) {
+      var sz = x1 - x0, o = 7, side = [0, 0, 0, 0];
+      for (var i = 0; i < 24; i++) {
+        var u = x0 + sz * (i + .5) / 24, v = y0 + sz * (i + .5) / 24;
+        [[u, y0 - o], [u, y1 + o], [x0 - o, v], [x1 + o, v]].forEach(function (p, j) { var X = Math.round(p[0]), Y = Math.round(p[1]); if (X < 0 || Y < 0 || X >= W || Y >= H || L[Y * W + X] > 215) side[j]++; });
+      }
+      return Math.min.apply(null, side) / 24;   // the weakest side
+    }
+    var boxes = [];
+    for (var a = 0; a < lines.length; a++) for (var b = a + 1; b < lines.length; b++) {
+      var A = lines[a], B = lines[b];
+      // one end of the two lines must match; the other may stop short (a faint scan) or run on into a mark next to the diagram (●)
+      var la = Math.abs(A.a - B.a) <= 9, lb = Math.abs(A.b - B.b) <= 9, hgt = B.yc - A.yc;
+      if ((!la && !lb) || hgt < minSz) continue;
+      var x0, x1;
+      if (la && lb) { x0 = Math.round((A.a + B.a) / 2); x1 = Math.round((A.b + B.b) / 2); }
+      else if (lb) { x1 = Math.round((A.b + B.b) / 2); x0 = x1 - hgt; }
+      else { x0 = Math.round((A.a + B.a) / 2); x1 = x0 + hgt; }
+      var wdt = x1 - x0;
+      if (hgt < wdt * .94 || hgt > wdt * 1.06 || x0 < 0 || x1 >= W) continue;
+      var cov = function (l) { return (Math.min(l.b, x1) - Math.max(l.a, x0)) / wdt; };
+      var cA = cov(A), cB = cov(B);   // a faded scan: one line may show only in part if the other is whole
+      if (Math.min(cA, cB) < .45 || Math.max(cA, cB) < .88) continue;
+      // the side lines: when one end was worked out from the height, look a few pixels around for the real line
+      var bestX = function (x) { var bx2 = x, bv = -1; for (var dx = -6; dx <= 6; dx++) { var v = vcov(x + dx, A.yc, B.yc); if (v > bv) { bv = v; bx2 = x + dx; } } return [bx2, bv]; };
+      var e0 = la ? [x0, vcov(x0, A.yc, B.yc)] : bestX(x0), e1 = lb ? [x1, vcov(x1, A.yc, B.yc)] : bestX(x1);
+      x0 = e0[0]; x1 = e1[0]; var v0 = e0[1], v1 = e1[1]; if (v0 < .5 || v1 < .5) continue;
+      if (!checker(x0, A.yc, x1 - x0)) continue;
+      // inner square: inside the frame line
+      var t = 2, ix = x0 + t, iy = A.yc + t, isz = Math.min(x1 - x0, B.yc - A.yc) - 2 * t;
+      var out0 = outside(x0, A.yc, x1, B.yc); if (out0 < .4) continue;
+      var bx = [ix * k, iy * k, isz * k]; bx.sc = v0 + v1 + lineDark(A) + lineDark(B) + 3 * out0; boxes.push(bx);
+    }
+    // a box inside a much bigger one is not a diagram of its own
+    // overlapping candidates (a rank line taken for the frame): keep the one with the strongest frame
+    function inside(p, q) { var w = Math.min(p[0] + p[2], q[0] + q[2]) - Math.max(p[0], q[0]), h2 = Math.min(p[1] + p[2], q[1] + q[2]) - Math.max(p[1], q[1]); return w > 0 && h2 > 0 ? w * h2 / (p[2] * p[2]) : 0; }
+    boxes = boxes.filter(function (p) { return !boxes.some(function (q) { return q[2] > p[2] * 1.3 && inside(p, q) > .8; }); });
+    boxes.sort(function (p, q) { return q.sc - p.sc; });
+    var out = [];
+    function ov(p, q) { var w = Math.min(p[0] + p[2], q[0] + q[2]) - Math.max(p[0], q[0]), h2 = Math.min(p[1] + p[2], q[1] + q[2]) - Math.max(p[1], q[1]); return w > 0 && h2 > 0 ? w * h2 / Math.min(p[2] * p[2], q[2] * q[2]) : 0; }
+    boxes.forEach(function (bx) { if (!out.some(function (o) { return ov(o, bx) > .15; })) out.push(bx); });
+    return out.sort(function (p, q) { return Math.abs(p[1] - q[1]) > p[2] / 3 ? p[1] - q[1] : p[0] - q[0]; });
+  }
+  /** 3.6.7: a mark beside the diagram says whose move it is: a filled dot or square (●, ■) = Black, an empty square (□) = White. */
+  function turnMark(cv, bx) {
+    var x0 = bx[0], y0 = bx[1], s = bx[2], W = cv.width, H = cv.height, cx = cv.getContext('2d');
+    function look(ax, ay, aw, ah) {
+      ax = Math.max(0, Math.round(ax)); ay = Math.max(0, Math.round(ay)); aw = Math.min(W - ax, Math.round(aw)); ah = Math.min(H - ay, Math.round(ah));
+      if (aw < 4 || ah < 4) return null;
+      var d = cx.getImageData(ax, ay, aw, ah).data, mx = 1e9, my = 1e9, Mx = -1, My = -1, n = 0;
+      for (var y = 0; y < ah; y++) for (var x = 0; x < aw; x++) { var o = (y * aw + x) * 4, v = .299 * d[o] + .587 * d[o + 1] + .114 * d[o + 2]; if (v < 120) { n++; if (x < mx) mx = x; if (x > Mx) Mx = x; if (y < my) my = y; if (y > My) My = y; } }
+      if (n < 12) return null;
+      var bw = Mx - mx + 1, bh = My - my + 1;
+      if (bw < s * .025 || bh < s * .025 || bw > s * .15 || bh > s * .15 || bw > bh * 1.6 || bh > bw * 1.6) return null;   // a small roundish/square mark, not text
+      return n / (bw * bh) > .6 ? 'b' : 'w';
+    }
+    var r = look(x0 + s * 1.01, y0 - s * .05, s * .21, s * .25) || look(x0 - s * .22, y0 - s * .05, s * .21, s * .25);
+    return r;
+  }
+  HCC._findFramed = findFramed; HCC._turnMark = turnMark; HCC._readSquares = readSquares;
+  /** The diagrams of a page: [{ box, turn }] by their frames; a page with no frames (and no text) falls back to the slow search, within 2.5 s. */
+  function findBoards(cv, hasText) {
+    var fr = findFramed(cv);
+    if (fr.length) return fr.map(function (b) { return { box: b, turn: turnMark(cv, b) }; });
+    if (hasText) return [];
     var W = cv.width, H = cv.height, work = document.createElement('canvas'); work.width = W; work.height = H;
     var wx = work.getContext('2d'); wx.drawImage(cv, 0, 0);
-    var res = [];
-    for (var n = 0; n < 8; n++) {
+    var res = [], t0 = Date.now();
+    for (var n = 0; n < 12 && Date.now() - t0 < 2500; n++) {
       var b = findBoard(work, { res: 320, minFrac: .14, minScore: 18 });
       if (!b || b[2] < Math.min(W, H) * .12) break;
-      var crop = document.createElement('canvas'); crop.width = crop.height = Math.round(b[2]);
-      crop.getContext('2d').drawImage(cv, b[0], b[1], b[2], b[2], 0, 0, crop.width, crop.height);
-      var grid = readSquares(crop, [0, 0, crop.width]);
-      if (grid.kingP[0] > .25 && grid.kingP[1] > .25) res.push({ box: b, grid: grid });
+      var grid = readSquares(cv, b);
+      if (grid.kingP[0] > .25 && grid.kingP[1] > .25) res.push({ box: b, grid: grid, turn: null });
       wx.fillStyle = '#fff'; wx.fillRect(b[0] - b[2] * .04, b[1] - b[2] * .04, b[2] * 1.08, b[2] * 1.08);
     }
     return res.sort(function (a, b2) { return a.box[1] - b2.box[1] || a.box[0] - b2.box[0]; });
@@ -18025,11 +18196,18 @@ var qrcode = function() {
     inp.onchange = function () {
       var f = inp.files && inp.files[0]; inp.remove(); if (!f) return;
       HCC.toast('📄 ' + t('pdfOpening'));
-      Promise.all([pdfLib(), f.arrayBuffer ? f.arrayBuffer() : new Response(f).arrayBuffer()]).then(function (r) {
-        return r[0].getDocument({ data: new Uint8Array(r[1]) }).promise;
-      }).then(function (doc) { pdfViewer(doc, f.name, done); }, function () { HCC.toast(t('pdfBad')); });
+      (f.arrayBuffer ? f.arrayBuffer() : new Response(f).arrayBuffer()).then(function (buf) {
+        var bytes = new Uint8Array(buf);
+        bookSave(f.name, bytes);   // 3.6.7: kept on the phone, so «recent books» opens it again at once
+        return openBook(bytes, f.name, done);
+      }).catch(function (e) { readProblem('pdf open', e); HCC.toast(t('pdfBad')); });
     };
     inp.click();
+  }
+  /** 3.6.7: opens a book's bytes in the viewer (a copy goes to pdf.js, which takes the buffer). */
+  function openBook(bytes, name, done) {
+    return pdfLib().then(function (L) { return L.getDocument({ data: bytes.slice() }).promise; }).then(function (doc) { pdfViewer(doc, name, done); },
+      function (e) { readProblem('pdf load', e); HCC.toast(t('pdfBad')); });
   }
   /** 3.6: a PDF made into homework: every diagram of every page is read; the coach checks them (whose move, which to keep);
    *  the engine writes the answers. Resolves with { name, text } (a PGN), or null if cancelled. */
@@ -18040,29 +18218,39 @@ var qrcode = function() {
       .then(function (list) { return list ? pdfReview(title, list) : null; });
   }
   HCC._pdfToHomework = function (bytes, name) { return pdfToHomework({ name: name, arrayBuffer: function () { return Promise.resolve(bytes); } }); };
-  /** Every diagram in the book: [{ fen, turn, page, thumb }]. Whose move comes from the words next to the diagram when they say it. */
+  /** Every diagram in the book: [{ grid, flip, turn, page, thumb }]. Whose move: the mark beside the diagram (● ■ □), else the words next to it.
+   *  3.6.7: one diagram is read at a time with a pause between, so the screen never freezes, and the progress shows every diagram. */
   function pdfDiagrams(doc, title) {
     var N = doc.numPages, out = [], stop = false, bar = h('div', { class: 'bc-bar' }, h('i')), st = h('p', { class: 'small' });
     openSheet('📄 ' + title, h('div', { class: 'list' }, h('p', { class: 'muted small', text: t('phReading') }), bar, st, btn(t('bcStop'), '', function () { stop = true; })));
+    var wait = function () { return new Promise(function (r) { setTimeout(r, 15); }); };
     return new Promise(function (res) {
       (function page(n) {
-        if (n > N || stop || out.length >= 120) { closeSheet(); res(out); return; }
+        if (n > N || stop || out.length >= 200) { closeSheet(); res(out); return; }
         bar.firstChild.style.width = Math.round(100 * (n - 1) / N) + '%'; st.textContent = t('pdPage', { i: n, n: N, k: out.length });
         doc.getPage(n).then(function (pg) {
           var v0 = pg.getViewport({ scale: 1 }), vp = pg.getViewport({ scale: 1300 / v0.width }), c = document.createElement('canvas'); c.width = Math.round(vp.width); c.height = Math.round(vp.height);
           return Promise.all([pg.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise, pg.getTextContent().catch(function () { return { items: [] }; })]).then(function (r) {
             var words = (r[1].items || []).map(function (it) { var p2 = vp.convertToViewportPoint(it.transform[4], it.transform[5]); return { x: p2[0], y: p2[1], s: it.str || '' }; });
-            setTimeout(function () {
-              findBoards(c).forEach(function (d) {
-                var b = d.box, near = words.filter(function (w) { return w.x > b[0] - b[2] * .15 && w.x < b[0] + b[2] * 1.15 && ((w.y > b[1] + b[2] && w.y < b[1] + b[2] * 1.3) || (w.y < b[1] && w.y > b[1] - b[2] * .2)); }).map(function (w) { return w.s; }).join(' ');
-                var turn = /black|noirs|الأسود|اسود|أسود|\.\.\./i.test(near) ? 'b' : 'w', flip = orientFlip(d.grid);
-                var th = document.createElement('canvas'); th.width = th.height = 160; th.getContext('2d').drawImage(c, b[0], b[1], b[2], b[2], 0, 0, 160, 160);
-                out.push({ grid: d.grid, flip: flip, turn: turn, page: n, thumb: th, keep: true });
-              });
-              page(n + 1);
-            }, 10);
+            return wait().then(function () {
+              var found = [];
+              try { found = findBoards(c, words.length > 20); } catch (e) { readProblem('pdf find', e); }
+              return found.reduce(function (p, d) {
+                return p.then(function () {
+                  if (stop) return;
+                  var b = d.box, grid = d.grid;
+                  try { if (!grid) grid = readSquares(c, b); } catch (e) { readProblem('pdf read', e); return; }
+                  var near = words.filter(function (w) { return w.x > b[0] - b[2] * .15 && w.x < b[0] + b[2] * 1.15 && ((w.y > b[1] + b[2] && w.y < b[1] + b[2] * 1.3) || (w.y < b[1] && w.y > b[1] - b[2] * .2)); }).map(function (w) { return w.s; }).join(' ');
+                  var turn = d.turn || (/black|noirs|schwarz|zwart|الأسود|اسود|أسود|\.\.\./i.test(near) ? 'b' : 'w'), flip = orientFlip(grid);
+                  var th = document.createElement('canvas'); th.width = th.height = 160; th.getContext('2d').drawImage(c, b[0], b[1], b[2], b[2], 0, 0, 160, 160);
+                  out.push({ grid: grid, flip: flip, turn: turn, page: n, thumb: th, keep: true });
+                  st.textContent = t('pdPage', { i: n, n: N, k: out.length });
+                  return wait();
+                });
+              }, Promise.resolve());
+            });
           });
-        }).catch(function () { page(n + 1); });
+        }).catch(function (e) { readProblem('pdf page', e); }).then(function () { page(n + 1); });
       })(1);
     });
   }
@@ -18100,25 +18288,75 @@ var qrcode = function() {
     });
   }
   HCC._pdfOpenDoc = function (bytes, name, done) { return pdfLib().then(function (L) { return L.getDocument({ data: bytes }).promise; }).then(function (doc) { pdfViewer(doc, name || 'book.pdf', done || function () {}); }); };
+  // 3.6.7: where each book's diagrams are, page by page (as fractions of the page, with whose move), so a book opened again shows them at once
+  function bookKey(name, N) { return String(name) + '|' + N; }
+  function bookIdx(name, N) {
+    var all = store.data.pdfIdx || (store.data.pdfIdx = {}), k = bookKey(name, N);
+    if (!all[k]) {
+      all[k] = { at: Date.now(), p: {} };
+      var keys = Object.keys(all).sort(function (a, b) { return (all[b].at || 0) - (all[a].at || 0); });
+      keys.slice(8).forEach(function (x) { delete all[x]; });   // the last 8 books
+    }
+    all[k].at = Date.now();
+    return all[k];
+  }
+  /** A book: its pages as you scroll; every diagram framed, and a tap on it reads it (whose move from the mark beside it). */
   function pdfViewer(doc, name, done) {
-    var N = doc.numPages, last = (store.data.pdfPage || {})[name] || 1, closed = false;
+    var N = doc.numPages, last = (store.data.pdfPage || {})[name] || 1, closed = false, idx = bookIdx(name, N);
     var bg = h('div', { class: 'pdfv', role: 'dialog', 'aria-label': name });
-    var pageLbl = h('span', { class: 'pdfv-pg ltr', text: last + ' / ' + N });
+    var pageLbl = h('span', { class: 'pdfv-pg ltr', text: last + ' / ' + N }), cur = last;
     var scroller = h('div', { class: 'pdfv-body' });
     function close() { closed = true; try { io.disconnect(); } catch (e) { /* */ } if (bg.parentNode) bg.parentNode.removeChild(bg); try { doc.destroy(); } catch (e) { /* */ } }
+    var finish = function (fen, edit) { close(); done(fen, edit); };
     bg.appendChild(h('div', { class: 'pdfv-top' }, h('button', { type: 'button', class: 'icon-btn pdfv-x', 'aria-label': t('close'), onclick: close }, '✕'),
       h('b', { class: 'grow pdfv-name', dir: 'auto', text: name.replace(/\.pdf$/i, '') }), pageLbl,
+      h('button', { type: 'button', class: 'icon-btn pdfv-crop', 'aria-label': t('rdPickBox'), title: t('rdPickBox'), onclick: function () {
+        // 3.6.7: a diagram that was not framed: mark it by hand on the page you are on
+        sharp(cur).then(function (det) { var s = Math.min(det.width, det.height) * .4; cropSheet(det, [(det.width - s) / 2, det.height * .2, s], finish); overSheet(); });
+      } }, '✂️'),
       h('button', { type: 'button', class: 'icon-btn', 'aria-label': t('pdfGoTo'), onclick: function () {
         var v = prompt(t('pdfGoTo') + ' (1-' + N + ')', ''); var n = parseInt(v, 10); if (n >= 1 && n <= N) { var el = scroller.children[n - 1]; if (el) el.scrollIntoView(); }
       } }, '#')));
     bg.appendChild(scroller);
-    bg.appendChild(h('div', { class: 'pdfv-hint small', text: '🔬 ' + t('pdfHint') }));
+    var hint = h('div', { class: 'pdfv-hint small', text: '🔬 ' + t('pdfHint') });
+    bg.appendChild(hint);
     document.body.appendChild(bg);
+    function overSheet() { var sb = document.querySelector('.sheet-bg'); if (sb) sb.classList.add('over-clk'); }
     var cw = Math.min(scroller.clientWidth || 360, 900), dpr = Math.min(2, root.devicePixelRatio || 1);
     var pages = [];
     for (var i = 1; i <= N; i++) {
       var wrap = h('div', { class: 'pdfv-page', 'data-page': String(i), style: 'width:' + cw + 'px;height:' + Math.round(cw * 1.414) + 'px' }, h('span', { class: 'pdfv-n muted small', text: String(i) }));
       scroller.appendChild(wrap); pages.push({ el: wrap, done: false });
+    }
+    // a sharp copy of a page (about 1300 px wide) to find and read diagrams; the last few are kept
+    var sharpC = {};
+    function sharp(n) {
+      if (sharpC[n]) return sharpC[n];
+      sharpC[n] = doc.getPage(n).then(function (pg) {
+        var v0 = pg.getViewport({ scale: 1 }), dvp = pg.getViewport({ scale: 1300 / v0.width }), det = document.createElement('canvas'); det.width = Math.round(dvp.width); det.height = Math.round(dvp.height);
+        return Promise.all([pg.render({ canvasContext: det.getContext('2d'), viewport: dvp }).promise, pg.getTextContent().catch(function () { return { items: [] }; })]).then(function (r) { det.nText = (r[1].items || []).length; return det; });
+      });
+      var ks = Object.keys(sharpC); if (ks.length > 4) delete sharpC[ks[0]];
+      return sharpC[n];
+    }
+    function marks(P, n, list) {
+      list.forEach(function (d) {
+        var L = d[0] * 100, T = d[1] * 100, S = d[2] * 100, SH = d[3] * 100, tn = d[4];
+        var go = function () {
+          var lbl = P.el.querySelector('.pdfv-go[data-i="' + d.i + '"]'); if (lbl) lbl.classList.add('busy');
+          sharp(n).then(function (det) {
+            return new Promise(function (r) { setTimeout(r, 20); }).then(function () {
+              var b = [d[0] * det.width, d[1] * det.height, d[2] * det.width].map(Math.round), grid = readSquares(det, b);
+              if (lbl) lbl.classList.remove('busy');
+              readResultSheet(det, { box: b, grid: grid, turn: tn || null }, finish); overSheet();
+            });
+          }).catch(function (e) { if (lbl) lbl.classList.remove('busy'); readProblem('pdf tap', e); HCC.toast(t('phBad')); });
+        };
+        P.el.appendChild(h('div', { class: 'pdfv-dg', style: 'left:' + L + '%;top:' + T + '%;width:' + S + '%;height:' + SH + '%', onclick: go }));
+        // a small badge on the frame's bottom edge (the whole diagram is the tap target), with ⚫ when Black is to move
+        P.el.appendChild(h('button', { type: 'button', class: 'pdfv-go', 'data-i': String(d.i), 'aria-label': t('pdfAnalyse'), title: t('pdfAnalyse'), style: 'left:' + (L + S / 2) + '%;top:' + (T + SH) + '%', onclick: go },
+          (tn === 'b' ? '⚫' : '') + '🔬'));
+      });
     }
     function renderPage(n) {
       var P = pages[n - 1]; if (P.done) return; P.done = true;
@@ -18130,33 +18368,91 @@ var qrcode = function() {
         return pg.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise.then(function () {
           if (closed) return;
           P.el.appendChild(c);
-          // look for diagrams on a sharper copy of the page (about 1300 px wide), so small diagrams are read well
-          var dsc = 1300 / v0.width, dvp = pg.getViewport({ scale: dsc }), det = document.createElement('canvas'); det.width = Math.round(dvp.width); det.height = Math.round(dvp.height);
-          return pg.render({ canvasContext: det.getContext('2d'), viewport: dvp }).promise.then(function () { setTimeout(function () {
+          var known = idx.p[n];
+          if (known) { marks(P, n, known.map(function (d, i) { d = d.slice(); d.i = i; return d; })); return; }
+          return sharp(n).then(function (det) { return new Promise(function (r) { setTimeout(r, 20); }).then(function () {
             if (closed) return;
-            findBoards(det).forEach(function (d) {
-              var b = d.box, L = b[0] / det.width * 100, T = b[1] / det.height * 100, S = b[2] / det.width * 100, SH = b[2] / det.height * 100;
-              P.el.appendChild(h('div', { class: 'pdfv-dg', style: 'left:' + L + '%;top:' + T + '%;width:' + S + '%;height:' + SH + '%' }));
-              P.el.appendChild(h('button', { type: 'button', class: 'pdfv-go', style: 'left:' + (L + S / 2) + '%;top:' + (T + SH) + '%', onclick: function () {
-                var crop = document.createElement('canvas'); crop.width = crop.height = Math.round(b[2]);
-                crop.getContext('2d').drawImage(det, b[0], b[1], b[2], b[2], 0, 0, crop.width, crop.height);
-                readResultSheet(crop, { box: [0, 0, crop.width], grid: d.grid }, function (fen, edit) { close(); done(fen, edit); });
-                var sb = document.querySelector('.sheet-bg'); if (sb) sb.classList.add('over-clk');
-              } }, '🔬 ' + t('pdfAnalyse')));
-            });
-          }, 30); });
+            var list = [];
+            try {
+              list = findBoards(det, det.nText > 20).map(function (d, i) { var b = d.box, x = [b[0] / det.width, b[1] / det.height, b[2] / det.width, b[2] / det.height, d.turn || '']; x.i = i; return x; });
+            } catch (e) { readProblem('pdf find', e); }
+            idx.p[n] = list.map(function (x) { return x.slice(0, 4).map(function (v) { return Math.round(v * 1e4) / 1e4; }).concat([x[4]]); }); store.save();
+            marks(P, n, list);
+          }); });
         });
-      }).catch(function () { P.done = false; });
+      }).catch(function (e) { P.done = false; readProblem('pdf page', e); });
     }
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         var n = +e.target.getAttribute('data-page');
-        if (e.isIntersecting) { renderPage(n); if (n + 1 <= N) renderPage(n + 1); pageLbl.textContent = n + ' / ' + N; (store.data.pdfPage = store.data.pdfPage || {})[name] = n; store.save(); }
+        if (e.isIntersecting) { renderPage(n); if (n + 1 <= N) renderPage(n + 1); if (e.intersectionRatio > .3 || n === 1) { cur = n; pageLbl.textContent = n + ' / ' + N; (store.data.pdfPage = store.data.pdfPage || {})[name] = n; store.save(); } }
       });
-    }, { root: scroller, rootMargin: '400px 0px' });
+    }, { root: scroller, rootMargin: '400px 0px', threshold: [0, .35] });
     pages.forEach(function (P) { io.observe(P.el); });
     if (last > 1 && pages[last - 1]) setTimeout(function () { pages[last - 1].el.scrollIntoView(); }, 50);
+    HCC._pdfViewerOpen = { close: close, page: function (n) { return pages[n - 1]; } };
   }
+  // 3.6.7: the last books opened are kept on the phone (IndexedDB), so they open again from «Read & analyse» without picking the file
+  var BOOKS_DB = null;
+  function booksDb() {
+    if (BOOKS_DB) return BOOKS_DB;
+    BOOKS_DB = new Promise(function (res, rej) {
+      try {
+        var rq = root.indexedDB.open('hcp-books', 1);
+        rq.onupgradeneeded = function () { rq.result.createObjectStore('books'); };
+        rq.onsuccess = function () { res(rq.result); }; rq.onerror = function () { rej(rq.error); };
+      } catch (e) { rej(e); }
+    });
+    BOOKS_DB.catch(function () { BOOKS_DB = null; });
+    return BOOKS_DB;
+  }
+  function bookSave(name, bytes) {
+    if (bytes.length > 60 * 1024 * 1024) return;   // very big files are not kept
+    var list = (store.data.books || []).filter(function (b) { return b.name !== name; });
+    list.unshift({ name: name, size: bytes.length, at: Date.now() });
+    var drop = list.slice(4); list = list.slice(0, 4);   // the last 4 books
+    store.data.books = list; store.save();
+    booksDb().then(function (db) { var tx = db.transaction('books', 'readwrite'), os = tx.objectStore('books'); os.put(bytes, name); drop.forEach(function (b) { os.delete(b.name); }); }).catch(function () { /* */ });
+  }
+  function bookLoad(name) {
+    return booksDb().then(function (db) { return new Promise(function (res, rej) { var rq = db.transaction('books').objectStore('books').get(name); rq.onsuccess = function () { res(rq.result || null); }; rq.onerror = function () { rej(rq.error); }; }); });
+  }
+  function bookDrop(name) {
+    store.data.books = (store.data.books || []).filter(function (b) { return b.name !== name; }); store.save();
+    booksDb().then(function (db) { db.transaction('books', 'readwrite').objectStore('books').delete(name); }).catch(function () { /* */ });
+  }
+  HCC._bookSave = bookSave;
+  /** 3.6.7: «Read & analyse»: a picture, the camera, or a PDF book (and the books opened before), to a position on the analysis board. */
+  function readTool() {
+    var done = function (fen, edit) { HCC.analyseFen(fen, edit); };
+    var go2 = function (fn) { return function () { closeSheet(); fn(); }; };
+    var box = h('div', { class: 'list rd-tool' },
+      h('p', { class: 'muted small', text: t('rdHow') }),
+      h('button', { type: 'button', class: 'unit tap rd-photo', onclick: go2(function () { photoPosition(null, done); }) }, h('span', { class: 'rush-ic', text: '🖼️' }), h('div', { class: 'grow' }, h('b', { text: t('rdPhoto') }), h('div', { class: 'muted small', text: t('rdPhotoSub') })), chev()),
+      h('button', { type: 'button', class: 'unit tap rd-cam', onclick: go2(function () { photoPosition(null, done, true); }) }, h('span', { class: 'rush-ic', text: '📸' }), h('div', { class: 'grow' }, h('b', { text: t('rdCamera') }), h('div', { class: 'muted small', text: t('rdCameraSub') })), chev()),
+      h('button', { type: 'button', class: 'unit tap rd-pdf', onclick: go2(function () { pdfOpen(null, done); }) }, h('span', { class: 'rush-ic', text: '📄' }), h('div', { class: 'grow' }, h('b', { text: t('rdBook') }), h('div', { class: 'muted small', text: t('rdBookSub') })), chev()));
+    var books = store.data.books || [];
+    if (books.length) {
+      box.appendChild(h('div', { class: 'eyebrow', text: t('rdRecent') }));
+      books.forEach(function (b) {
+        var pg = (store.data.pdfPage || {})[b.name];
+        box.appendChild(h('div', { class: 'row rd-book' },
+          h('button', { type: 'button', class: 'unit tap grow', onclick: function () {
+            closeSheet(); HCC.toast('📄 ' + t('pdfOpening'));
+            bookLoad(b.name).then(function (bytes) { if (!bytes) { bookDrop(b.name); HCC.toast(t('rdGone')); return; } return openBook(bytes, b.name, done); }).catch(function (e) { readProblem('book load', e); HCC.toast(t('rdGone')); });
+          } }, h('span', { text: '📘' }), h('div', { class: 'grow' }, h('b', { dir: 'auto', text: b.name.replace(/\.pdf$/i, '') }), h('div', { class: 'muted small', text: pg ? t('rdPageN', { p: pg }) : '' })), chev()),
+          h('button', { type: 'button', class: 'icon-btn', 'aria-label': t('rdDelete'), onclick: function () { bookDrop(b.name); closeSheet(); readTool(); } }, '🗑️')));
+      });
+    }
+    openSheet('🔍 ' + t('rdTitle'), box);
+  }
+  HCC.openReadTool = readTool;
+  /** A position read from a picture or a book, on the analysis board (or in the board editor to fix a piece). */
+  HCC.analyseFen = function (fen, edit) {
+    state.analysis = { fen: fen, moves: [], cursor: 0, engine: !edit, panel: 'moves' };
+    go('analysis');
+    if (edit) setTimeout(function () { if (HCC._editFen) HCC._editFen(fen); }, 250);
+  };
   // ---------------------------------------------------------------- 3.5: Market — products with photos, prices and specs (like Amazon / noon); the academy and the sellers it allows
   // market/{id}: { title, price, old, cat, desc, specs: [[k, v]], imgs: [jpeg data URLs], seller, sellerName, phone, at, active }
   // sellers/{uid}: { name, at } (the admin allows); orders/{id}: { pid, title, price, qty, buyer, buyerName, seller, sellerName, note, st, at, fee }; config/market: { commission }

@@ -1,15 +1,21 @@
 {
- "version": "3.6.6",
- "code": 70,
+ "version": "3.6.7",
+ "code": 71,
  "apk": "https://github.com/thewayto2300-lgtm/hashem-chess-puzzle/releases/latest/download/HashemChessPuzzle.apk",
  "notes": {
   "ar": [
-   "🛠️ إصلاح سبب قفل التطبيق على Android 17: إشعارات التحديث والطلبات في الخلفية بقت شغالة تاني على الموبايلات الجديدة",
-   "🧯 لو صفحة التطبيق وقفت بتتفتح تاني لوحدها، ولو حصلت مشكلة بيعرض عليك تبعت تقرير للأكاديمية"
+   "🔍 أداة جديدة «اقرا وحلّل» في الرئيسية: موقف من صورة، أو بالكاميرا، أو من كتاب PDF، وآخر الكتب اللي فتحتها بتفتح تاني علطول",
+   "📄 الكتب بقت تفتح أسرع بكتير ومن غير ما الشاشة تقف، وبيلقط كل الدياجرامات في الصفحة (حتى لو 12)، ودوس على الدياجرام نفسه عشان يتقري",
+   "⚫ النقطة ● أو المربع ■ جنب الدياجرام معناها إن الدور على الأسود، والتطبيق بقى بيقراها لوحده",
+   "✂️ لو دياجرام مش متعلّم عليه أو اتقرا غلط، حدّده بإيدك بمربع وهو يقراه",
+   "📷 «موقف من صورة» مبقاش يفضل يحمّل للأبد: لو الصورة مفتحتش بتظهر رسالة واضحة"
   ],
   "en": [
-   "🛠️ Fixed what closed the app on Android 17: background update and request notifications work again on newer phones",
-   "🧯 If the app's page stops it opens again by itself, and if a problem happens it offers to send a report to the academy"
+   "🔍 New «Read & analyse» on the home page: a position from a picture, the camera or a PDF book, and your recent books open again at once",
+   "📄 Books open much faster without freezing, every diagram on a page is found (even 12), and you tap the diagram itself to read it",
+   "⚫ A dot ● or a filled square ■ beside a diagram means Black to move, and the app now reads it",
+   "✂️ A diagram that was missed or misread can be marked by hand with a square",
+   "📷 «Position from a picture» no longer loads for ever: a clear message shows if the picture does not open"
   ]
  }
 }
