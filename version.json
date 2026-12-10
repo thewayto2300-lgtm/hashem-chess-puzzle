@@ -1,21 +1,21 @@
 {
- "version": "3.6.7",
- "code": 71,
+ "version": "3.6.8",
+ "code": 72,
  "apk": "https://github.com/thewayto2300-lgtm/hashem-chess-puzzle/releases/latest/download/HashemChessPuzzle.apk",
  "notes": {
   "ar": [
-   "🔍 أداة جديدة «اقرا وحلّل» في الرئيسية: موقف من صورة، أو بالكاميرا، أو من كتاب PDF، وآخر الكتب اللي فتحتها بتفتح تاني علطول",
-   "📄 الكتب بقت تفتح أسرع بكتير ومن غير ما الشاشة تقف، وبيلقط كل الدياجرامات في الصفحة (حتى لو 12)، ودوس على الدياجرام نفسه عشان يتقري",
-   "⚫ النقطة ● أو المربع ■ جنب الدياجرام معناها إن الدور على الأسود، والتطبيق بقى بيقراها لوحده",
-   "✂️ لو دياجرام مش متعلّم عليه أو اتقرا غلط، حدّده بإيدك بمربع وهو يقراه",
-   "📷 «موقف من صورة» مبقاش يفضل يحمّل للأبد: لو الصورة مفتحتش بتظهر رسالة واضحة"
+   "🎓 الشهادات بشكل جديد خالص: إطار دهبي، ختم للمستوى أو المركز (دهبي، فضي، برونزي)، رقم للشهادة، وشكلين: كحلي أو فاتح للطباعة",
+   "👧 تقدر تختار ولد أو بنت عشان الكلام يتكتب صح، واسم المدرب بيتكتب على الشهادة",
+   "⬇️ زرار PDF والصورة بقوا شغالين على الأندرويد: الملف بيتحفظ في التنزيلات ← Hashem Chess Puzzle، وفيه زرار «افتح»",
+   "📤 زرار «مشاركة» يبعت الشهادة على واتساب أو أي تطبيق علطول",
+   "📊 كشف الحضور الشهري (Excel وPDF) بقى بيتحفظ ويتشارك بنفس الطريقة"
   ],
   "en": [
-   "🔍 New «Read & analyse» on the home page: a position from a picture, the camera or a PDF book, and your recent books open again at once",
-   "📄 Books open much faster without freezing, every diagram on a page is found (even 12), and you tap the diagram itself to read it",
-   "⚫ A dot ● or a filled square ■ beside a diagram means Black to move, and the app now reads it",
-   "✂️ A diagram that was missed or misread can be marked by hand with a square",
-   "📷 «Position from a picture» no longer loads for ever: a clear message shows if the picture does not open"
+   "🎓 Brand-new certificates: a gold frame, a seal for the level or the place (gold, silver, bronze), a certificate number, and two looks: navy or light for printing",
+   "👧 Choose boy or girl so the wording is right; the coach's name is written on the certificate",
+   "⬇️ The PDF and picture buttons now work on Android: the file is saved in Downloads › Hashem Chess Puzzle, with an «Open» button",
+   "📤 A «Share» button sends the certificate to WhatsApp or any app at once",
+   "📊 The monthly attendance sheet (Excel and PDF) is saved and shared the same way"
   ]
  }
 }
