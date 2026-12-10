@@ -1,17 +1,15 @@
 {
- "version": "3.6.4",
- "code": 68,
+ "version": "3.6.5",
+ "code": 69,
  "apk": "https://github.com/thewayto2300-lgtm/hashem-chess-puzzle/releases/latest/download/HashemChessPuzzle.apk",
  "notes": {
   "ar": [
-   "🛠️ إصلاح: التطبيق كان ممكن يقفل لوحده على بعض الموبايلات. دلوقتي لو صفحة التطبيق وقفت بتتفتح تاني لوحدها بدل ما التطبيق يتقفل",
-   "🧯 لو التطبيق اتقفل فجأة، أول ما تفتحه هيعرض عليك تبعت تقرير قصير للأكاديمية على واتساب عشان نصلّح المشكلة بسرعة",
-   "🎮 صفحة اللعب في شاشة واحدة من غير scroll، ومن غير رقم على «أونلاين»"
+   "🛠️ تحسين في تقارير الأعطال: لو حصلت مشكلة والتطبيق اتعامل معاها وكمّل، بيعرض عليك مرة واحدة تبعت تقرير للأكاديمية عشان نصلّح سببها من جذره",
+   "🧯 لو صفحة التطبيق وقفت بتتفتح تاني لوحدها بدل ما التطبيق يتقفل"
   ],
   "en": [
-   "🛠️ Fix: on some phones the app could close by itself. Now if the app's page stops, it opens again by itself instead of closing the app",
-   "🧯 If the app closes unexpectedly, the next start offers to send a short report to the academy on WhatsApp so we can fix it fast",
-   "🎮 The Play page fits one screen with no scrolling, and no number on «Online»"
+   "🛠️ Better problem reports: if the app catches a problem and keeps working, it offers once to send a report to the academy so we can fix the cause",
+   "🧯 If the app's page stops, it opens again by itself instead of closing the app"
   ]
  }
 }
