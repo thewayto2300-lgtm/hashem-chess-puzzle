@@ -1,9 +1,9 @@
 {
- "version": "3.7.2",
- "code": 76,
+ "version": "3.7.3",
+ "code": 77,
  "apk": "https://github.com/thewayto2300-lgtm/hashem-chess-puzzle/releases/latest/download/HashemChessPuzzle.apk",
  "notes": {
-  "ar": "• إصلاح: الواجب الـ PDF بيتضاف للمكتبة لوحده أول ما المحرك يخلّص الإجابات، من غير سؤال تاني.\n• لو قفلت نافذة السؤال أو الفحص بعد رفع واجب، الواجب بيتضاف زي ما هو وماعادش بيضيع.\n• رسالة «✅ اتضاف» بتظهر حتى لو النافذة اتقفلت.",
-  "en": "• Fix: a PDF homework is added to the library by itself as soon as the engine has its answers, with no further question.\n• Closing the question or check window after uploading no longer loses the homework: it is added as it is.\n• An «✅ added» message shows even when the window is closed."
+  "ar": "• رفع الـ PDF: لو حصلت أي مشكلة بتظهر رسالة توضح السبب بدل ما الواجب يختفي، والمشكلة بتتسجل في تقرير الأعطال.\n• لو المحرك ماقدرش يحل شوية مواقف بيقولك عددهم، وموقف واحد معلّق مابقاش يوقّف الباقي.",
+  "en": "• PDF upload: any problem now shows a message with the reason instead of the homework just vanishing, and it is written to the problem report.\n• If the engine cannot solve some positions it says how many, and one stuck position no longer holds up the rest."
  }
 }
