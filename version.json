@@ -1,21 +1,17 @@
 {
- "version": "3.6.3",
- "code": 67,
+ "version": "3.6.4",
+ "code": 68,
  "apk": "https://github.com/thewayto2300-lgtm/hashem-chess-puzzle/releases/latest/download/HashemChessPuzzle.apk",
  "notes": {
   "ar": [
-   "🎮 صفحة اللعب بقت شاشة واحدة من غير scroll، بمربعات أصغر وأوضح، ومن غير رقم على «أونلاين»",
-   "علامة «؟» جنب التقييم بقت صغيرة وهادية، ومعناها إن التقييم لسه مبدئي",
-   "🧩 في الألغاز: لو لسه محلّتش، بيظهر عدد الألغاز بس بدل الشريط الفاضي",
-   "🔔 إشعار التحديث بقى بيوصل لوحده: التطبيق بيدوّر على نسخة جديدة كل ساعة وكل ما تفتحه، ولو فيه تحديث بيفكّرك كل يوم لحد ما تحدّث، حتى والتطبيق مقفول",
-   "🔴 نقطة حمرا على زرار الإعدادات طول ما فيه تحديث مستني"
+   "🛠️ إصلاح: التطبيق كان ممكن يقفل لوحده على بعض الموبايلات. دلوقتي لو صفحة التطبيق وقفت بتتفتح تاني لوحدها بدل ما التطبيق يتقفل",
+   "🧯 لو التطبيق اتقفل فجأة، أول ما تفتحه هيعرض عليك تبعت تقرير قصير للأكاديمية على واتساب عشان نصلّح المشكلة بسرعة",
+   "🎮 صفحة اللعب في شاشة واحدة من غير scroll، ومن غير رقم على «أونلاين»"
   ],
   "en": [
-   "🎮 The Play page fits one screen with no scrolling: smaller, clearer tiles and no number on «Online»",
-   "The «?» next to a rating is small and quiet now; it means the rating is still provisional",
-   "🧩 Puzzles: before you solve any, just the count shows instead of an empty bar",
-   "🔔 Update notices now come by themselves: the app looks for a new version every hour and whenever you open it, and reminds you once a day until you update, even with the app closed",
-   "🔴 A red dot on the settings button while an update is waiting"
+   "🛠️ Fix: on some phones the app could close by itself. Now if the app's page stops, it opens again by itself instead of closing the app",
+   "🧯 If the app closes unexpectedly, the next start offers to send a short report to the academy on WhatsApp so we can fix it fast",
+   "🎮 The Play page fits one screen with no scrolling, and no number on «Online»"
   ]
  }
 }
