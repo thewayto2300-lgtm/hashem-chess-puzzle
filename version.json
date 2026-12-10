@@ -1,33 +1,21 @@
 {
- "version": "3.6.2",
- "code": 66,
+ "version": "3.6.3",
+ "code": 67,
  "apk": "https://github.com/thewayto2300-lgtm/hashem-chess-puzzle/releases/latest/download/HashemChessPuzzle.apk",
  "notes": {
   "ar": [
+   "🎮 صفحة اللعب بقت شاشة واحدة من غير scroll، بمربعات أصغر وأوضح، ومن غير رقم على «أونلاين»",
+   "علامة «؟» جنب التقييم بقت صغيرة وهادية، ومعناها إن التقييم لسه مبدئي",
+   "🧩 في الألغاز: لو لسه محلّتش، بيظهر عدد الألغاز بس بدل الشريط الفاضي",
    "🔔 إشعار التحديث بقى بيوصل لوحده: التطبيق بيدوّر على نسخة جديدة كل ساعة وكل ما تفتحه، ولو فيه تحديث بيفكّرك كل يوم لحد ما تحدّث، حتى والتطبيق مقفول",
-   "🔴 نقطة حمرا على زرار الإعدادات طول ما فيه تحديث مستني",
-   "🔴 تنبيه الحضور: لو معاد الحصة عدّى بساعة والحضور متسجّلش، بتطلع لمبة حمرا وكارت «حصص من غير حضور» وإشعار، للمدرب وللإدارة",
-   "📡 الطالب اللي يدخل بوردة الحصة المباشرة بيتسجّل حاضر لوحده",
-   "🔁 الحصة التعويضية: الطالب اللي اعتذر بيبان عليه «ليه تعويضية»، ولما ييجي يتعلّم «تعويضية» ومتتحسبش مرتين",
-   "💵 أجر المدرب «بالحصة»، والمدرب بيشوف حصصه ومستحقاته في الشهر",
-   "📊 كشف الحضور الشهري للأكاديمية كلها، وتنزّله Excel أو PDF",
-   "🏰 الإدارة بقت مدرب كمان لوحدها، من غير زرار تفعيل: الرئيسية فيها صفحة الإدارة، و«حصص النهاردة»، و«متابعة الواجب»، و«كل المجموعات»",
-   "✔ الإدارة تقدر تسجّل الحضور في أي مجموعة حتى لو مش مدربها، والحصة بتفضل باسم مدرب المجموعة وبيشوفها عنده",
-   "👤 الحصص البرايفت ليها أيقونة جديدة بدل القفل",
-   "الرئيسية اتنضّفت: كارت «رحلتي» اتشال"
+   "🔴 نقطة حمرا على زرار الإعدادات طول ما فيه تحديث مستني"
   ],
   "en": [
+   "🎮 The Play page fits one screen with no scrolling: smaller, clearer tiles and no number on «Online»",
+   "The «?» next to a rating is small and quiet now; it means the rating is still provisional",
+   "🧩 Puzzles: before you solve any, just the count shows instead of an empty bar",
    "🔔 Update notices now come by themselves: the app looks for a new version every hour and whenever you open it, and reminds you once a day until you update, even with the app closed",
-   "🔴 A red dot on the settings button while an update is waiting",
-   "🔴 Attendance alert: an hour after a class with no attendance, a red mark, a «Classes without attendance» card and a notice, for the coach and the admin",
-   "📡 A student who joins the live class board is marked present",
-   "🔁 Make-up classes: an excused student shows «make-up owed», and the make-up is not paid twice",
-   "💵 Coach pay «per class», and coaches see their classes and pay for the month",
-   "📊 The academy's monthly attendance sheet, as Excel or PDF",
-   "🏰 The admin is a coach too, with no switch: the home page shows the admin page, today's classes, homework follow-up and all groups",
-   "✔ The admin can take attendance in any group, even another coach's; the class stays under that group's coach, who sees it",
-   "👤 Private lessons have a new icon instead of the lock",
-   "A cleaner home page: the «My journey» card is gone"
+   "🔴 A red dot on the settings button while an update is waiting"
   ]
  }
 }
