@@ -1,9 +1,9 @@
 {
- "version": "3.7.1",
- "code": 75,
+ "version": "3.7.2",
+ "code": 76,
  "apk": "https://github.com/thewayto2300-lgtm/hashem-chess-puzzle/releases/latest/download/HashemChessPuzzle.apk",
  "notes": {
-  "ar": "• تنبيهات الباقات في الصفحة الرئيسية للمدرب: الباقات اللي قربت تخلص أو لسه ما اتدفعتش، وزرار «فكّر ولي الأمر» بيفتح واتساب برسالة جاهزة على رقم ولي الأمر.\n• ملخص الباقات الشهري: الحصص والمدفوع واللي لسه، كل عملة لوحدها، ويتحفظ Excel.\n• المجموعات الجديدة اللي بتتعمل من استيراد Excel بقت تتحفظ على السيرفر.\n• إصلاح: اسم العملة في الباقات كان بيظهر «ج.م» دايماً.",
-  "en": "• Package alerts on the coach's home: packages nearly finished or not paid, with «Remind the parent» opening WhatsApp with a ready message to the parent's number.\n• Monthly packages summary: classes, paid and due, each currency apart, saved as Excel.\n• New groups made by the Excel import are now saved on the server.\n• Fix: package currencies always showed EGP."
+  "ar": "• إصلاح: الواجب الـ PDF بيتضاف للمكتبة لوحده أول ما المحرك يخلّص الإجابات، من غير سؤال تاني.\n• لو قفلت نافذة السؤال أو الفحص بعد رفع واجب، الواجب بيتضاف زي ما هو وماعادش بيضيع.\n• رسالة «✅ اتضاف» بتظهر حتى لو النافذة اتقفلت.",
+  "en": "• Fix: a PDF homework is added to the library by itself as soon as the engine has its answers, with no further question.\n• Closing the question or check window after uploading no longer loses the homework: it is added as it is.\n• An «✅ added» message shows even when the window is closed."
  }
 }
