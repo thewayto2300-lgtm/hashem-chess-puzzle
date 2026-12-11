@@ -1,9 +1,9 @@
 {
- "version": "3.7.4",
- "code": 78,
+ "version": "3.7.5",
+ "code": 79,
  "apk": "https://github.com/thewayto2300-lgtm/hashem-chess-puzzle/releases/latest/download/HashemChessPuzzle.apk",
  "notes": {
-  "ar": "• رفع الـ PDF: الكتب المتصوّرة بالموبايل (CamScanner وغيره) والدياجرامات اللي من غير إطار بقت بتتقري.\n• اتصلّح عطل كان بيخلّي الواجب يختفي لو دياجرام واحد اتقرا غلط (مثلاً ملك مكشوف وهو مش دوره).\n• قراءة القطع في الصور المتصوّرة بقت أدق بكتير.\n• اتصلّح قفل كان بيحصل لما تدوس على دياجرام في كتاب PDF واتقرا غلط.",
-  "en": "• PDF upload: books photographed with a phone (CamScanner etc.) and diagrams with no frame are now read.\n• Fixed a fault that made the homework vanish when one diagram was misread (e.g. a king left in check).\n• Pieces on photographed pages are read much more accurately.\n• Fixed a crash when tapping a misread diagram in a PDF book."
+  "ar": "• مراجعة الـ PDF: الموقف اللي البرنامج قراه بقى مرسوم بقطع التطبيق وألوان رقعته، فبقى سهل تقارنه بالصورة.",
+  "en": "• PDF review: the position that was read is now drawn with the app's own pieces and board colours, so it is easy to compare with the picture."
  }
 }
