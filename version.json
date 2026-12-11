@@ -1,9 +1,9 @@
 {
- "version": "3.7.5",
- "code": 79,
+ "version": "3.7.6",
+ "code": 80,
  "apk": "https://github.com/thewayto2300-lgtm/hashem-chess-puzzle/releases/latest/download/HashemChessPuzzle.apk",
  "notes": {
-  "ar": "• مراجعة الـ PDF: الموقف اللي البرنامج قراه بقى مرسوم بقطع التطبيق وألوان رقعته، فبقى سهل تقارنه بالصورة.",
-  "en": "• PDF review: the position that was read is now drawn with the app's own pieces and board colours, so it is easy to compare with the picture."
+  "ar": "• المجموعات: كل طالب في المجموعة بقى ليه باقته ودفعه لوحده، وحصصه بتتحسب من حضوره هو (الاعتذار الأول في الشهر مش بيتحسب). من صفحة المجموعة ← «الباقات والمدفوعات» دوس على اسم الطالب.\n• صفحة الاشتراك الشهري للأدمن: بقى فيها اختيار العملة، وشرح هي لإيه.",
+  "en": "• Groups: each student in a group now has his own packages and payments, counted from his own attendance (the first excuse in a month is free). On the group page → «Packages & payments», tap the student's name.\n• The admin's monthly fees page: a currency choice, and a note on what it is for."
  }
 }
