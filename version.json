@@ -1,9 +1,9 @@
 {
- "version": "3.7.6",
- "code": 80,
+ "version": "3.7.7",
+ "code": 81,
  "apk": "https://github.com/thewayto2300-lgtm/hashem-chess-puzzle/releases/latest/download/HashemChessPuzzle.apk",
  "notes": {
-  "ar": "• المجموعات: كل طالب في المجموعة بقى ليه باقته ودفعه لوحده، وحصصه بتتحسب من حضوره هو (الاعتذار الأول في الشهر مش بيتحسب). من صفحة المجموعة ← «الباقات والمدفوعات» دوس على اسم الطالب.\n• صفحة الاشتراك الشهري للأدمن: بقى فيها اختيار العملة، وشرح هي لإيه.",
-  "en": "• Groups: each student in a group now has his own packages and payments, counted from his own attendance (the first excuse in a month is free). On the group page → «Packages & payments», tap the student's name.\n• The admin's monthly fees page: a currency choice, and a note on what it is for."
+  "ar": "• الحسابات: الصفحة بقت محسوبة من الباقات (ملفات الـ Excel والتطبيق) بدل الاشتراك الشهري. كل دفعة تكتب جنبها وصلك كام بالجنيه، والشهور القديمة بسعر صرف تقديري. الدخل والمدربين والمصروفات والصافي كله بالجنيه، و«إضافة دخل يدوي» للي ملهمش حساب، وتنبيه بالحصص المدفوعة مقدّم.\n• متابعة الواجب: بالمجموعات، وكل مجموعة توديك لصفحتها، وكل طالب ليه صفحة بواجباته وحضوره وباقته. زرار «ذكّر الكل» بيبعت لكل طالب رسالة واحدة فيها كل واجباته اللي لسه، حتى القديمة.\n• قراءة الـ PDF: الرقعة اللي طالعة أعرض من طولها في الصفحات المتصوّرة بقت بتتقري صح.",
+  "en": "• Accounts: the page now comes from the packages (Excel sheets and the app) instead of a monthly fee. Type the pounds that arrived for each payment; old months use an estimated rate. Income, coaches, costs and net in EGP, income by hand for people with no account, and a note on classes paid in advance.\n• Homework follow-up: by group, each group opens its page, and each student has a page with his homework, attendance and packages. «Remind all» sends each student one message with all his homework still to do, old ones too.\n• PDF reading: a board wider than tall on photographed pages is now read right."
  }
 }
